@@ -1581,9 +1581,9 @@ const MUSHAF_CSS = `<style>
 .mushaf .bism{text-align:center;font-family:'Amiri',serif;font-size:16px;color:#e9c176;margin:2px 0 8px}
 .mushaf .mtext{font-family:'Amiri',serif;font-size:21px;line-height:2.05;color:#f4f7f5;text-align:justify;
   text-align-last:center;direction:rtl;padding:0 4px}
-.mushaf .anum{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
-  padding:0 4px;margin:0 4px;border-radius:50%;border:1px solid rgba(233,193,118,0.55);color:#e9c176;
-  font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:800;vertical-align:middle}
+.mushaf .anum{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
+  padding:0 5px;margin:0 5px;border-radius:50%;border:1px solid rgba(233,193,118,0.55);color:#e9c176;
+  font-family:'Amiri',serif;font-size:15.5px;font-weight:700;vertical-align:middle;direction:rtl}
 .mushaf .mfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:8px;
   border-top:1px solid rgba(233,193,118,0.18);font-size:10.5px;color:#8fa39b;font-weight:600}
 .mushaf .mfoot .pg{font-size:11px;font-weight:800;color:#e9c176}
@@ -1678,7 +1678,7 @@ app.get('/quran/page/:n', async (c) => {
     .map((b) => {
       const showBism = !(b.surah === 9) && !(b.surah === 1 && b.items[0].verse_number === 1)
       const text = b.items
-        .map((v) => `${v.text_uthmani} <span class="anum">${arabicNumber(v.verse_number)}</span>`)
+        .map((v) => `${v.text_uthmani} <span class="anum" data-ayah="${v.verse_number}" title="Ayah ${v.verse_number}">${arabicNumber(v.verse_number)}</span>`)
         .join(' ')
       return `<div class="mushaf" style="margin-bottom:10px">
         <div class="mband"><span class="bn">سورة ${chapterName(b.surah)}</span></div>
