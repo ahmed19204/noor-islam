@@ -1600,6 +1600,11 @@ const MUSHAF_CSS = `<style>
 .srow2 .nm b{font-size:13.5px;font-weight:700;display:block}
 .srow2 .nm span{font-size:10px;color:#8fa39b;margin-top:2px;display:block;font-weight:600}
 .srow2 .ar2{font-family:'Amiri',serif;font-size:17px;color:#e9c176;direction:rtl;white-space:nowrap}
+.qsearch{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.07);color:#8fa39b;margin-bottom:10px}
+.qsearch .ms{font-size:19px}
+.qsearch input{flex:1;background:none;border:none;outline:none;color:#e1e3e4;font-family:inherit;font-size:13.5px}
+.qsearch input::placeholder{color:#8fa39b}
 </style>`
 
 app.get('/quran', async (c) => {
@@ -1614,9 +1619,9 @@ app.get('/quran', async (c) => {
   const rows = chapters
     .map((ch) => {
       const startPage = (ch.pages && ch.pages[0]) || 1
-      return `<a class="srow2" href="/quran/page/${startPage}">
+      return `<a class="srow2" href="/quran/page/${startPage}" data-n="${ch.id}" data-ar="${ch.name_arabic}" data-en="${ch.name_simple} ${ch.translated_name?.name || ''}">
         <span class="num">${ch.id}</span>
-        <span class="nm"><b>${ch.name_simple}</b><span>${ch.translated_name?.name || ''} · ${ch.verses_count} ${ch.revelation_place === 'makkah' ? '· Makkah' : '· Madinah'}</span></span>
+        <span class="nm"><b>${ch.name_simple}</b><span>${ch.translated_name?.name || ''} · ${ch.verses_count} ayahs · ${ch.revelation_place === 'makkah' ? 'Makkah' : 'Madinah'}</span></span>
         <span class="ar2">${ch.name_arabic}</span>
       </a>`
     })
@@ -1636,7 +1641,38 @@ app.get('/quran', async (c) => {
       ${
         failed
           ? `<div class="v2-glass" style="padding:20px"><div class="v2-empty">The Quran text could not be loaded right now. Try again in a moment.</div></div>`
-          : `<div class="v2-glass">${rows}</div>`
+          : `<div class="qsearch"><span class="ms">search</span>
+        <input id="q-search" type="search" autocomplete="off" placeholder="Search surah / ابحث عن سورة">
+      </div>
+      <div class="v2-glass" id="q-list">${rows}</div>
+      <div class="v2-empty" id="q-empty" hidden>No surah found.</div>
+      <script>
+        (function () {
+          var input = document.getElementById('q-search');
+          var list = document.getElementById('q-list');
+          if (!input || !list) return;
+          var rows = Array.prototype.slice.call(list.querySelectorAll('.srow2'));
+          var empty = document.getElementById('q-empty');
+          function norm(s) {
+            return (s || '').toLowerCase()
+              .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, '')
+              .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+              .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').trim();
+          }
+          function apply() {
+            var q = norm(input.value);
+            var shown = 0;
+            rows.forEach(function (row) {
+              var hay = norm(row.getAttribute('data-ar') + ' ' + row.getAttribute('data-en') + ' ' + row.getAttribute('data-n'));
+              var ok = !q || hay.indexOf(q) !== -1;
+              row.style.display = ok ? '' : 'none';
+              if (ok) shown++;
+            });
+            if (empty) empty.hidden = shown !== 0;
+          }
+          input.addEventListener('input', apply);
+        })();
+      </script>`
       }
     </div>
     ${bottomNav('quran')}
