@@ -1759,7 +1759,97 @@ app.get('/quran/page/:n', async (c) => {
   )
 })
 
-app.get('/duas', soonPage('duas', 'Duas', 'duasSoon', 'Duas with their Arabic explanation arrive in the next stage.', 'duas'))
+const DUAS_CSS = `<style>
+.dua-hero{border-radius:16px;padding:18px;background:linear-gradient(150deg,rgba(233,193,118,0.13),rgba(126,215,183,0.04));
+  border:1px solid rgba(233,193,118,0.3)}
+.dua-hero .aar{font-family:'Amiri',serif;direction:rtl;text-align:center;font-size:22px;line-height:2;color:#fdf6e8}
+.metarow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.metarow:last-child{border-bottom:0}
+.metarow .k{font-size:12px;color:#8fa39b;font-weight:600;flex:0 0 auto}
+.metarow .v{font-size:12.5px;font-weight:700;color:#dfe4e2;text-align:right}
+.duasrc{padding:11px 14px;font-size:10.5px;color:#7f8d87;font-weight:600;text-align:center;border-top:1px solid rgba(255,255,255,0.05)}
+</style>`
+
+app.get('/duas', (c) => c.html(renderPage('Noor Prayer Times - Duas', `${DUAS_CSS}
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr">
+      <div><h1 class="sm" data-i18n="duas">Duas</h1><div class="v2-sub" data-i18n="duasSub2">From the Quran and the Sunnah</div></div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div></div>
+    </header>
+    <div class="v2-body">
+      <div class="v2-glass" id="dua-list"><div class="v2-empty" data-i18n="loading">Loading...</div></div>
+      <div class="v2-empty" id="dua-attr" style="text-align:center;font-size:10.5px"></div>
+    </div>
+    ${bottomNav('duas')}
+  </div>
+</div>
+<script>
+  (async function () {
+    var list = document.getElementById('dua-list');
+    var attr = document.getElementById('dua-attr');
+    try {
+      var res = await fetch('/static/duas.json', { cache: 'no-store' });
+      var data = await res.json();
+      var loc = (document.documentElement.lang || 'ru') === 'en' ? 'en' : 'ru';
+      list.innerHTML = data.duas.map(function (d) {
+        var title = loc === 'en' ? d.title : d.titleRu;
+        return '<a class="v2-dua-item" href="/duas/' + d.id + '">' +
+          '<div class="ar">' + d.titleAr + '</div>' +
+          '<div><div class="t">' + title + '</div><div class="s">' + d.titleAr + '</div></div>' +
+          '<span class="ms" style="color:#5f6b66">chevron_right</span></a>';
+      }).join('');
+      if (attr) attr.textContent = data.attribution;
+    } catch (e) {
+      list.innerHTML = '<div class="v2-empty">Could not load the duas.</div>';
+    }
+  })();
+</script>`, 'duas')))
+
+app.get('/duas/:id', (c) => c.html(renderPage('Noor Prayer Times - Dua', `${DUAS_CSS}
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr" style="padding-bottom:8px">
+      <a class="v2-back" href="/duas"><span class="ms" style="font-size:20px">arrow_back</span></a>
+      <div style="text-align:center;flex:1"><div style="font-size:15px;font-weight:800" id="dua-title">&nbsp;</div>
+        <div class="v2-sub" id="dua-cat"></div></div>
+      <div class="v2-hact"><span class="ms" style="font-size:21px">bookmark_border</span></div>
+    </header>
+    <div class="v2-body" data-dua-id="${c.req.param('id')}">
+      <div id="dua-body"><div class="v2-empty" data-i18n="loading">Loading...</div></div>
+    </div>
+    ${bottomNav('duas')}
+  </div>
+</div>
+<script>
+  (async function () {
+    var wrap = document.querySelector('[data-dua-id]');
+    var id = wrap ? wrap.getAttribute('data-dua-id') : '';
+    var body = document.getElementById('dua-body');
+    try {
+      var res = await fetch('/static/duas.json', { cache: 'no-store' });
+      var data = await res.json();
+      var d = data.duas.filter(function (x) { return x.id === id; })[0];
+      if (!d) { body.innerHTML = '<div class="v2-empty">This dua was not found.</div>'; return; }
+      var loc = (document.documentElement.lang || 'ru') === 'en' ? 'en' : 'ru';
+      document.getElementById('dua-title').textContent = loc === 'en' ? d.title : d.titleRu;
+      document.getElementById('dua-cat').textContent = d.titleAr;
+      var ref = '';
+      if (d.ref) {
+        ref = '<div class="v2-glass" style="margin-top:11px">' +
+          '<div class="metarow"><span class="k">الراوي</span><span class="v">' + (d.ref.rawi || '') + '</span></div>' +
+          '<div class="metarow"><span class="k">المحدث</span><span class="v">' + (d.ref.muhaddith || '') + '</span></div>' +
+          '<div class="metarow"><span class="k">المصدر</span><span class="v">' + (d.ref.book || '') + ' ' + (d.ref.number || '') + '</span></div>' +
+          '<div class="metarow"><span class="k">الحكم</span><span class="v">' + (d.ref.grade || '') + '</span></div>' +
+          '</div>';
+      }
+      body.innerHTML = '<div class="dua-hero"><div class="aar">' + d.text + '</div></div>' +
+        ref + '<div class="duasrc">' + data.attribution + '</div>';
+    } catch (e) {
+      body.innerHTML = '<div class="v2-empty">Could not load this dua.</div>';
+    }
+  })();
+</script>`, 'duas')))
 
 app.get('/schedule', (c) => {
   return c.html(
