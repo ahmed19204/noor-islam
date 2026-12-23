@@ -140,7 +140,6 @@
   // ── Client State ──
   let currentLocale = localStorage.getItem(STORAGE_LANG) || 'ru';
   let currentScheduleMonth = '';
-  let adhanAudio = null;
   let notifTimers = {};
   let audioUnlocked = false;
   let versionPollInterval = null;
@@ -747,32 +746,7 @@
     setTimeout(() => toast.remove(), 4500);
   }
 
-  // ── Adhan Audio ──
-  function ensureAdhanAudio() {
-    if (!adhanAudio) {
-      adhanAudio = new Audio('/audio/adhan.mp3');
-      adhanAudio.preload = 'auto';
-      adhanAudio.playsInline = true;
-    }
-    return adhanAudio;
-  }
-
-  function unlockAdhanAudio() {
-    if (audioUnlocked) return;
-    const audio = ensureAdhanAudio();
-    const previousMuted = audio.muted;
-    audio.muted = true;
-    audio.play().then(() => {
-      audio.pause();
-      audio.currentTime = 0;
-      audio.muted = previousMuted;
-      audioUnlocked = true;
-    }).catch(() => {
-      audio.muted = previousMuted;
-    });
-  }
-
-  // Adhan playback removed: the site must never play sound on open.
+  // ── Adhan audio removed: nothing in this app plays sound ──
   function playAdhan() { return; }
 
 
