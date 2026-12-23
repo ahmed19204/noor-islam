@@ -715,7 +715,6 @@
 
     if (event.type === 'at') {
       const prefs = getPrefs();
-      if (prefs.audio.enabled && !prefs.audio.muted) playAdhan(prefs.audio.volume);
       if (prefs.audio.vibrate && navigator.vibrate) navigator.vibrate([200, 100, 200]);
     }
   }
@@ -773,16 +772,9 @@
     });
   }
 
-  function playAdhan(volume) {
-    const audio = ensureAdhanAudio();
-    audio.pause();
-    audio.currentTime = 0;
-    audio.volume = Number(volume ?? 0.8);
-    audio.muted = false;
-    audio.play().catch(() => {
-      showToast(currentLocale === 'ru' ? t('adhanAudio') : 'Tap once to enable Adhan audio');
-    });
-  }
+  // Adhan playback removed: the site must never play sound on open.
+  function playAdhan() { return; }
+
 
   function updateToggleUI() {
     const prefs = getPrefs();
@@ -1153,8 +1145,7 @@
       updateToggleUI();
     },
     playAdhanPreview() {
-      const p = getPrefs();
-      playAdhan(p.audio.volume);
+      // Adhan audio removed from the app.
     }
   };
 
@@ -1324,7 +1315,6 @@
     // Apply i18n
     applyI18n();
     renderLangSwitcher();
-    document.addEventListener('pointerdown', unlockAdhanAudio, { once: true, passive: true });
 
     // Resume version polling when tab becomes visible.
     document.addEventListener('visibilitychange', () => {
