@@ -8,12 +8,14 @@
   background-attachment:fixed}
 .v2.ram{background-image:radial-gradient(120% 55% at 50% 0%,rgba(233,193,118,0.15) 0%,rgba(17,20,21,0.97) 60%,#111415 100%)}
 .v2 *{box-sizing:border-box}
+/* the tab bar is shared with the older pages, so it must not depend on the .v2 wrapper */
+body.has-v2-nav{padding-bottom:84px}
 .v2-inner{max-width:520px;margin:0 auto;padding:0 0 96px}
 
 /* material symbols + arabic */
-.v2 .ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:22px;line-height:1;
+.v2 .ms,.v2-tabbar .ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:22px;line-height:1;
   letter-spacing:normal;display:inline-block;font-variation-settings:'FILL' 0,'wght' 300}
-.v2 .ms.fill{font-variation-settings:'FILL' 1,'wght' 400}
+.v2 .ms.fill,.v2-tabbar .ms.fill{font-variation-settings:'FILL' 1,'wght' 400}
 .v2 .ar{font-family:'Amiri',serif;direction:rtl;unicode-bidi:isolate}
 
 /* header */
