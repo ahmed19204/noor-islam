@@ -18,6 +18,23 @@
   const translations = {
     en: {
       appName: 'Noor Prayer Times', city: 'Nizhny Novgorod', timezoneLabel: 'Moscow Time',
+      prayerTimes: 'Prayer Times', fullMonth: 'Full month', explore: 'Explore', all: 'All',
+      quran: 'Quran', quranSub: 'Mushaf pages', adhkar: 'Adhkar', adhkarSub: '9 sets',
+      duas: 'Duas', duasSub: 'Rizq, ease, distress', more: 'More',
+      adhkarSub2: 'Morning, evening & more', resumeHint: 'pick up where you stopped',
+      reset: 'Reset', allAdhkar: 'All adhkar', setsWord: 'sets', daily: 'DAILY',
+      adhkarMorning: 'Morning', adhkarEvening: 'Evening', adhkarIstighfar: 'Istighfar',
+      adhkarAfterPrayer: 'After prayer', adhkarSleep: 'Before sleep', adhkarWaking: 'Waking up',
+      adhkarAnxiety: 'Anxiety & grief', adhkarTravel: 'Travel', adhkarSalawat: 'Salawat on the Prophet',
+      adhkarWord: 'adhkar', adhkarOne: 'Adhkar', doneWord: 'done', notStarted: 'Not started', recite: 'Recite',
+      tapToCount: 'Tap to count', startOver: 'Start over', continueWord: 'Continue',
+      prayerSection: 'Prayer', contentSection: 'Content', appSection: 'App',
+      scheduleSub: 'From the mosque sheet', notifSub: 'Adhan, vibration, reminders',
+      adminSub: 'Prayer sheet & data', ramadanMode: 'Ramadan mode', ramadanModeSub: 'Automatic, in season',
+      language: 'Language', ramadan: 'Ramadan', ofRamadan: 'of Ramadan', iftar: 'Iftar', suhoor: 'Suhoor',
+      duaAtIftar: 'Dua at iftar', fasted: 'Fasted', ofDay: 'of', dayWord: 'Day',
+      quranSoon: 'The mushaf page is the next stage of the build.',
+      duasSoon: 'Duas with their Arabic explanation arrive in the next stage.',
       home: 'Home', schedule: 'Schedule', alerts: 'Alerts', admin: 'Admin',
       currentPrayer: 'Current Prayer', nextPrayerIn: 'Next prayer in:', untilPrayer: 'Until',
       todaySchedule: "Today's Schedule", notifications: 'Notifications',
@@ -55,6 +72,23 @@
     },
     ru: {
       appName: 'Noor Prayer Times', city: 'Нижний Новгород', timezoneLabel: 'Москва',
+      prayerTimes: 'Время намаза', fullMonth: 'Весь месяц', explore: 'Разделы', all: 'Все',
+      quran: 'Коран', quranSub: 'Страницы мусхафа', adhkar: 'Азкары', adhkarSub: '9 наборов',
+      duas: 'Дуа', duasSub: 'Ризк и печаль', more: 'Ещё',
+      adhkarSub2: 'Утро, вечер и другое', resumeHint: 'продолжите с места, где остановились',
+      reset: 'Сброс', allAdhkar: 'Все азкары', setsWord: 'наборов', daily: 'ЕЖЕДНЕВНО',
+      adhkarMorning: 'Утренние', adhkarEvening: 'Вечерние', adhkarIstighfar: 'Истигфар',
+      adhkarAfterPrayer: 'После намаза', adhkarSleep: 'Перед сном', adhkarWaking: 'После пробуждения',
+      adhkarAnxiety: 'Тревога и печаль', adhkarTravel: 'В пути', adhkarSalawat: 'Салават Пророку',
+      adhkarWord: 'азкар', adhkarOne: 'Азкар', doneWord: 'готово', notStarted: 'Не начато', recite: 'Читать',
+      tapToCount: 'Нажмите, чтобы считать', startOver: 'Заново', continueWord: 'Продолжить',
+      prayerSection: 'Намаз', contentSection: 'Содержание', appSection: 'Приложение',
+      scheduleSub: 'Из расписания мечети', notifSub: 'Азан, вибрация, напоминания',
+      adminSub: 'Расписание и данные', ramadanMode: 'Режим Рамадана', ramadanModeSub: 'Автоматически, в сезон',
+      language: 'Язык', ramadan: 'Рамадан', ofRamadan: 'Рамадана', iftar: 'Ифтар', suhoor: 'Сухур',
+      duaAtIftar: 'Дуа на ифтар', fasted: 'Прошло', ofDay: 'из', dayWord: 'День',
+      quranSoon: 'Страница мусхафа — следующий этап работы.',
+      duasSoon: 'Дуа с объяснением на арабском появятся на следующем этапе.',
       home: 'Главная', schedule: 'Расписание', alerts: 'Уведомления', admin: 'Админ',
       currentPrayer: 'Текущий намаз', nextPrayerIn: 'Следующий намаз через:', untilPrayer: 'До',
       todaySchedule: 'Расписание на сегодня', notifications: 'Уведомления',
@@ -289,7 +323,7 @@
   function renderLangSwitcher() {
     document.querySelectorAll('#lang-switcher').forEach(container => {
       container.innerHTML = ['ru', 'en'].map(l =>
-        `<button type="button" onclick="window.NoorApp.setLocale('${l}')" class="px-4 py-1 rounded-full text-[14px] font-medium transition-colors ${currentLocale === l ? 'bg-primary/20 text-primary' : 'text-[#bdc9c2] hover:text-primary'}">${l.toUpperCase()}</button>`
+        `<button type="button" onclick="window.NoorApp.setLocale('${l}')" class="px-4 py-1 rounded-full text-[14px] font-medium transition-colors ${currentLocale === l ? 'on bg-primary/20 text-primary' : 'text-[#bdc9c2] hover:text-primary'}">${l.toUpperCase()}</button>`
       ).join('');
     });
   }
@@ -411,7 +445,7 @@
     const dateEl = document.getElementById('live-date');
     if (dateEl) {
       const d = new Date(`${moscow.date}T12:00:00+03:00`);
-      const opts = { weekday: 'long', month: 'long', day: 'numeric', timeZone: TZ };
+      const opts = { weekday: 'short', month: 'short', day: 'numeric', timeZone: TZ };
       const locale = currentLocale === 'ru' ? 'ru-RU' : 'en-US';
       dateEl.textContent = d.toLocaleDateString(locale, opts);
     }
@@ -425,6 +459,9 @@
     // Compute prayer status from centralized DB state
     const status = computePrayerStatus();
     updatePrayerUI(status);
+
+    // Ramadan hero (no-op when the page has no Ramadan hero)
+    updateRamadan();
   }
 
   function updatePrayerUI(status) {
@@ -454,20 +491,12 @@
       }
     }
 
-    // Update prayer list highlights
+    // Update prayer list highlights (v2 rows)
     if (PrayerState.todayData) {
       PRAYERS.forEach(p => {
         const row = document.getElementById(`prayer-row-${p}`);
         if (!row) return;
-        if (p === focusPrayer) {
-          row.className = 'prayer-row-active flex justify-between items-center py-3';
-          row.querySelector('.prayer-name').className = 'prayer-name text-primary font-bold';
-          row.querySelector('.prayer-time').className = 'prayer-time text-[20px] leading-7 font-semibold text-primary font-bold';
-        } else {
-          row.className = 'flex justify-between items-center py-3 border-b border-white/5 last:border-b-0';
-          row.querySelector('.prayer-name').className = 'prayer-name text-[#bdc9c2]';
-          row.querySelector('.prayer-time').className = 'prayer-time text-[20px] leading-7 font-semibold';
-        }
+        row.classList.toggle('now', p === focusPrayer);
       });
     }
   }
@@ -477,17 +506,24 @@
     if (!container) return;
 
     if (!PrayerState.todayData) {
-      // Empty state – no DB data for today
-      container.innerHTML = `<div class="py-6 text-[#bdc9c2]">${t('noData')}</div>`;
+      container.innerHTML = `<div class="v2-empty" data-i18n="noData">${t('noData')}</div>`;
       return;
     }
 
-    container.innerHTML = PRAYERS.map(p =>
-      `<div id="prayer-row-${p}" class="flex justify-between items-center py-3 border-b border-white/5 last:border-b-0">
-        <span class="prayer-name text-[#bdc9c2]">${t(p)}</span>
-        <span class="prayer-time text-[20px] leading-7 font-semibold">${formatTime(PrayerState.todayData[p])}</span>
-      </div>`
-    ).join('');
+    const ramadan = !!document.getElementById('ramadan-iftar');
+    const status = computePrayerStatus();
+    const focus = status.current || status.next;
+
+    container.innerHTML = PRAYERS.map(p => {
+      let tag = '';
+      if (ramadan && p === 'fajr') tag = `<span class="v2-tag">${t('suhoor')}</span>`;
+      if (ramadan && p === 'maghrib') tag = `<span class="v2-tag">${t('iftar')}</span>`;
+      const now = p === focus ? ' now' : '';
+      return `<div id="prayer-row-${p}" class="v2-prow${now}">
+        <span class="pn">${t(p)}${tag}</span>
+        <span class="pt">${formatTime(PrayerState.todayData[p])}</span>
+      </div>`;
+    }).join('');
   }
 
   // ── Landing page – show DB times in preview panel ──
@@ -790,6 +826,256 @@
   }
 
   // ══════════════════════════════════════════════════════════════
+  // RAMADAN HERO – iftar / suhoor countdowns + fast progress
+  // ══════════════════════════════════════════════════════════════
+  function updateRamadan() {
+    const iftarEl = document.getElementById('ramadan-iftar');
+    if (!iftarEl) return;
+
+    const today = PrayerState.todayData;
+    const tomorrow = PrayerState.tomorrowData;
+    const now = new Date();
+
+    const suhoorEl = document.getElementById('ramadan-suhoor');
+    const maghribEl = document.getElementById('ramadan-maghrib');
+    const fajrEl = document.getElementById('ramadan-fajr');
+    const barEl = document.getElementById('ramadan-bar');
+    const fastedEl = document.getElementById('ramadan-fasted');
+    const totalEl = document.getElementById('ramadan-total');
+    const iftarTile = document.getElementById('ramadan-iftar-time');
+    const suhoorTile = document.getElementById('ramadan-suhoor-time');
+
+    const maghribToday = today ? getPrayerDateTime(today.date, today.maghrib) : null;
+    const maghribTomorrow = tomorrow ? getPrayerDateTime(tomorrow.date, tomorrow.maghrib) : null;
+    const fajrToday = today ? getPrayerDateTime(today.date, today.fajr) : null;
+    const fajrTomorrow = tomorrow ? getPrayerDateTime(tomorrow.date, tomorrow.fajr) : null;
+
+    // Iftar = next Maghrib
+    let iftarAt = null;
+    let iftarRow = null;
+    if (maghribToday && now < maghribToday) { iftarAt = maghribToday; iftarRow = today; }
+    else if (maghribTomorrow) { iftarAt = maghribTomorrow; iftarRow = tomorrow; }
+    if (iftarAt) {
+      iftarEl.textContent = formatCountdown(Math.max(0, Math.floor((iftarAt - now) / 1000)));
+      if (maghribEl) maghribEl.textContent = formatTime(iftarRow.maghrib);
+      if (iftarTile) iftarTile.textContent = formatTime(iftarRow.maghrib);
+    }
+
+    // Suhoor ends = next Fajr
+    let suhoorAt = null;
+    let suhoorRow = null;
+    if (fajrToday && now < fajrToday) { suhoorAt = fajrToday; suhoorRow = today; }
+    else if (fajrTomorrow) { suhoorAt = fajrTomorrow; suhoorRow = tomorrow; }
+    if (suhoorAt) {
+      if (suhoorEl) suhoorEl.textContent = formatCountdown(Math.max(0, Math.floor((suhoorAt - now) / 1000)));
+      if (fajrEl) fajrEl.textContent = formatTime(suhoorRow.fajr);
+      if (suhoorTile) suhoorTile.textContent = formatTime(suhoorRow.fajr);
+    }
+
+    // Fast progress: today's Fajr -> today's Maghrib
+    if (today && fajrToday && maghribToday) {
+      const totalMs = maghribToday - fajrToday;
+      const doneMs = Math.min(Math.max(now - fajrToday, 0), Math.max(totalMs, 0));
+      if (barEl && totalMs > 0) barEl.style.width = Math.round((doneMs / totalMs) * 100) + '%';
+      const hF = Math.floor(doneMs / 3600000);
+      const mF = Math.floor((doneMs % 3600000) / 60000);
+      const hT = Math.floor(totalMs / 3600000);
+      const mT = Math.floor((totalMs % 3600000) / 60000);
+      if (fastedEl) fastedEl.textContent = `${t('fasted')} ${hF}h ${mF}m`;
+      if (totalEl) totalEl.textContent = `${t('ofDay')} ${hT}h ${mT}m`;
+    }
+
+    // Ramadan header: "Ramadan 1448 · Day 3"
+    const sub = document.getElementById('ramadan-sub');
+    if (sub) {
+      const year = sub.getAttribute('data-rm-year') || '';
+      const day = sub.getAttribute('data-rm-day') || '';
+      sub.textContent = `${t('ramadan')} ${year} · ${t('dayWord')} ${day}`;
+      const dayTile = document.getElementById('ramadan-day');
+      if (dayTile) dayTile.textContent = `${t('dayWord')} ${day}`;
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // ADHKAR – sets, reading view, counters (no audio anywhere)
+  // ══════════════════════════════════════════════════════════════
+  const STORAGE_ADHKAR = 'noor-adhkar-progress';
+  const STORAGE_ADHKAR_LAST = 'noor-adhkar-last';
+  let ADHKAR_DATA = null;
+
+  function adhkarProgress() {
+    const raw = readJson(STORAGE_ADHKAR, {});
+    return raw && typeof raw === 'object' ? raw : {};
+  }
+  function saveAdhkarProgress(p) { writeJson(STORAGE_ADHKAR, p); }
+
+  async function loadAdhkarData() {
+    if (ADHKAR_DATA) return ADHKAR_DATA;
+    const res = await fetch('/static/adhkar.json', { cache: 'no-store' });
+    ADHKAR_DATA = await res.json();
+    return ADHKAR_DATA;
+  }
+
+  function setDoneCount(setId, st) {
+    return Object.keys(st.done || {}).filter(k => st.done[k]).length;
+  }
+
+  async function initAdhkarList() {
+    let data;
+    try { data = await loadAdhkarData(); } catch { return; }
+    const progress = adhkarProgress();
+
+    const counts = {};
+    data.sets.forEach(set => {
+      const st = progress[set.id] || { done: {}, counts: {} };
+      counts[set.id] = { total: set.items.length, done: setDoneCount(set.id, st) };
+      document.querySelectorAll(`[data-adhkar-count="${set.id}"]`).forEach(el => {
+        el.textContent = `${set.items.length} ${t('adhkarWord')}`;
+      });
+    });
+
+    const tileMorning = document.getElementById('tile-morning');
+    const tileEvening = document.getElementById('tile-evening');
+    const fmt = (id) => {
+      const c = counts[id];
+      if (!c) return t('notStarted');
+      if (!c.done) return t('notStarted');
+      return `${c.done} / ${c.total} ${t('doneWord')}`;
+    };
+    if (tileMorning) tileMorning.textContent = fmt('morning');
+    if (tileEvening) tileEvening.textContent = fmt('evening');
+
+    // Continue bar: last opened set, else Morning
+    const last = readJson(STORAGE_ADHKAR_LAST, null);
+    const resume = document.getElementById('adhkar-resume');
+    const title = document.getElementById('resume-title');
+    const sub = document.getElementById('resume-sub');
+    const set = (last && data.sets.find(s => s.id === last.setId)) || data.sets.find(s => s.id === 'morning');
+    if (resume && set) {
+      resume.setAttribute('href', `/adhkar/${set.id}`);
+      const key = 'adhkar' + set.id.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('');
+      const label = translations[currentLocale]?.[key] || set.title;
+      if (title) title.textContent = `${t('continueWord')} · ${label}`;
+      const st = progress[set.id] || { done: {} };
+      const done = setDoneCount(set.id, st);
+      if (sub) sub.textContent = done ? `${done} / ${set.items.length} ${t('doneWord')}` : t('resumeHint');
+    }
+
+    const reset = document.getElementById('adhkar-reset');
+    if (reset) {
+      reset.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_ADHKAR);
+        localStorage.removeItem(STORAGE_ADHKAR_LAST);
+        initAdhkarList();
+      });
+    }
+  }
+
+  function renderAdhkarCards(set) {
+    const list = document.getElementById('adhkar-list');
+    if (!list) return;
+    const progress = adhkarProgress();
+    const st = progress[set.id] || { done: {}, counts: {} };
+    progress[set.id] = st;
+
+    list.innerHTML = set.items.map((it, i) => {
+      const repeat = it.repeat || 1;
+      const done = !!st.done[i];
+      const c = st.counts[i] || 0;
+      const counterLabel = repeat > 1
+        ? `${t('tapToCount')} · ${c} / ${repeat}`
+        : t('tapToCount');
+      return `<div class="v2-acard${done ? ' done' : ''}" data-idx="${i}">
+        <div class="top">
+          <span class="n">${t('adhkarOne')} ${i + 1} · ${t('recite')} ${repeat}×</span>
+          ${done
+            ? '<span class="ms fill" style="font-size:19px;color:#7ed7b7">check_circle</span>'
+            : `<span class="v2-rep">×${repeat}</span>`}
+        </div>
+        <div class="aar">${it.ar}</div>
+        ${it.en ? `<div class="aen">${it.en}</div>` : ''}
+        ${it.ref ? `<div class="asrc">${it.ref}</div>` : ''}
+        <button type="button" class="v2-counter" data-idx="${i}">
+          <span class="ms" style="font-size:18px">touch_app</span>${counterLabel}
+        </button>
+      </div>`;
+    }).join('');
+
+    updateAdhkarProgress(set);
+  }
+
+  function updateAdhkarProgress(set) {
+    const progress = adhkarProgress();
+    const st = progress[set.id] || { done: {}, counts: {} };
+    const done = setDoneCount(set.id, st);
+    const bar = document.getElementById('adhkar-bar');
+    const label = document.getElementById('adhkar-progress-label');
+    if (bar) bar.style.width = Math.round((done / set.items.length) * 100) + '%';
+    if (label) label.textContent = `${set.items.length} ${t('adhkarWord')} · ${done} ${t('doneWord')}`;
+  }
+
+  async function initAdhkarSet() {
+    const wrap = document.querySelector('[data-adhkar-set]');
+    if (!wrap) return;
+    const setId = wrap.getAttribute('data-adhkar-set');
+    let data;
+    try { data = await loadAdhkarData(); } catch {
+      const list = document.getElementById('adhkar-list');
+      if (list) list.innerHTML = `<div class="v2-empty">${t('dbNotConfigured')}</div>`;
+      return;
+    }
+    const set = data.sets.find(s => s.id === setId);
+    if (!set) return;
+
+    renderAdhkarCards(set);
+    writeJson(STORAGE_ADHKAR_LAST, { setId, at: Date.now() });
+
+    const list = document.getElementById('adhkar-list');
+    if (list) {
+      list.addEventListener('click', (e) => {
+        const card = e.target.closest('.v2-acard');
+        if (!card) return;
+        const idx = Number(card.getAttribute('data-idx'));
+        const item = set.items[idx];
+        const repeat = item.repeat || 1;
+        const p = adhkarProgress();
+        const st = p[set.id] || { done: {}, counts: {} };
+        st.counts = st.counts || {};
+        st.done = st.done || {};
+        if (st.done[idx]) return; // already complete
+        const next = (st.counts[idx] || 0) + 1;
+        st.counts[idx] = next;
+        if (next >= repeat) st.done[idx] = true;
+        p[set.id] = st;
+        saveAdhkarProgress(p);
+        renderAdhkarCards(set);
+        writeJson(STORAGE_ADHKAR_LAST, { setId: set.id, at: Date.now() });
+      });
+    }
+
+    const restart = document.getElementById('adhkar-restart');
+    if (restart) {
+      restart.addEventListener('click', () => {
+        const p = adhkarProgress();
+        delete p[set.id];
+        saveAdhkarProgress(p);
+        renderAdhkarCards(set);
+      });
+    }
+  }
+
+  function initMorePage() {
+    const langRow = document.getElementById('more-language');
+    const langValue = document.getElementById('more-language-value');
+    if (langValue) langValue.textContent = currentLocale.toUpperCase();
+    if (langRow) {
+      langRow.addEventListener('click', () => {
+        window.NoorApp.setLocale(currentLocale === 'ru' ? 'en' : 'ru');
+      });
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════
   // PUBLIC API
   // ══════════════════════════════════════════════════════════════
 
@@ -802,6 +1088,13 @@
       renderLangSwitcher();
       renderPrayerList();
       updateLandingPreview();
+      updateRamadan();
+      if (window.__ACTIVE_PAGE__ === 'adhkar') {
+        const wrap = document.querySelector('[data-adhkar-set]');
+        if (wrap) { const setId = wrap.getAttribute('data-adhkar-set'); if (ADHKAR_DATA) { const st = ADHKAR_DATA.sets.find(x => x.id === setId); if (st) renderAdhkarCards(st); } }
+        initAdhkarList();
+      }
+      if (window.__ACTIVE_PAGE__ === 'more') initMorePage();
       if (window.__ACTIVE_PAGE__ === 'schedule' && currentScheduleMonth) loadSchedule(currentScheduleMonth);
       if (window.__ACTIVE_PAGE__ === 'notifications') { renderNotifPage(); updateToggleUI(); }
       scheduleNotifications();
@@ -1066,6 +1359,15 @@
       await loadSchedule(month);
       document.getElementById('prev-month')?.addEventListener('click', () => loadSchedule(shiftMonth(currentScheduleMonth, -1)));
       document.getElementById('next-month')?.addEventListener('click', () => loadSchedule(shiftMonth(currentScheduleMonth, 1)));
+    }
+
+    if (page === 'adhkar') {
+      await initAdhkarSet();
+      await initAdhkarList();
+    }
+
+    if (page === 'more') {
+      initMorePage();
     }
 
     if (page === 'notifications') {
