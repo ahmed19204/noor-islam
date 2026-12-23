@@ -1551,7 +1551,178 @@ function soonPage(titleKey: string, title: string, bodyKey: string, body: string
     )
 }
 
-app.get('/quran', soonPage('quran', 'Quran', 'quranSoon', 'The mushaf page is the next stage of the build.', 'quran'))
+// ── Quran (Quran.com API v4 — page geometry, juz/hizb per page) ──────────────
+const QURAN_API = 'https://api.quran.com/api/v4'
+const quranCache = new Map<string, { at: number; data: any }>()
+
+async function quranGet(path: string): Promise<any> {
+  const hit = quranCache.get(path)
+  if (hit && Date.now() - hit.at < 6 * 60 * 60 * 1000) return hit.data
+  const res = await fetch(`${QURAN_API}${path}`, { headers: { accept: 'application/json' } })
+  if (!res.ok) throw new Error(`Quran API ${res.status}`)
+  const data = await res.json()
+  quranCache.set(path, { at: Date.now(), data })
+  return data
+}
+
+function arabicNumber(n: number): string {
+  const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
+  return String(n).split('').map((d) => digits[Number(d)] ?? d).join('')
+}
+
+const MUSHAF_CSS = `<style>
+.mushaf{position:relative;border-radius:14px;padding:14px 12px 10px;
+  background:linear-gradient(180deg,rgba(233,193,118,0.05),rgba(255,255,255,0.02));
+  border:1px solid rgba(233,193,118,0.30);
+  box-shadow:0 14px 40px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(233,193,118,0.08)}
+.mushaf .mband{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px}
+.mushaf .mband .bn{font-family:'Amiri',serif;font-size:16px;font-weight:700;color:#f0d9a6;letter-spacing:.5px;
+  padding:5px 16px;border-radius:8px;background:rgba(233,193,118,0.12);border:1px solid rgba(233,193,118,0.35)}
+.mushaf .bism{text-align:center;font-family:'Amiri',serif;font-size:16px;color:#e9c176;margin:2px 0 8px}
+.mushaf .mtext{font-family:'Amiri',serif;font-size:21px;line-height:2.05;color:#f4f7f5;text-align:justify;
+  text-align-last:center;direction:rtl;padding:0 4px}
+.mushaf .anum{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  padding:0 4px;margin:0 4px;border-radius:50%;border:1px solid rgba(233,193,118,0.55);color:#e9c176;
+  font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:800;vertical-align:middle}
+.mushaf .mfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:8px;
+  border-top:1px solid rgba(233,193,118,0.18);font-size:10.5px;color:#8fa39b;font-weight:600}
+.mushaf .mfoot .pg{font-size:11px;font-weight:800;color:#e9c176}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.pnav a,.pnav span{flex:1;text-align:center;font-size:12px;font-weight:800;text-decoration:none;color:#7ed7b7;
+  padding:11px 8px;border-radius:11px;background:rgba(126,215,183,0.10);border:1px solid rgba(126,215,183,0.28)}
+.pnav .off{color:#5f6b66;background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.07)}
+.srow2{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.045);
+  text-decoration:none;color:inherit}
+.srow2:last-child{border-bottom:0}
+.srow2 .num{width:30px;flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;
+  font-weight:800;color:#7ed7b7}
+.srow2 .nm{flex:1;min-width:0}
+.srow2 .nm b{font-size:13.5px;font-weight:700;display:block}
+.srow2 .nm span{font-size:10px;color:#8fa39b;margin-top:2px;display:block;font-weight:600}
+.srow2 .ar2{font-family:'Amiri',serif;font-size:17px;color:#e9c176;direction:rtl;white-space:nowrap}
+</style>`
+
+app.get('/quran', async (c) => {
+  let chapters: any[] = []
+  let failed = false
+  try {
+    const data = await quranGet('/chapters?language=ar')
+    chapters = data.chapters || []
+  } catch {
+    failed = true
+  }
+  const rows = chapters
+    .map((ch) => {
+      const startPage = (ch.pages && ch.pages[0]) || 1
+      return `<a class="srow2" href="/quran/page/${startPage}">
+        <span class="num">${ch.id}</span>
+        <span class="nm"><b>${ch.name_simple}</b><span>${ch.translated_name?.name || ''} · ${ch.verses_count} ${ch.revelation_place === 'makkah' ? '· Makkah' : '· Madinah'}</span></span>
+        <span class="ar2">${ch.name_arabic}</span>
+      </a>`
+    })
+    .join('')
+
+  return c.html(
+    renderPage(
+      'Noor Prayer Times - Quran',
+      `${MUSHAF_CSS}
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr">
+      <div><h1 class="sm" data-i18n="quran">Quran</h1><div class="v2-sub" data-i18n="mushafSub">Mushaf · 604 pages</div></div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div></div>
+    </header>
+    <div class="v2-body">
+      ${
+        failed
+          ? `<div class="v2-glass" style="padding:20px"><div class="v2-empty">The Quran text could not be loaded right now. Try again in a moment.</div></div>`
+          : `<div class="v2-glass">${rows}</div>`
+      }
+    </div>
+    ${bottomNav('quran')}
+  </div>
+</div>`,
+      'quran'
+    )
+  )
+})
+
+app.get('/quran/page/:n', async (c) => {
+  const raw = parseInt(c.req.param('n') || '1', 10)
+  const page = Math.min(Math.max(Number.isFinite(raw) ? raw : 1, 1), 604)
+  let verses: any[] = []
+  let chapters: any[] = []
+  let failed = false
+  try {
+    const [v, ch] = await Promise.all([
+      quranGet(`/verses/by_page/${page}?fields=text_uthmani&words=false&per_page=60`),
+      quranGet('/chapters?language=ar'),
+    ])
+    verses = v.verses || []
+    chapters = ch.chapters || []
+  } catch {
+    failed = true
+  }
+
+  const chapterName = (id: number) => chapters.find((x) => x.id === id)?.name_arabic || ''
+  // group the page's verses by surah so each new surah gets its own band
+  const blocks: { surah: number; items: any[] }[] = []
+  for (const v of verses) {
+    const surah = Number(String(v.verse_key).split(':')[0])
+    const last = blocks[blocks.length - 1]
+    if (last && last.surah === surah) last.items.push(v)
+    else blocks.push({ surah, items: [v] })
+  }
+
+  const body = blocks
+    .map((b) => {
+      const showBism = !(b.surah === 9) && !(b.surah === 1 && b.items[0].verse_number === 1)
+      const text = b.items
+        .map((v) => `${v.text_uthmani} <span class="anum">${arabicNumber(v.verse_number)}</span>`)
+        .join(' ')
+      return `<div class="mushaf" style="margin-bottom:10px">
+        <div class="mband"><span class="bn">سورة ${chapterName(b.surah)}</span></div>
+        ${showBism ? '<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>' : ''}
+        <div class="mtext">${text}</div>
+        <div class="mfoot"><span>${verses[0]?.juz_number ? 'الجزء ' + arabicNumber(verses[0].juz_number) : ''}</span>
+          <span class="pg">${arabicNumber(page)}</span>
+          <span>${verses[0]?.hizb_number ? 'الحزب ' + arabicNumber(verses[0].hizb_number) : ''}</span></div>
+      </div>`
+    })
+    .join('')
+
+  const surahLabel = blocks.map((b) => chapterName(b.surah)).filter(Boolean).join(' · ')
+
+  return c.html(
+    renderPage(
+      `Noor Prayer Times - Quran page ${page}`,
+      `${MUSHAF_CSS}
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr" style="padding-bottom:8px">
+      <a class="v2-back" href="/quran"><span class="ms" style="font-size:20px">arrow_back</span></a>
+      <div style="text-align:center;flex:1">
+        <div style="font-size:15px;font-weight:800">${surahLabel || 'المصحف'}</div>
+        <div class="v2-sub">${verses[0]?.juz_number ? 'Juz ' + verses[0].juz_number + ' · ' : ''}Page ${page} / 604</div>
+      </div>
+      <div class="v2-hact"><span class="ms" style="font-size:21px">bookmark_border</span></div>
+    </header>
+    <div class="v2-body">
+      ${failed ? '<div class="v2-glass" style="padding:20px"><div class="v2-empty">This page could not be loaded right now.</div></div>' : body}
+      <div class="pnav">
+        ${page > 1 ? `<a href="/quran/page/${page - 1}">‹ Previous</a>` : '<span class="off">‹ Previous</span>'}
+        <span style="flex:0 0 auto;background:none;border:none;color:#bdc9c2">${page} / 604</span>
+        ${page < 604 ? `<a href="/quran/page/${page + 1}">Next ›</a>` : '<span class="off">Next ›</span>'}
+      </div>
+    </div>
+    ${bottomNav('quran')}
+  </div>
+</div>`,
+      'quran'
+    )
+  )
+})
+
 app.get('/duas', soonPage('duas', 'Duas', 'duasSoon', 'Duas with their Arabic explanation arrive in the next stage.', 'duas'))
 
 app.get('/schedule', (c) => {
@@ -1634,34 +1805,16 @@ app.get('/notifications', (c) => {
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-3">
-          <div class="lg:col-span-8 flex flex-col gap-3">
+          <div class="lg:col-span-12 flex flex-col gap-3">
             <h3 class="text-[12px] leading-4 font-semibold uppercase tracking-widest text-[#bdc9c2]" data-i18n="dailyPrayers">Daily Prayers</h3>
             <div id="notif-prayer-list"></div>
-          </div>
-          <div class="lg:col-span-4 flex flex-col gap-3">
-            <h3 class="text-[12px] leading-4 font-semibold uppercase tracking-widest text-[#bdc9c2]" data-i18n="audioPreferences">Audio Preferences</h3>
-            <div class="glass-panel rounded-xl p-3 flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-[20px]">graphic_eq</span><span class="text-[20px] leading-7 font-semibold" data-i18n="globalAdhan">Global Adhan</span></div>
-                <button type="button" id="play-adhan-btn" onclick="window.NoorApp.playAdhanPreview()" class="text-primary hover:opacity-80"><span class="material-symbols-outlined text-[20px]">play_circle</span></button>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-[#bdc9c2] text-[14px]" data-i18n="volume">Volume</span>
-                <span id="volume-display">80%</span>
-              </div>
-              <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.8" class="w-full" oninput="window.NoorApp.setVolume(this.value)">
-              <div class="flex items-center justify-between">
-                <span class="text-[#bdc9c2] text-sm" data-i18n="mute">Mute</span>
-                <label class="noor-switch-label"><input type="checkbox" id="mute-toggle" class="sr-only" onchange="window.NoorApp.toggleMute()"><span class="noor-switch"><span></span></span></label>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </div>
   </main>
   ${footer()}
-  ${bottomNav('alerts')}
+  ${bottomNav('more')}
 </div>`,
       'notifications'
     )
