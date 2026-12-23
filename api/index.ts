@@ -1052,11 +1052,13 @@ function renderPage(title: string, bodyContent: string, activePage = 'home') {
   <meta name="application-name" content="Noor Prayer Times">
   <meta name="msapplication-TileColor" content="#111415">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link href="/static/styles.css" rel="stylesheet">
+  <link href="/static/noor-v2.css" rel="stylesheet">
 </head>
-<body class="min-h-screen antialiased" style="background:#111415;color:#e1e3e4;font-family:'Manrope',sans-serif;">
+<body class="min-h-screen antialiased has-v2-nav" style="background:#111415;color:#e1e3e4;font-family:'Manrope',sans-serif;">
   ${bodyContent}
   <script>
     window.__ACTIVE_PAGE__ = '${activePage}';
@@ -1093,22 +1095,21 @@ function dashboardTopBar() {
 function bottomNav(active: string) {
   const items = [
     { href: '/home', key: 'home', icon: 'mosque', labelKey: 'home' },
-    { href: '/schedule', key: 'schedule', icon: 'calendar_month', labelKey: 'schedule' },
-    { href: '/notifications', key: 'alerts', icon: 'notifications', labelKey: 'alerts' },
-    { href: '/admin', key: 'admin', icon: 'dashboard_customize', labelKey: 'admin' },
+    { href: '/quran', key: 'quran', icon: 'menu_book', labelKey: 'quran' },
+    { href: '/adhkar', key: 'adhkar', icon: 'wb_sunny', labelKey: 'adhkar' },
+    { href: '/duas', key: 'duas', icon: 'volunteer_activism', labelKey: 'duas' },
+    { href: '/more', key: 'more', icon: 'apps', labelKey: 'more' },
   ]
-  return `<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/20 backdrop-blur-xl border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.3)]">
-  <div class="flex justify-around items-center px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+  return `<nav class="v2-tabbar">
     ${items
       .map(
-        (it) => `<a href="${it.href}" class="flex flex-col items-center justify-center active:scale-90 duration-200 transition-all no-underline ${active === it.key ? 'text-primary bg-primary/10 rounded-xl px-4 py-1' : 'text-[#bdc9c2] hover:text-primary'}">
-      <span class="material-symbols-outlined mb-1 ${active === it.key ? 'icon-filled' : ''}">${it.icon}</span>
-      <span class="text-[12px] leading-4 font-semibold" data-i18n="${it.labelKey}">${it.labelKey}</span>
+        (it) => `<a href="${it.href}" class="v2-tab${active === it.key ? ' active' : ''}">
+      <span class="ico"><span class="ms${active === it.key ? ' fill' : ''}">${it.icon}</span></span>
+      <span data-i18n="${it.labelKey}">${it.labelKey}</span>
     </a>`
       )
       .join('')}
-  </div>
-</nav>`
+  </nav>`
 }
 
 function footer() {
@@ -1118,6 +1119,102 @@ function footer() {
     <p class="text-[#bdc9c2] text-[14px] leading-5 font-medium">Developed by Ahmed Hussien</p>
   </div>
 </footer>`
+}
+
+
+// ── Ramadan (Hijri) helpers ───────────────────────────────────────────────────
+type RamadanInfo = { active: boolean; year: number; day: number; length: number; month: number }
+
+function hijriParts(date: Date): { year: number; month: number; day: number } {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+      timeZone: APP_TIMEZONE, year: 'numeric', month: 'numeric', day: 'numeric',
+    })
+    const parts = fmt.formatToParts(date)
+    const get = (t: string) => Number(parts.find((p) => p.type === t)?.value || 0)
+    return { year: get('year'), month: get('month'), day: get('day') }
+  } catch {
+    // No Islamic calendar data in this ICU build: Ramadan mode simply stays off.
+    return { year: 0, month: 0, day: 0 }
+  }
+}
+
+function ramadanInfo(): RamadanInfo {
+  const now = new Date()
+  const h = hijriParts(now)
+  if (h.month !== 9) return { active: false, year: h.year, day: 0, length: 0, month: h.month }
+  // Find the first day of Ramadan and its length by walking the calendar.
+  const dayMs = 86400000
+  let first = 0
+  while (first > -40 && hijriParts(new Date(now.getTime() + (first - 1) * dayMs)).month === 9) first -= 1
+  let length = 1
+  while (length < 31 && hijriParts(new Date(now.getTime() + (first + length) * dayMs)).month === 9) length += 1
+  return { active: true, year: h.year, day: h.day, length, month: 9 }
+}
+
+// ?ramadan=1 forces the Ramadan home on (preview), ?ramadan=0 forces it off.
+// Without a flag the mode follows the Hijri calendar, so production is only in
+// Ramadan mode while Ramadan is actually on.
+function isRamadanMode(c: any): RamadanInfo {
+  const info = ramadanInfo()
+  const flag = (c.req.query('ramadan') || '').trim()
+  if (flag === '1') return { ...info, active: true, day: info.active ? info.day : 1, length: info.active ? info.length : 30 }
+  if (flag === '0') return { ...info, active: false }
+  return info
+}
+
+function hijriYearLabel(info: RamadanInfo) {
+  return info.year || 1448
+}
+
+// ── Adhkar sets (text lives in /static/adhkar.json, served to the reader) ────
+const ADHKAR_SETS = [
+  { id: 'morning', key: 'adhkarMorning', ar: 'أذكار الصباح', icon: 'wb_sunny', count: 26 },
+  { id: 'evening', key: 'adhkarEvening', ar: 'أذكار المساء', icon: 'nights_stay', count: 24 },
+  { id: 'istighfar', key: 'adhkarIstighfar', ar: 'أذكار الاستغفار', icon: 'autorenew', count: 6, daily: true },
+  { id: 'after-prayer', key: 'adhkarAfterPrayer', ar: 'أذكار بعد الصلاة', icon: 'mosque', count: 8 },
+  { id: 'sleep', key: 'adhkarSleep', ar: 'أذكار النوم', icon: 'bedtime', count: 13 },
+  { id: 'waking', key: 'adhkarWaking', ar: 'أذكار الاستيقاظ', icon: 'wb_twilight', count: 4 },
+  { id: 'anxiety', key: 'adhkarAnxiety', ar: 'أذكار الهم والحزن', icon: 'favorite', count: 6 },
+  { id: 'travel', key: 'adhkarTravel', ar: 'أذكار السفر', icon: 'directions_car', count: 5 },
+  { id: 'salawat', key: 'adhkarSalawat', ar: 'أذكار الصلاة على النبي', icon: 'volunteer_activism', count: 5 },
+]
+
+function v2Header(opts: { title: string; titleKey?: string; sub?: string; subKey?: string; back?: string; ramadan?: boolean; extra?: string }) {
+  const title = opts.titleKey
+    ? `<h1 class="sm" data-i18n="${opts.titleKey}">${opts.title}</h1>`
+    : `<h1>${opts.title}</h1>`
+  const sub = opts.sub
+    ? `<div class="v2-sub"${opts.subKey ? ` data-i18n="${opts.subKey}"` : ''}>${opts.sub}</div>`
+    : ''
+  return `<header class="v2-hdr">
+    ${opts.back ? `<a class="v2-back" href="${opts.back}"><span class="ms" style="font-size:20px">arrow_back</span></a>` : `<div>${title}${sub}</div>`}
+    <div class="v2-hact">
+      ${opts.extra || ''}
+      <div id="lang-switcher" class="v2-lang"></div>
+    </div>
+  </header>`
+}
+
+function ramadanHero(info: RamadanInfo) {
+  const star = (top: number, left: number, size: number, op: number) =>
+    `<i style="top:${top}px;left:${left}px;width:${size}px;height:${size}px;opacity:${op}"></i>`
+  return `<section class="v2-hero ram2">
+    <div class="v2-stars">${star(12, 66, 3, 0.85)}${star(44, 26, 2.5, 0.6)}${star(80, 104, 2.5, 0.5)}${star(22, 148, 3, 0.8)}${star(100, 146, 2, 0.45)}${star(62, 14, 2, 0.5)}${star(118, 60, 2, 0.4)}${star(6, 120, 2, 0.45)}</div>
+    <div class="v2-lantern"><div class="chain"></div><div class="dome"></div><div class="lbody"></div><div class="foot"></div><div class="tail"></div></div>
+    <div style="position:relative;z-index:1;max-width:230px">
+      <div class="v2-rmz">رَمَضَان كَرِيم</div>
+      <div class="v2-eyebrow ar" style="margin-top:8px">الإفطار في</div>
+      <div class="v2-iftar" id="ramadan-iftar">--:--:--</div>
+      <div class="ar" style="font-size:12.5px;font-weight:700;color:rgba(233,193,118,0.85);margin-top:4px;direction:rtl">المغرب &middot; <span id="ramadan-maghrib" style="font-family:Manrope;font-variant-numeric:tabular-nums">--:--</span></div>
+      <div class="v2-sub2">
+        <span class="l"><span class="ar" style="font-size:13px;color:#d8c39a;display:block;direction:rtl">السحور ينتهي في</span><span style="color:#a99c85;font-weight:600"><span class="ar" style="font-size:11.5px;direction:rtl">الفجر</span> &middot; <span id="ramadan-fajr">--:--</span></span></span>
+        <span class="v" id="ramadan-suhoor">--:--:--</span>
+      </div>
+      <div class="v2-fastbar"><i id="ramadan-bar"></i></div>
+      <div class="v2-fastmeta"><span id="ramadan-fasted">&nbsp;</span><span id="ramadan-total">&nbsp;</span></div>
+    </div>
+  </section>`
 }
 
 // ── Pages ────────────────────────────────────────────────────────────────────
@@ -1222,97 +1319,240 @@ app.get('/landing', (c) => {
 })
 
 app.get('/home', (c) => {
+  const rm = isRamadanMode(c)
+  const hero = rm.active
+    ? ramadanHero(rm)
+    : `<section class="v2-hero">
+        <div class="deco"><span class="ms">mosque</span></div>
+        <div class="v2-eyebrow" data-i18n="currentPrayer">Current Prayer</div>
+        <div class="v2-hero-name" id="current-prayer" data-i18n="noData">Prayer times are not available for today yet.</div>
+        <div class="v2-hero-sub" data-i18n="nextPrayerIn">Next prayer in:</div>
+        <div class="v2-hero-count" id="countdown">--:--:--</div>
+        <div class="v2-hero-next" id="next-prayer-label"></div>
+      </section>`
+
+  const ramadanStrip = `
+      <div class="v2-stitle"><h2 data-i18n="ramadan">Ramadan</h2><a href="/duas" data-i18n="duas">Duas</a></div>
+      <div class="v2-explore">
+        <div class="v2-ex"><span class="ms fill v2-gold">nightlight</span><b id="ramadan-day">Day ${rm.day}</b><span data-i18n="ofRamadan">of Ramadan</span></div>
+        <div class="v2-ex"><span class="ms fill v2-gold">mosque</span><b id="ramadan-iftar-time">--:--</b><span data-i18n="iftar">Iftar</span></div>
+        <div class="v2-ex"><span class="ms fill v2-gold">wb_twilight</span><b id="ramadan-suhoor-time">--:--</b><span data-i18n="suhoor">Suhoor</span></div>
+      </div>
+      <a class="v2-glass" href="/duas" style="display:block;margin-top:9px;padding:13px 15px;border-color:rgba(233,193,118,0.28);background:rgba(233,193,118,0.05);text-decoration:none;color:inherit">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="v2-eyebrow v2-gold" data-i18n="duaAtIftar">Dua at iftar</span>
+          <span class="ms" style="font-size:16px;color:#e9c176">chevron_right</span>
+        </div>
+        <div class="ar" style="font-size:14.5px;line-height:1.9;color:#f3e6c9;text-align:right;margin-top:5px">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>
+      </a>`
+
+  const exploreStrip = `
+      <div class="v2-stitle"><h2 data-i18n="explore">Explore</h2><a href="/more" data-i18n="all">All</a></div>
+      <div class="v2-explore">
+        <a class="v2-ex" href="/quran"><span class="ms fill">menu_book</span><b data-i18n="quran">Quran</b><span data-i18n="quranSub">Mushaf pages</span></a>
+        <a class="v2-ex" href="/adhkar"><span class="ms fill">auto_stories</span><b data-i18n="adhkar">Adhkar</b><span data-i18n="adhkarSub">9 sets</span></a>
+        <a class="v2-ex" href="/duas"><span class="ms fill">volunteer_activism</span><b data-i18n="duas">Duas</b><span data-i18n="duasSub">Rizq, ease, distress</span></a>
+      </div>`
+
   return c.html(
     renderPage(
-      'Noor Prayer Times - Home',
+      rm.active ? 'Noor Prayer Times - Ramadan' : 'Noor Prayer Times - Home',
       `
-<div class="min-h-screen pb-24 md:pb-0 ambient-glow">
-  ${dashboardTopBar()}
-  <main class="max-w-[1200px] mx-auto px-5 pt-6 pb-20 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-6 relative page-enter">
-    <div class="md:col-span-8 flex flex-col gap-6">
-      <div class="home-info-row flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-        <div class="info-chip flex items-center gap-1 text-[#bdc9c2]">
-          <span class="material-symbols-outlined text-primary">location_on</span>
-          <span class="text-[20px] leading-7 font-semibold" data-i18n="city">Nizhny Novgorod</span>
-        </div>
-        <div class="home-time-stack flex flex-col items-end">
-          <div class="info-chip info-chip-subtle flex items-center gap-1">
-            <span class="material-symbols-outlined text-[#e9c176]">calendar_today</span>
-            <span id="live-date" class="text-[14px] leading-5 font-medium text-[#bdc9c2]"></span>
-          </div>
-          <div class="info-chip info-chip-subtle flex items-center gap-1">
-            <span class="material-symbols-outlined text-[#e9c176]">schedule</span>
-            <span id="live-clock" class="text-[20px] leading-7 font-semibold text-primary tracking-widest">00:00</span>
-            <span class="text-[14px] text-[#bdc9c2]" data-i18n="timezoneLabel">Moscow Time</span>
-          </div>
-        </div>
+<div class="v2${rm.active ? ' ram' : ''}">
+  <div class="v2-inner">
+    <header class="v2-hdr">
+      <div>
+        <h1>Noor</h1>
+        ${
+          rm.active
+            ? `<div class="v2-sub" id="ramadan-sub" data-rm-year="${hijriYearLabel(rm)}" data-rm-day="${rm.day}" data-rm-len="${rm.length}">Ramadan ${hijriYearLabel(rm)} &middot; Day ${rm.day}</div>`
+            : `<div class="v2-sub" data-i18n="prayerTimes">Prayer Times</div>`
+        }
+      </div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div><span class="ms">account_circle</span></div>
+    </header>
+    <div class="v2-body">
+      <div class="v2-locrow">
+        <div class="v2-loc"><span class="ms fill">location_on</span><span data-i18n="city">Nizhny Novgorod</span></div>
+        <div class="v2-clock"><span class="ms">calendar_today</span><span id="live-date"></span><span style="color:#3d4644">|</span><b id="live-clock">00:00</b></div>
       </div>
 
-      <div class="prayer-hero-card glass-panel-active rounded-xl p-6 flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden">
-        <div class="absolute -right-20 -top-20 opacity-10 pointer-events-none"><span class="material-symbols-outlined text-[200px] icon-filled">mosque</span></div>
-        <div class="prayer-hero-copy z-10 w-full text-center md:text-left">
-          <p class="text-[14px] leading-5 font-medium text-primary mb-1 tracking-widest uppercase" data-i18n="currentPrayer">Current Prayer</p>
-          <h2 id="current-prayer" class="text-[36px] md:text-[48px] leading-[44px] md:leading-[56px] tracking-[-0.02em] font-bold mb-2" data-i18n="noData">Prayer times are not available for today yet.</h2>
-          <p class="text-[#bdc9c2]" data-i18n="nextPrayerIn">Next prayer in:</p>
-        </div>
-        <div class="prayer-countdown-wrap z-10 flex flex-col items-center md:items-end w-full">
-          <div id="countdown" class="text-[36px] md:text-[48px] leading-[44px] md:leading-[56px] tracking-[-0.02em] font-bold text-[#e9c176] tracking-widest tabular-nums">--:--:--</div>
-          <p id="next-prayer-label" class="text-[14px] leading-5 font-medium text-[#e9c176]/70 uppercase tracking-widest mt-1" data-i18n="today">Today</p>
-        </div>
-      </div>
+      ${hero}
 
-      <div class="glass-panel rounded-xl p-6 mt-3">
-        <h3 class="text-[24px] leading-8 font-semibold mb-6" data-i18n="todaySchedule">Today's Schedule</h3>
-        <div id="prayer-list" class="flex flex-col">
-          <div class="py-6 text-[#bdc9c2]" data-i18n="noData">Prayer times are not available for today yet.</div>
-        </div>
-      </div>
+      <div class="v2-stitle"><h2 data-i18n="todaySchedule">Today's Schedule</h2><a href="/schedule" data-i18n="fullMonth">Full month</a></div>
+      <div class="v2-glass"><div id="prayer-list"><div class="v2-empty" data-i18n="noData">Prayer times are not available for today yet.</div></div></div>
+
+      ${rm.active ? ramadanStrip : exploreStrip}
     </div>
-
-    <div class="md:col-span-4 flex flex-col gap-6">
-      <div class="glass-panel rounded-xl p-6 flex flex-col gap-6">
-        <h3 class="text-[24px] leading-8 font-semibold" data-i18n="notifications">Notifications</h3>
-        <div id="notification-toggles">
-          <div class="flex justify-between items-center py-1 border-b border-white/5">
-            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-[#e9c176]">notifications_active</span><span data-i18n="adhanAudio">Adhan Audio</span></div>
-            <button id="toggle-adhan" class="noor-switch is-on" type="button" aria-pressed="true" onclick="window.NoorApp.toggleAdhan()"><span></span></button>
-          </div>
-          <div class="flex justify-between items-center py-1 border-b border-white/5">
-            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-[#e9c176]">vibration</span><span data-i18n="vibrateBefore">Vibrate Before</span></div>
-            <button id="toggle-vibrate" class="noor-switch" type="button" aria-pressed="false" onclick="window.NoorApp.toggleVibrate()"><span></span></button>
-          </div>
-          <div class="flex justify-between items-center py-1">
-            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-[#e9c176]">notifications</span><span data-i18n="pushAlerts">Push Alerts</span></div>
-            <button id="toggle-push" class="noor-switch is-on" type="button" aria-pressed="true" onclick="window.NoorApp.togglePush()"><span></span></button>
-          </div>
-        </div>
-        <div class="border-t border-white/5 pt-3">
-          <label class="text-[12px] leading-4 font-semibold text-[#bdc9c2] uppercase tracking-widest" data-i18n="reminderBefore">Remind before prayer</label>
-          <div class="flex gap-2 mt-2">
-            <button class="reminder-btn px-3 py-1 rounded-full text-xs border border-white/10 text-[#bdc9c2] hover:bg-primary/20 hover:text-primary transition-colors" data-minutes="5">5 min</button>
-            <button class="reminder-btn px-3 py-1 rounded-full text-xs border border-white/10 text-[#bdc9c2] hover:bg-primary/20 hover:text-primary transition-colors" data-minutes="10">10 min</button>
-            <button class="reminder-btn px-3 py-1 rounded-full text-xs border border-white/10 text-[#bdc9c2] hover:bg-primary/20 hover:text-primary transition-colors" data-minutes="15">15 min</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-panel rounded-xl overflow-hidden h-48 relative border-none">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#111415] to-transparent z-10"></div>
-        <img alt="Mosque Interior" class="w-full h-full object-cover opacity-60" src="${MOSQUE_IMG_URL}">
-        <div class="absolute bottom-4 left-4 z-20">
-          <p class="text-[12px] leading-4 font-semibold text-[#e9c176] mb-1 uppercase tracking-wider" data-i18n="inspiration">Inspiration</p>
-          <p class="text-base" data-i18n="quote">"Indeed, prayer has been decreed upon the believers a decree of specified times."</p>
-        </div>
-      </div>
-    </div>
-  </main>
-  ${footer()}
-  ${bottomNav('home')}
+    ${bottomNav('home')}
+  </div>
 </div>`,
       'home'
     )
   )
 })
+
+// ── Adhkar ───────────────────────────────────────────────────────────────────
+app.get('/adhkar', (c) => {
+  const grid = ADHKAR_SETS.filter((x) => !['morning', 'evening', 'salawat'].includes(x.id))
+  const salawat = ADHKAR_SETS.find((x) => x.id === 'salawat')!
+  return c.html(
+    renderPage(
+      'Noor Prayer Times - Adhkar',
+      `
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr">
+      <div><h1 class="sm" data-i18n="adhkar">Adhkar</h1><div class="v2-sub" data-i18n="adhkarSub2">Morning, evening &amp; more</div></div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div></div>
+    </header>
+    <div class="v2-body">
+      <a class="v2-resume2" id="adhkar-resume" href="/adhkar/morning">
+        <div class="ic"><span class="ms fill" style="font-size:20px;color:#7ed7b7">menu_book</span></div>
+        <div style="flex:1"><div class="t" id="resume-title">Continue</div><div class="s" id="resume-sub" data-i18n="resumeHint">pick up where you stopped</div></div>
+        <span class="ms" style="color:#7ed7b7">arrow_forward</span>
+      </a>
+
+      <div class="v2-stitle"><h2 data-i18n="today">Today</h2><span id="adhkar-reset" style="cursor:pointer" data-i18n="reset">Reset</span></div>
+      <div class="v2-tiles">
+        <a class="v2-tile m" href="/adhkar/morning"><span class="ms bg2">wb_sunny</span><b data-i18n="adhkarMorning">Morning</b><div class="ar2">أذكار الصباح</div><div class="c" id="tile-morning">&mdash;</div></a>
+        <a class="v2-tile e" href="/adhkar/evening"><span class="ms bg2">nights_stay</span><b data-i18n="adhkarEvening">Evening</b><div class="ar2">أذكار المساء</div><div class="c" id="tile-evening">&mdash;</div></a>
+      </div>
+
+      <div class="v2-stitle"><h2 data-i18n="allAdhkar">All adhkar</h2><span>${ADHKAR_SETS.length} <span data-i18n="setsWord">sets</span></span></div>
+      <div class="v2-grid2">
+        ${grid
+          .map(
+            (x) => `<a class="v2-gset" href="/adhkar/${x.id}">
+          <div class="top2"><span class="ms fill" style="font-size:19px;color:#e9c176">${x.icon}</span>${x.daily ? '<span style="font-size:9px;font-weight:800;color:#7ed7b7" data-i18n="daily">DAILY</span>' : ''}</div>
+          <b data-i18n="${x.key}">${x.id}</b><div class="ar3">${x.ar}</div>
+          <div class="c" data-adhkar-count="${x.id}">${x.count}</div>
+        </a>`
+          )
+          .join('')}
+      </div>
+      <a class="v2-gset v2-wide" href="/adhkar/${salawat.id}">
+        <span class="ms fill" style="font-size:20px;color:#e9c176">${salawat.icon}</span>
+        <div style="flex:1"><b style="margin-top:0" data-i18n="${salawat.key}">${salawat.id}</b><div class="ar3">${salawat.ar}</div></div>
+        <div class="c" style="margin-top:0" data-adhkar-count="${salawat.id}">${salawat.count}</div>
+      </a>
+    </div>
+    ${bottomNav('adhkar')}
+  </div>
+</div>`,
+      'adhkar'
+    )
+  )
+})
+
+app.get('/adhkar/:id', (c) => {
+  const id = c.req.param('id')
+  const set = ADHKAR_SETS.find((x) => x.id === id)
+  if (!set) return c.redirect('/adhkar')
+  return c.html(
+    renderPage(
+      `Noor Prayer Times - ${set.id}`,
+      `
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr" style="padding-bottom:8px">
+      <a class="v2-back" href="/adhkar"><span class="ms" style="font-size:20px">arrow_back</span></a>
+      <div style="text-align:center;flex:1">
+        <div style="font-size:15px;font-weight:800" data-i18n="${set.key}">${set.id}</div>
+        <div class="v2-sub" id="adhkar-progress-label" data-count="${set.count}"></div>
+      </div>
+      <div class="v2-hact"><span class="ms" id="adhkar-restart" style="font-size:21px;cursor:pointer">restart_alt</span></div>
+    </header>
+    <div class="v2-body" data-adhkar-set="${set.id}">
+      <div class="v2-pbar"><i id="adhkar-bar" style="width:0"></i></div>
+      <div class="ar" style="text-align:center;font-size:15px;color:#cbbfa6;margin-bottom:4px">${set.ar}</div>
+      <div class="ar" style="text-align:center;font-size:10.5px;color:#7f8d87;margin-bottom:10px">المصدر: حصن المسلم — سعيد بن علي بن وهف القحطاني</div>
+      <div id="adhkar-list"><div class="v2-empty" data-i18n="loading">Loading...</div></div>
+    </div>
+    ${bottomNav('adhkar')}
+  </div>
+</div>`,
+      'adhkar'
+    )
+  )
+})
+
+// ── More (schedule, notifications, admin live here now) ──────────────────────
+app.get('/more', (c) => {
+  const rm = ramadanInfo()
+  return c.html(
+    renderPage(
+      'Noor Prayer Times - More',
+      `
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr">
+      <div><h1 class="sm" data-i18n="more">More</h1></div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div></div>
+    </header>
+    <div class="v2-body">
+      <div class="v2-glass" style="padding:14px 15px;display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(126,215,183,0.12);border:1px solid rgba(126,215,183,0.3);display:flex;align-items:center;justify-content:center">
+          <span class="ms fill" style="color:#7ed7b7;font-size:24px">mosque</span></div>
+        <div><div style="font-size:14px;font-weight:800">Noor Prayer Times</div>
+          <div style="font-size:10.5px;color:#8fa39b;margin-top:2px;font-weight:600"><span data-i18n="city">Nizhny Novgorod</span> &middot; <span data-i18n="timezoneLabel">Moscow Time</span></div></div>
+      </div>
+
+      <div class="v2-stitle"><h2 data-i18n="prayerSection">Prayer</h2></div>
+      <div class="v2-glass">
+        <a class="v2-dua-item" href="/schedule"><span class="ms fill" style="color:#7ed7b7">calendar_month</span><div><div class="t" data-i18n="monthlySchedule">Monthly Schedule</div><div class="s" data-i18n="scheduleSub">From the mosque sheet</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+        <a class="v2-dua-item" href="/notifications"><span class="ms fill" style="color:#7ed7b7">notifications</span><div><div class="t" data-i18n="notifications">Notifications</div><div class="s" data-i18n="notifSub">Adhan, vibration, reminders</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+      </div>
+
+      <div class="v2-stitle"><h2 data-i18n="contentSection">Content</h2></div>
+      <div class="v2-glass">
+        <a class="v2-dua-item" href="/quran"><span class="ms fill" style="color:#e9c176">menu_book</span><div><div class="t" data-i18n="quran">Quran</div><div class="s" data-i18n="quranSub">Mushaf pages</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+        <a class="v2-dua-item" href="/adhkar"><span class="ms fill" style="color:#e9c176">wb_sunny</span><div><div class="t" data-i18n="adhkar">Adhkar</div><div class="s" data-i18n="adhkarSub">9 sets</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+        <a class="v2-dua-item" href="/duas"><span class="ms fill" style="color:#e9c176">volunteer_activism</span><div><div class="t" data-i18n="duas">Duas</div><div class="s" data-i18n="duasSub">Rizq, ease, distress</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+      </div>
+
+      <div class="v2-stitle"><h2 data-i18n="appSection">App</h2></div>
+      <div class="v2-glass">
+        <div class="v2-dua-item"><span class="ms fill" style="color:#bdc9c2">nightlight</span><div><div class="t" data-i18n="ramadanMode">Ramadan mode</div><div class="s" data-i18n="ramadanModeSub">Automatic, in season</div></div><span style="font-size:11px;font-weight:800;color:${rm.active ? '#e9c176' : '#7ed7b7'}">${rm.active ? 'ON' : 'AUTO'}</span></div>
+        <div class="v2-dua-item" id="more-language" style="cursor:pointer"><span class="ms fill" style="color:#bdc9c2">language</span><div><div class="t" data-i18n="language">Language</div><div class="s" id="more-language-value">RU</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></div>
+        <a class="v2-dua-item" href="/admin"><span class="ms fill" style="color:#bdc9c2">dashboard_customize</span><div><div class="t" data-i18n="admin">Admin</div><div class="s" data-i18n="adminSub">Prayer sheet &amp; data</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+      </div>
+    </div>
+    ${bottomNav('more')}
+  </div>
+</div>`,
+      'more'
+    )
+  )
+})
+
+function soonPage(titleKey: string, title: string, bodyKey: string, body: string, active: string) {
+  return (c: any) =>
+    c.html(
+      renderPage(
+        `Noor Prayer Times - ${title}`,
+        `
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr"><div><h1 class="sm" data-i18n="${titleKey}">${title}</h1></div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div></div></header>
+    <div class="v2-body">
+      <div class="v2-glass" style="padding:22px 18px;text-align:center">
+        <span class="ms" style="font-size:34px;color:#e9c176">auto_awesome</span>
+        <div style="font-size:15px;font-weight:800;margin-top:10px" data-i18n="${titleKey}">${title}</div>
+        <div style="font-size:12.5px;color:#9fb0a8;margin-top:6px;line-height:1.6" data-i18n="${bodyKey}">${body}</div>
+      </div>
+    </div>
+    ${bottomNav(active)}
+  </div>
+</div>`,
+        active
+      )
+    )
+}
+
+app.get('/quran', soonPage('quran', 'Quran', 'quranSoon', 'The mushaf page is the next stage of the build.', 'quran'))
+app.get('/duas', soonPage('duas', 'Duas', 'duasSoon', 'Duas with their Arabic explanation arrive in the next stage.', 'duas'))
 
 app.get('/schedule', (c) => {
   return c.html(
