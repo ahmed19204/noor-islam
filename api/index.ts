@@ -1271,7 +1271,7 @@ app.get('/landing', (c) => {
         <h1 class="text-[36px] md:text-[48px] leading-[44px] md:leading-[56px] tracking-[-0.02em] font-bold mb-6">
           <span data-i18n="heroTitleStart">Find Peace in</span> <span class="text-primary block md:inline" data-i18n="heroTitleAccent">Every Moment</span>
         </h1>
-        <p class="text-[18px] leading-7 text-[#bdc9c2] mb-8 max-w-xl" data-i18n="heroDescription">Accurate prayer times, serene Adhan notifications, and monthly schedules designed for a focused, distraction-free spiritual environment.</p>
+        <p class="text-[18px] leading-7 text-[#bdc9c2] mb-8 max-w-xl" data-i18n="heroDescription">Accurate prayer times, gentle reminders, and monthly schedules designed for a focused, distraction-free spiritual environment.</p>
         <a href="/home" class="bg-primary text-[#00382a] text-[20px] leading-7 font-semibold px-8 py-4 rounded-full shadow-[0_10px_30px_rgba(126,215,183,0.3)] hover:scale-105 transition-all duration-300 flex items-center gap-3 group">
           <span data-i18n="cta">Get Started</span>
           <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
@@ -1298,7 +1298,7 @@ app.get('/landing', (c) => {
           <div class="absolute -right-10 -top-10 opacity-5 pointer-events-none transition-transform group-hover:rotate-12 duration-700"><span class="material-symbols-outlined text-[200px]">notifications_active</span></div>
           <div class="z-10 flex flex-col h-full">
             <div class="w-12 h-12 bg-[#af8b47]/20 rounded-xl flex items-center justify-center mb-6 border border-[#af8b47]/30"><span class="material-symbols-outlined text-[#af8b47] text-2xl icon-filled">notifications</span></div>
-            <h3 class="text-[20px] leading-7 font-semibold mb-4" data-i18n="featureAdhanTitle">Serene Adhan Alerts</h3>
+            <h3 class="text-[20px] leading-7 font-semibold mb-4" data-i18n="featureAdhanTitle">Serene Prayer Reminders</h3>
             <p class="text-[#bdc9c2] flex-grow" data-i18n="featureAdhanBody">Gentle, beautiful notifications that slide in to remind you of prayer times.</p>
           </div>
         </div>
@@ -1497,7 +1497,7 @@ app.get('/more', (c) => {
       <div class="v2-stitle"><h2 data-i18n="prayerSection">Prayer</h2></div>
       <div class="v2-glass">
         <a class="v2-dua-item" href="/schedule"><span class="ms fill" style="color:#7ed7b7">calendar_month</span><div><div class="t" data-i18n="monthlySchedule">Monthly Schedule</div><div class="s" data-i18n="scheduleSub">From the mosque sheet</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
-        <a class="v2-dua-item" href="/notifications"><span class="ms fill" style="color:#7ed7b7">notifications</span><div><div class="t" data-i18n="notifications">Notifications</div><div class="s" data-i18n="notifSub">Adhan, vibration, reminders</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+        <a class="v2-dua-item" href="/notifications"><span class="ms fill" style="color:#7ed7b7">notifications</span><div><div class="t" data-i18n="notifications">Notifications</div><div class="s" data-i18n="notifSub">Vibration and reminders</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
       </div>
 
       <div class="v2-stitle"><h2 data-i18n="contentSection">Content</h2></div>
@@ -1869,7 +1869,7 @@ app.get('/notifications', (c) => {
       <div class="max-w-[1200px] mx-auto px-5 py-6 md:py-12 flex flex-col gap-6 page-enter">
         <div class="mb-3">
           <h1 class="text-[24px] leading-8 font-semibold" data-i18n="notifTitle">Notification Settings</h1>
-          <p class="text-[#bdc9c2] mt-1" data-i18n="notifSubtitle">Manage your spiritual reminders and Adhan preferences.</p>
+          <p class="text-[#bdc9c2] mt-1" data-i18n="notifSubtitle">Manage your prayer reminders.</p>
         </div>
 
         <div class="bg-primary/10 backdrop-blur-xl border border-white/10 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative overflow-hidden">
