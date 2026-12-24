@@ -1278,7 +1278,8 @@
           document.getElementById('admin-dashboard').classList.remove('hidden');
           this.refreshMonths();
         } else {
-          errEl.textContent = json.error?.message || t('adminInvalidPassword');
+          // The server answers "Invalid password" in English; show it in the interface language.
+          errEl.textContent = t('adminInvalidPassword');
           errEl.classList.remove('hidden');
         }
       } catch { errEl.textContent = t('adminNetworkError'); errEl.classList.remove('hidden'); }
