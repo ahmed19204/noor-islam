@@ -1116,7 +1116,7 @@ function footer() {
   return `<footer class="w-full border-t border-white/5 py-8 mt-12 z-10 relative" style="background:#0c0f10">
   <div class="max-w-[1200px] mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-4">
     <div class="flex items-center gap-2 opacity-70"><span class="material-symbols-outlined text-xl">mosque</span><span class="text-[20px] leading-7 font-semibold tracking-tight">Noor</span></div>
-    <p class="text-[#bdc9c2] text-[14px] leading-5 font-medium">Developed by Ahmed Hussien</p>
+    <p class="text-[#bdc9c2] text-[14px] leading-5 font-medium" data-i18n="developedBy">Developed by Ahmed Hussien</p>
   </div>
 </footer>`
 }
@@ -1513,7 +1513,7 @@ app.get('/more', (c) => {
 
       <div class="v2-stitle"><h2 data-i18n="appSection">App</h2></div>
       <div class="v2-glass">
-        <div class="v2-dua-item"><span class="ms fill" style="color:#bdc9c2">nightlight</span><div><div class="t" data-i18n="ramadanMode">Ramadan mode</div><div class="s" data-i18n="ramadanModeSub">Automatic, in season</div></div><span style="font-size:11px;font-weight:800;color:${rm.active ? '#e9c176' : '#7ed7b7'}">${rm.active ? 'ON' : 'AUTO'}</span></div>
+        <div class="v2-dua-item"><span class="ms fill" style="color:#bdc9c2">nightlight</span><div><div class="t" data-i18n="ramadanMode">Ramadan mode</div><div class="s" data-i18n="ramadanModeSub">Automatic, in season</div></div><span style="font-size:11px;font-weight:800;color:${rm.active ? '#e9c176' : '#7ed7b7'}" data-i18n="${rm.active ? 'ramadanOn' : 'ramadanAuto'}">${rm.active ? 'ON' : 'AUTO'}</span></div>
         <div class="v2-dua-item" id="more-language" style="cursor:pointer"><span class="ms fill" style="color:#bdc9c2">language</span><div><div class="t" data-i18n="language">Language</div><div class="s" id="more-language-value">RU</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></div>
         <a class="v2-dua-item" href="/admin"><span class="ms fill" style="color:#bdc9c2">dashboard_customize</span><div><div class="t" data-i18n="admin">Admin</div><div class="s" data-i18n="adminSub">Prayer sheet &amp; data</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
       </div>
@@ -1621,7 +1621,7 @@ app.get('/quran', async (c) => {
       const startPage = (ch.pages && ch.pages[0]) || 1
       return `<a class="srow2" href="/quran/page/${startPage}" data-n="${ch.id}" data-ar="${ch.name_arabic}" data-en="${ch.name_simple} ${ch.translated_name?.name || ''}">
         <span class="num">${ch.id}</span>
-        <span class="nm"><b>${ch.name_simple}</b><span>${ch.translated_name?.name || ''} · ${ch.verses_count} ayahs · ${ch.revelation_place === 'makkah' ? 'Makkah' : 'Madinah'}</span></span>
+        <span class="nm"><b>${ch.name_simple}</b><span data-translation="${ch.translated_name?.name || ''}" data-ayahs="${ch.verses_count}" data-place="${ch.revelation_place === 'makkah' ? 'makkah' : 'madinah'}">${ch.translated_name?.name || ''} · ${ch.verses_count} ayahs · ${ch.revelation_place === 'makkah' ? 'Makkah' : 'Madinah'}</span></span>
         <span class="ar2">${ch.name_arabic}</span>
       </a>`
     })
@@ -1640,12 +1640,12 @@ app.get('/quran', async (c) => {
     <div class="v2-body">
       ${
         failed
-          ? `<div class="v2-glass" style="padding:20px"><div class="v2-empty">The Quran text could not be loaded right now. Try again in a moment.</div></div>`
+          ? `<div class="v2-glass" style="padding:20px"><div class="v2-empty" data-i18n="quranLoadError">The Quran text could not be loaded right now. Try again in a moment.</div></div>`
           : `<div class="qsearch"><span class="ms">search</span>
-        <input id="q-search" type="search" autocomplete="off" placeholder="Search surah / ابحث عن سورة">
+        <input id="q-search" type="search" autocomplete="off" placeholder="Search surah" data-i18n-placeholder="searchSurah">
       </div>
       <div class="v2-glass" id="q-list">${rows}</div>
-      <div class="v2-empty" id="q-empty" hidden>No surah found.</div>
+      <div class="v2-empty" id="q-empty" hidden data-i18n="noSurahFound">No surah found.</div>
       <script>
         (function () {
           var input = document.getElementById('q-search');
@@ -1739,16 +1739,16 @@ app.get('/quran/page/:n', async (c) => {
       <a class="v2-back" href="/quran"><span class="ms" style="font-size:20px">arrow_back</span></a>
       <div style="text-align:center;flex:1">
         <div style="font-size:15px;font-weight:800">${surahLabel || 'المصحف'}</div>
-        <div class="v2-sub">${verses[0]?.juz_number ? 'Juz ' + verses[0].juz_number + ' · ' : ''}Page ${page} / 604</div>
+        <div class="v2-sub" data-juz="${verses[0]?.juz_number || ''}" data-quran-page="${page}">${verses[0]?.juz_number ? 'Juz ' + verses[0].juz_number + ' · ' : ''}Page ${page} / 604</div>
       </div>
       <div class="v2-hact"><span class="ms" style="font-size:21px">bookmark_border</span></div>
     </header>
     <div class="v2-body">
-      ${failed ? '<div class="v2-glass" style="padding:20px"><div class="v2-empty">This page could not be loaded right now.</div></div>' : body}
+      ${failed ? '<div class="v2-glass" style="padding:20px"><div class="v2-empty" data-i18n="quranPageError">This page could not be loaded right now.</div></div>' : body}
       <div class="pnav">
-        ${page > 1 ? `<a href="/quran/page/${page - 1}">‹ Previous</a>` : '<span class="off">‹ Previous</span>'}
+        ${page > 1 ? `<a href="/quran/page/${page - 1}" data-i18n="previous">‹ Previous</a>` : '<span class="off" data-i18n="previous">‹ Previous</span>'}
         <span style="flex:0 0 auto;background:none;border:none;color:#bdc9c2">${page} / 604</span>
-        ${page < 604 ? `<a href="/quran/page/${page + 1}">Next ›</a>` : '<span class="off">Next ›</span>'}
+        ${page < 604 ? `<a href="/quran/page/${page + 1}" data-i18n="next">Next ›</a>` : '<span class="off" data-i18n="next">Next ›</span>'}
       </div>
     </div>
     ${bottomNav('quran')}
@@ -1784,27 +1784,7 @@ app.get('/duas', (c) => c.html(renderPage('Noor Prayer Times - Duas', `${DUAS_CS
     ${bottomNav('duas')}
   </div>
 </div>
-<script>
-  (async function () {
-    var list = document.getElementById('dua-list');
-    var attr = document.getElementById('dua-attr');
-    try {
-      var res = await fetch('/static/duas.json', { cache: 'no-store' });
-      var data = await res.json();
-      var loc = (document.documentElement.lang || 'ru') === 'en' ? 'en' : 'ru';
-      list.innerHTML = data.duas.map(function (d) {
-        var title = loc === 'en' ? d.title : d.titleRu;
-        return '<a class="v2-dua-item" href="/duas/' + d.id + '">' +
-          '<div class="ar">' + d.titleAr + '</div>' +
-          '<div><div class="t">' + title + '</div><div class="s">' + d.titleAr + '</div></div>' +
-          '<span class="ms" style="color:#5f6b66">chevron_right</span></a>';
-      }).join('');
-      if (attr) attr.textContent = data.attribution;
-    } catch (e) {
-      list.innerHTML = '<div class="v2-empty">Could not load the duas.</div>';
-    }
-  })();
-</script>`, 'duas')))
+`, 'duas')))
 
 app.get('/duas/:id', (c) => c.html(renderPage('Noor Prayer Times - Dua', `${DUAS_CSS}
 <div class="v2">
@@ -1821,35 +1801,7 @@ app.get('/duas/:id', (c) => c.html(renderPage('Noor Prayer Times - Dua', `${DUAS
     ${bottomNav('duas')}
   </div>
 </div>
-<script>
-  (async function () {
-    var wrap = document.querySelector('[data-dua-id]');
-    var id = wrap ? wrap.getAttribute('data-dua-id') : '';
-    var body = document.getElementById('dua-body');
-    try {
-      var res = await fetch('/static/duas.json', { cache: 'no-store' });
-      var data = await res.json();
-      var d = data.duas.filter(function (x) { return x.id === id; })[0];
-      if (!d) { body.innerHTML = '<div class="v2-empty">This dua was not found.</div>'; return; }
-      var loc = (document.documentElement.lang || 'ru') === 'en' ? 'en' : 'ru';
-      document.getElementById('dua-title').textContent = loc === 'en' ? d.title : d.titleRu;
-      document.getElementById('dua-cat').textContent = d.titleAr;
-      var ref = '';
-      if (d.ref) {
-        ref = '<div class="v2-glass" style="margin-top:11px">' +
-          '<div class="metarow"><span class="k">الراوي</span><span class="v">' + (d.ref.rawi || '') + '</span></div>' +
-          '<div class="metarow"><span class="k">المحدث</span><span class="v">' + (d.ref.muhaddith || '') + '</span></div>' +
-          '<div class="metarow"><span class="k">المصدر</span><span class="v">' + (d.ref.book || '') + ' ' + (d.ref.number || '') + '</span></div>' +
-          '<div class="metarow"><span class="k">الحكم</span><span class="v">' + (d.ref.grade || '') + '</span></div>' +
-          '</div>';
-      }
-      body.innerHTML = '<div class="dua-hero"><div class="aar">' + d.text + '</div></div>' +
-        ref + '<div class="duasrc">' + data.attribution + '</div>';
-    } catch (e) {
-      body.innerHTML = '<div class="v2-empty">Could not load this dua.</div>';
-    }
-  })();
-</script>`, 'duas')))
+`, 'duas')))
 
 app.get('/schedule', (c) => {
   return c.html(
@@ -1997,24 +1949,24 @@ app.get('/admin', (c) => {
           </div>
         </div>
         <div class="flex gap-3 mt-4">
-          <button type="button" onclick="window.NoorAdmin.upload('preview')" class="px-4 py-2 rounded-lg border border-[#88938d]/50 text-[#bdc9c2] text-[12px] font-semibold hover:bg-[#323536] transition-colors">Preview CSV</button>
-          <button type="button" id="commit-btn" onclick="window.NoorAdmin.upload('commit')" class="px-4 py-2 rounded-lg bg-primary text-[#00382a] text-[12px] font-semibold hover:opacity-90 transition-colors">Confirm & Save</button>
+          <button type="button" onclick="window.NoorAdmin.upload('preview')" class="px-4 py-2 rounded-lg border border-[#88938d]/50 text-[#bdc9c2] text-[12px] font-semibold hover:bg-[#323536] transition-colors" data-i18n="previewCsv">Preview CSV</button>
+          <button type="button" id="commit-btn" onclick="window.NoorAdmin.upload('commit')" class="px-4 py-2 rounded-lg bg-primary text-[#00382a] text-[12px] font-semibold hover:opacity-90 transition-colors" data-i18n="confirmSave">Confirm &amp; Save</button>
         </div>
         <div class="glass-panel rounded-xl p-6 mt-12 overflow-x-auto">
           <h3 class="text-[20px] leading-7 font-semibold mb-6" data-i18n="dataPreview">Data Preview</h3>
           <table class="w-full text-left border-collapse"><thead><tr class="border-b border-white/10">
-            <th class="py-3 px-4 text-[14px] text-[#bdc9c2]">Date</th>
+            <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="date">Date</th>
             <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="fajr">Fajr</th>
             <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="dhuhr">Dhuhr</th>
             <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="asr">Asr</th>
             <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="maghrib">Maghrib</th>
             <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="isha">Isha</th>
-            <th class="py-3 px-4 text-[14px] text-[#bdc9c2]">City</th>
+            <th class="py-3 px-4 text-[14px] text-[#bdc9c2]" data-i18n="cityLabel">City</th>
           </tr></thead><tbody id="preview-body" class="text-base">
             <tr class="border-b border-white/5"><td class="py-3 px-4 text-[#bdc9c2]" data-i18n="waitingUpload">Waiting for upload...</td><td class="py-3 px-4 text-[#bdc9c2]">-</td><td class="py-3 px-4 text-[#bdc9c2]">-</td><td class="py-3 px-4 text-[#bdc9c2]">-</td><td class="py-3 px-4 text-[#bdc9c2]">-</td><td class="py-3 px-4 text-[#bdc9c2]">-</td><td class="py-3 px-4 text-[#bdc9c2]">-</td></tr>
           </tbody></table>
         </div>
-        <div id="error-section" class="hidden glass-panel rounded-xl p-6 mt-6"><h3 class="text-[20px] leading-7 font-semibold mb-4">Row-level Errors</h3><div id="error-list" class="space-y-2"></div></div>
+        <div id="error-section" class="hidden glass-panel rounded-xl p-6 mt-6"><h3 class="text-[20px] leading-7 font-semibold mb-4" data-i18n="rowErrors">Row-level Errors</h3><div id="error-list" class="space-y-2"></div></div>
       </div>
     </div>
   </main>
