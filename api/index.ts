@@ -1300,10 +1300,6 @@ app.get('/landing', (c) => {
             <div class="w-12 h-12 bg-[#af8b47]/20 rounded-xl flex items-center justify-center mb-6 border border-[#af8b47]/30"><span class="material-symbols-outlined text-[#af8b47] text-2xl icon-filled">notifications</span></div>
             <h3 class="text-[20px] leading-7 font-semibold mb-4" data-i18n="featureAdhanTitle">Serene Adhan Alerts</h3>
             <p class="text-[#bdc9c2] flex-grow" data-i18n="featureAdhanBody">Gentle, beautiful notifications that slide in to remind you of prayer times.</p>
-            <div class="mt-6 flex items-center justify-between p-3 rounded-lg border border-white/5" style="background:#323536">
-              <span class="text-sm font-medium" data-i18n="featureSound">Sound Notifications</span>
-              <div class="w-10 h-6 bg-primary rounded-full relative flex items-center shadow-[0_0_10px_rgba(126,215,183,0.3)]"><div class="w-4 h-4 bg-white rounded-full absolute right-1"></div></div>
-            </div>
           </div>
         </div>
       </div>
