@@ -380,7 +380,9 @@
   function localizeQuran() {
     document.querySelectorAll('[data-ayahs]').forEach(el => {
       const parts = [];
-      const tr = el.getAttribute('data-translation');
+      const tr = currentLocale === 'ru'
+        ? (el.getAttribute('data-translation-ru') || el.getAttribute('data-translation'))
+        : el.getAttribute('data-translation');
       const n = el.getAttribute('data-ayahs');
       const place = el.getAttribute('data-place');
       if (tr) parts.push(tr);
@@ -625,7 +627,8 @@
     if (label) {
       const [y, m] = month.split('-').map(Number);
       const d = new Date(Date.UTC(y, m - 1, 1));
-      label.textContent = d.toLocaleDateString(currentLocale === 'ru' ? 'ru-RU' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const monthLabel = d.toLocaleDateString(currentLocale === 'ru' ? 'ru-RU' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      label.textContent = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
     }
 
     const body = document.getElementById('schedule-body');
