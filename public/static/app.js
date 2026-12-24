@@ -68,6 +68,23 @@
       prayerSoon: 'starts in {min} minutes', prayerNow: 'Prayer time has begun.',
       noDataShort: '--:--', tomorrowFajr: "Tomorrow's Fajr",
       dbNotConfigured: 'Database not configured. Please set up Supabase.',
+      mushafSub: 'Mushaf · 604 pages', duasSub2: 'From the Quran and the Sunnah',
+      searchSurah: 'Search surah', noSurahFound: 'No surah found.',
+      quranLoadError: 'The Quran text could not be loaded right now. Try again in a moment.',
+      quranPageError: 'This page could not be loaded right now.',
+      duaLoadError: 'Could not load the duas.', duaNotFound: 'This dua was not found.',
+      duaLoadOneError: 'Could not load this dua.',
+      ayahsWord: 'ayahs', makkah: 'Makkah', madinah: 'Madinah',
+      juzWord: 'Juz', pageWord: 'Page', previous: '‹ Previous', next: 'Next ›',
+      developedBy: 'Developed by Ahmed Hussien',
+      previewCsv: 'Preview CSV', confirmSave: 'Confirm & Save', cityLabel: 'City',
+      rowErrors: 'Row-level Errors', ramadanOn: 'ON', ramadanAuto: 'AUTO',
+      errorLoadingData: 'Error loading data',
+      adminInvalidPassword: 'Invalid password', adminNetworkError: 'Network error',
+      adminProcessing: 'Processing...', adminRowsSaved: 'Rows saved: {n}.',
+      adminValidRows: 'Valid rows: {n} (preview).', adminZeroRows: '0 valid rows.',
+      adminRowError: 'Row {row}: {msg}', deleteMonthConfirm: 'Delete all prayer times for {month}?',
+      uploadFailed: 'Upload failed: {msg}', hourShort: 'h', minShort: 'm',
       ru: 'RU', en: 'EN',
     },
     ru: {
@@ -122,6 +139,23 @@
       prayerSoon: 'через {min} минут', prayerNow: 'Время намаза наступило.',
       noDataShort: '--:--', tomorrowFajr: 'Фаджр завтра',
       dbNotConfigured: 'База данных не настроена. Настройте Supabase.',
+      mushafSub: 'Мусхаф · 604 страницы', duasSub2: 'Из Корана и Сунны',
+      searchSurah: 'Поиск суры', noSurahFound: 'Сура не найдена.',
+      quranLoadError: 'Не удалось загрузить текст Корана. Попробуйте ещё раз через минуту.',
+      quranPageError: 'Не удалось загрузить эту страницу.',
+      duaLoadError: 'Не удалось загрузить дуа.', duaNotFound: 'Дуа не найдена.',
+      duaLoadOneError: 'Не удалось загрузить эту дуа.',
+      ayahsWord: 'аятов', makkah: 'Мекканская', madinah: 'Мединская',
+      juzWord: 'Джуз', pageWord: 'Страница', previous: '‹ Назад', next: 'Вперёд ›',
+      developedBy: 'Разработка: Ahmed Hussien',
+      previewCsv: 'Проверить CSV', confirmSave: 'Подтвердить и сохранить', cityLabel: 'Город',
+      rowErrors: 'Ошибки в строках', ramadanOn: 'ВКЛ', ramadanAuto: 'АВТО',
+      errorLoadingData: 'Ошибка загрузки данных',
+      adminInvalidPassword: 'Неверный пароль', adminNetworkError: 'Ошибка сети',
+      adminProcessing: 'Обработка...', adminRowsSaved: 'Сохранено строк: {n}.',
+      adminValidRows: 'Корректных строк: {n} (предпросмотр).', adminZeroRows: '0 корректных строк.',
+      adminRowError: 'Строка {row}: {msg}', deleteMonthConfirm: 'Удалить все времена намаза за {month}?',
+      uploadFailed: 'Ошибка загрузки: {msg}', hourShort: 'ч', minShort: 'мин',
       ru: 'RU', en: 'EN',
     }
   };
@@ -309,6 +343,23 @@
 
   // ── i18n apply ──
   function t(key) { return translations[currentLocale]?.[key] || translations.en[key] || key; }
+  // Russian needs three forms: 1 азкар, 2 азкара, 5 азкаров.
+  function plural(n, forms) {
+    const num = Math.abs(Number(n) || 0);
+    if (currentLocale !== 'ru') return forms[0];
+    const mod10 = num % 10, mod100 = num % 100;
+    if (mod10 === 1 && mod100 !== 11) return forms[1];
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return forms[2];
+    return forms[3];
+  }
+  function adhkarCount(n) { return `${n} ${plural(n, ['adhkar', 'азкар', 'азкара', 'азкаров'])}`; }
+  function ayahCount(n) { return `${n} ${plural(n, ['ayahs', 'аят', 'аята', 'аятов'])}`; }
+
+  function tf(key, vars) {
+    let out = t(key);
+    Object.keys(vars || {}).forEach(k => { out = out.split('{' + k + '}').join(String(vars[k])); });
+    return out;
+  }
 
   function applyI18n() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -316,7 +367,32 @@
       if (translations[currentLocale]?.[key]) el.textContent = translations[currentLocale][key];
       else if (translations.en[key]) el.textContent = translations.en[key];
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const val = translations[currentLocale]?.[key] || translations.en[key];
+      if (val) el.setAttribute('placeholder', val);
+    });
     document.documentElement.lang = currentLocale;
+    localizeQuran();
+  }
+
+  // Quran: surah-row meta and page header follow the interface language
+  function localizeQuran() {
+    document.querySelectorAll('[data-ayahs]').forEach(el => {
+      const parts = [];
+      const tr = el.getAttribute('data-translation');
+      const n = el.getAttribute('data-ayahs');
+      const place = el.getAttribute('data-place');
+      if (tr) parts.push(tr);
+      if (n) parts.push(ayahCount(n));
+      if (place) parts.push(t(place));
+      if (parts.length) el.textContent = parts.join(' · ');
+    });
+    document.querySelectorAll('[data-quran-page]').forEach(el => {
+      const juz = el.getAttribute('data-juz');
+      const page = el.getAttribute('data-quran-page');
+      el.textContent = (juz ? `${t('juzWord')} ${juz} · ` : '') + `${t('pageWord')} ${page} / 604`;
+    });
   }
 
   function renderLangSwitcher() {
@@ -575,7 +651,7 @@
           ${PRAYERS.map(p => `<td class="${isToday ? 'py-4 px-6 text-[20px] leading-7 font-semibold text-primary' : 'py-4 px-6'}">${formatTime(row[p])}</td>`).join('')}
         </tr>`;
       }).join('');
-    } catch { body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#ffb4ab]">Error loading data</td></tr>`; }
+    } catch { body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#ffb4ab]">${t('errorLoadingData')}</td></tr>`; }
   }
 
   function shiftMonth(month, delta) {
@@ -847,8 +923,8 @@
       const mF = Math.floor((doneMs % 3600000) / 60000);
       const hT = Math.floor(totalMs / 3600000);
       const mT = Math.floor((totalMs % 3600000) / 60000);
-      if (fastedEl) fastedEl.textContent = `${t('fasted')} ${hF}h ${mF}m`;
-      if (totalEl) totalEl.textContent = `${t('ofDay')} ${hT}h ${mT}m`;
+      if (fastedEl) fastedEl.textContent = `${t('fasted')} ${hF}${t('hourShort')} ${mF}${t('minShort')}`;
+      if (totalEl) totalEl.textContent = `${t('ofDay')} ${hT}${t('hourShort')} ${mT}${t('minShort')}`;
     }
 
     // Ramadan header: "Ramadan 1448 · Day 3"
@@ -896,7 +972,7 @@
       const st = progress[set.id] || { done: {}, counts: {} };
       counts[set.id] = { total: set.items.length, done: setDoneCount(set.id, st) };
       document.querySelectorAll(`[data-adhkar-count="${set.id}"]`).forEach(el => {
-        el.textContent = `${set.items.length} ${t('adhkarWord')}`;
+        el.textContent = adhkarCount(set.items.length);
       });
     });
 
@@ -959,7 +1035,7 @@
             : `<span class="v2-rep">×${repeat}</span>`}
         </div>
         <div class="aar">${it.ar}</div>
-        ${it.en ? `<div class="aen">${it.en}</div>` : ''}
+        ${(it[currentLocale] || it.en) ? `<div class="aen">${it[currentLocale] || it.en}</div>` : ''}
         ${it.ref ? `<div class="asrc">${it.ref}</div>` : ''}
         <button type="button" class="v2-counter" data-idx="${i}">
           <span class="ms" style="font-size:18px">touch_app</span>${counterLabel}
@@ -977,7 +1053,7 @@
     const bar = document.getElementById('adhkar-bar');
     const label = document.getElementById('adhkar-progress-label');
     if (bar) bar.style.width = Math.round((done / set.items.length) * 100) + '%';
-    if (label) label.textContent = `${set.items.length} ${t('adhkarWord')} · ${done} ${t('doneWord')}`;
+    if (label) label.textContent = `${adhkarCount(set.items.length)} · ${done} ${t('doneWord')}`;
   }
 
   async function initAdhkarSet() {
@@ -1030,6 +1106,61 @@
     }
   }
 
+  // Duas (list + detail) rendered here so they follow the interface language
+  let DUAS_DATA = null;
+  async function loadDuas() {
+    if (DUAS_DATA) return DUAS_DATA;
+    const res = await fetch('/static/duas.json', { cache: 'no-store' });
+    DUAS_DATA = await res.json();
+    return DUAS_DATA;
+  }
+  function duaTitle(d) { return currentLocale === 'en' ? d.title : (d.titleRu || d.title); }
+
+  async function renderDuaList() {
+    const list = document.getElementById('dua-list');
+    if (!list) return;
+    const attr = document.getElementById('dua-attr');
+    try {
+      const data = await loadDuas();
+      list.innerHTML = data.duas.map(d => `<a class="v2-dua-item" href="/duas/${d.id}">
+        <div class="ar">${d.titleAr}</div>
+        <div><div class="t">${duaTitle(d)}</div><div class="s">${d.titleAr}</div></div>
+        <span class="ms" style="color:#5f6b66">chevron_right</span></a>`).join('');
+      if (attr) attr.textContent = data.attribution;
+    } catch {
+      list.innerHTML = `<div class="v2-empty">${t('duaLoadError')}</div>`;
+    }
+  }
+
+  async function renderDuaDetail() {
+    const wrap = document.querySelector('[data-dua-id]');
+    const body = document.getElementById('dua-body');
+    if (!wrap || !body) return;
+    const id = wrap.getAttribute('data-dua-id');
+    try {
+      const data = await loadDuas();
+      const d = data.duas.filter(x => x.id === id)[0];
+      if (!d) { body.innerHTML = `<div class="v2-empty">${t('duaNotFound')}</div>`; return; }
+      const titleEl = document.getElementById('dua-title');
+      const catEl = document.getElementById('dua-cat');
+      if (titleEl) titleEl.textContent = duaTitle(d);
+      if (catEl) catEl.textContent = d.titleAr;
+      let ref = '';
+      if (d.ref) {
+        ref = `<div class="v2-glass" style="margin-top:11px">
+          <div class="metarow"><span class="k">الراوي</span><span class="v">${d.ref.rawi || ''}</span></div>
+          <div class="metarow"><span class="k">المحدث</span><span class="v">${d.ref.muhaddith || ''}</span></div>
+          <div class="metarow"><span class="k">المصدر</span><span class="v">${d.ref.book || ''} ${d.ref.number || ''}</span></div>
+          <div class="metarow"><span class="k">الحكم</span><span class="v">${d.ref.grade || ''}</span></div>
+        </div>`;
+      }
+      body.innerHTML = `<div class="dua-hero"><div class="aar">${d.text}</div></div>` +
+        ref + `<div class="duasrc">${data.attribution}</div>`;
+    } catch {
+      body.innerHTML = `<div class="v2-empty">${t('duaLoadOneError')}</div>`;
+    }
+  }
+
   function initMorePage() {
     const langRow = document.getElementById('more-language');
     const langValue = document.getElementById('more-language-value');
@@ -1060,6 +1191,7 @@
         if (wrap) { const setId = wrap.getAttribute('data-adhkar-set'); if (ADHKAR_DATA) { const st = ADHKAR_DATA.sets.find(x => x.id === setId); if (st) renderAdhkarCards(st); } }
         initAdhkarList();
       }
+      if (window.__ACTIVE_PAGE__ === 'duas') { renderDuaList(); renderDuaDetail(); }
       if (window.__ACTIVE_PAGE__ === 'more') initMorePage();
       if (window.__ACTIVE_PAGE__ === 'schedule' && currentScheduleMonth) loadSchedule(currentScheduleMonth);
       if (window.__ACTIVE_PAGE__ === 'notifications') { renderNotifPage(); updateToggleUI(); }
@@ -1143,10 +1275,10 @@
           document.getElementById('admin-dashboard').classList.remove('hidden');
           this.refreshMonths();
         } else {
-          errEl.textContent = json.error?.message || 'Invalid password';
+          errEl.textContent = json.error?.message || t('adminInvalidPassword');
           errEl.classList.remove('hidden');
         }
-      } catch { errEl.textContent = 'Network error'; errEl.classList.remove('hidden'); }
+      } catch { errEl.textContent = t('adminNetworkError'); errEl.classList.remove('hidden'); }
       return false;
     },
     async logout() {
@@ -1173,7 +1305,7 @@
       } catch { }
     },
     async deleteMonth(month) {
-      if (!confirm(`Delete all prayer times for ${month}?`)) return;
+      if (!confirm(tf('deleteMonthConfirm', { month }))) return;
       try {
         const res = await fetch('/api/admin/delete-month', { method: 'POST', cache: 'no-store', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ city: 'Nizhny Novgorod', month }) });
         const json = await res.json();
@@ -1196,7 +1328,7 @@
       const statusEl = document.getElementById('upload-status');
       const errSection = document.getElementById('error-section');
       const errList = document.getElementById('error-list');
-      if (statusEl) statusEl.textContent = 'Processing...';
+      if (statusEl) statusEl.textContent = t('adminProcessing');
 
       try {
         const res = await fetch('/api/admin/prayer-times', { method: 'POST', cache: 'no-store', credentials: 'same-origin', body: formData });
@@ -1206,7 +1338,7 @@
 
         // ── Surface real server errors instead of masking them as "0 valid rows" ──
         if (!json.success) {
-          const msg = json.error?.message || `Upload failed (HTTP ${res.status})`;
+          const msg = json.error?.message || tf('uploadFailed', { msg: `HTTP ${res.status}` });
           if (statusEl) statusEl.textContent = msg;
           if (errSection && errList) {
             errSection.classList.remove('hidden');
@@ -1218,13 +1350,13 @@
         const data = json.data;
         if (statusEl) {
           if (data?.committed) {
-            statusEl.textContent = `${data.savedRows} rows saved.`;
+            statusEl.textContent = tf('adminRowsSaved', { n: data.savedRows });
           } else if (data?.validRows > 0) {
-            statusEl.textContent = `${data.validRows} valid rows (preview).`;
+            statusEl.textContent = tf('adminValidRows', { n: data.validRows });
           } else {
             // 0 valid rows — explain WHY using the first error message we have
             const first = data?.errors?.[0]?.message;
-            statusEl.textContent = first ? `0 valid rows — ${first}` : '0 valid rows.';
+            statusEl.textContent = first ? `${t('adminZeroRows')} ${first}` : t('adminZeroRows');
           }
         }
 
@@ -1242,7 +1374,7 @@
         // Errors
         if (data?.errors?.length > 0) {
           errSection?.classList.remove('hidden');
-          if (errList) errList.innerHTML = data.errors.slice(0, 20).map(e => `<p class="text-[#ffb4ab]">Row ${e.row}: ${e.message}${e.value ? ` (value: "${e.value}")` : ''}</p>`).join('');
+          if (errList) errList.innerHTML = data.errors.slice(0, 20).map(e => `<p class="text-[#ffb4ab]">${tf('adminRowError', { row: e.row, msg: e.message })}${e.value ? ` (value: "${e.value}")` : ''}</p>`).join('');
         } else { errSection?.classList.add('hidden'); }
 
         if (data?.committed) {
@@ -1256,7 +1388,7 @@
           await refreshAllData();
         }
       } catch (e) {
-        if (statusEl) statusEl.textContent = `Upload failed: ${e?.message || 'network error'}`;
+        if (statusEl) statusEl.textContent = tf('uploadFailed', { msg: e?.message || t('adminNetworkError') });
       }
     }
   };
@@ -1328,6 +1460,11 @@
     if (page === 'adhkar') {
       await initAdhkarSet();
       await initAdhkarList();
+    }
+
+    if (page === 'duas') {
+      renderDuaList();
+      renderDuaDetail();
     }
 
     if (page === 'more') {
