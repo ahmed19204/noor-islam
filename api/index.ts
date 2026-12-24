@@ -1609,19 +1609,25 @@ const MUSHAF_CSS = `<style>
 
 app.get('/quran', async (c) => {
   let chapters: any[] = []
+  let chaptersRu: any[] = []
   let failed = false
   try {
-    const data = await quranGet('/chapters?language=ar')
-    chapters = data.chapters || []
+    const [ar, ru] = await Promise.all([
+      quranGet('/chapters?language=ar'),
+      quranGet('/chapters?language=ru').catch(() => ({ chapters: [] })),
+    ])
+    chapters = ar.chapters || []
+    chaptersRu = ru.chapters || []
   } catch {
     failed = true
   }
+  const ruName = (id: number) => chaptersRu.find((x: any) => x.id === id)?.translated_name?.name || ''
   const rows = chapters
     .map((ch) => {
       const startPage = (ch.pages && ch.pages[0]) || 1
-      return `<a class="srow2" href="/quran/page/${startPage}" data-n="${ch.id}" data-ar="${ch.name_arabic}" data-en="${ch.name_simple} ${ch.translated_name?.name || ''}">
+      return `<a class="srow2" href="/quran/page/${startPage}" data-n="${ch.id}" data-ar="${ch.name_arabic}" data-en="${ch.name_simple} ${ch.translated_name?.name || ''} ${ruName(ch.id)}">
         <span class="num">${ch.id}</span>
-        <span class="nm"><b>${ch.name_simple}</b><span data-translation="${ch.translated_name?.name || ''}" data-ayahs="${ch.verses_count}" data-place="${ch.revelation_place === 'makkah' ? 'makkah' : 'madinah'}">${ch.translated_name?.name || ''} · ${ch.verses_count} ayahs · ${ch.revelation_place === 'makkah' ? 'Makkah' : 'Madinah'}</span></span>
+        <span class="nm"><b>${ch.name_simple}</b><span data-translation="${ch.translated_name?.name || ''}" data-translation-ru="${ruName(ch.id)}" data-ayahs="${ch.verses_count}" data-place="${ch.revelation_place === 'makkah' ? 'makkah' : 'madinah'}">${ch.translated_name?.name || ''} · ${ch.verses_count} ayahs · ${ch.revelation_place === 'makkah' ? 'Makkah' : 'Madinah'}</span></span>
         <span class="ar2">${ch.name_arabic}</span>
       </a>`
     })
@@ -1822,7 +1828,7 @@ app.get('/schedule', (c) => {
       </div>
       <div class="flex items-center gap-6 glass-panel rounded-full px-6 py-2 w-fit">
         <button type="button" id="prev-month" class="text-[#bdc9c2] hover:text-primary transition-colors flex items-center"><span class="material-symbols-outlined">chevron_left</span></button>
-        <span id="month-label" class="text-[20px] leading-7 font-semibold min-w-[180px] text-center capitalize"></span>
+        <span id="month-label" class="text-[20px] leading-7 font-semibold min-w-[180px] text-center"></span>
         <button type="button" id="next-month" class="text-[#bdc9c2] hover:text-primary transition-colors flex items-center"><span class="material-symbols-outlined">chevron_right</span></button>
       </div>
     </div>
