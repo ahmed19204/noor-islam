@@ -1,7 +1,7 @@
 {
   "name": "Noor Prayer Times",
   "short_name": "Noor Prayer",
-  "description": "Accurate prayer times for Nizhny Novgorod with Adhan notifications",
+  "description": "Prayer times and reminders for Nizhny Novgorod",
   "start_url": "/home",
   "display": "standalone",
   "background_color": "#111415",
@@ -21,7 +21,10 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["lifestyle", "utilities"],
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
   "lang": "ru",
   "dir": "ltr",
   "scope": "/",
