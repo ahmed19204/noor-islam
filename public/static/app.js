@@ -171,6 +171,7 @@
     lastFetchDate: '',     // Track date for rollover detection
     rolloverInFlight: false,
     loading: false,        // A server fetch is in flight (first paint shows a loading state)
+    resolved: false,       // The server has answered for today (even if the answer was "no row")
   };
 
   // ── Client State ──
@@ -464,7 +465,7 @@
 
     const todayRow = (c.today && c.today.date === today) ? c.today : rowFor(today);
     const tomorrowRow = (c.tomorrow && c.tomorrow.date === tomorrow) ? c.tomorrow : rowFor(tomorrow);
-    if (todayRow) PrayerState.todayData = todayRow;
+    if (todayRow) { PrayerState.todayData = todayRow; PrayerState.resolved = true; }
     if (tomorrowRow) PrayerState.tomorrowData = tomorrowRow;
     if (c.version) PrayerState.dataVersion = c.version;
     return !!(todayRow || tomorrowRow);
@@ -504,10 +505,23 @@
   }
 
   /** Fetch all prayer data and refresh UI */
+  let dataRetryTimer = null;
+  let dataRetryCount = 0;
+
+  // A failed request is not an answer: keep the loading placeholders and try
+  // again instead of telling the reader the times do not exist.
+  function scheduleDataRetry() {
+    if (PrayerState.resolved || dataRetryTimer) return;
+    const delay = dataRetryCount < 3 ? [3000, 8000, 20000][dataRetryCount] : 60000;
+    dataRetryCount++;
+    dataRetryTimer = setTimeout(() => { dataRetryTimer = null; refreshAllData(); }, delay);
+  }
+
   async function refreshAllData() {
     PrayerState.loading = true;
     try {
-      await Promise.all([fetchToday(), fetchTomorrow()]);
+      const [todayOk] = await Promise.all([fetchToday(), fetchTomorrow()]);
+      if (todayOk) { PrayerState.resolved = true; dataRetryCount = 0; }
     } finally {
       PrayerState.loading = false;
     }
@@ -515,6 +529,7 @@
     scheduleNotifications();
     // Update landing page preview if on that page
     updateLandingPreview();
+    if (!PrayerState.resolved) scheduleDataRetry();
   }
 
   // ══════════════════════════════════════════════════════════════
@@ -613,13 +628,13 @@
     if (!status.hasData) {
       // Still fetching on a cold open: keep the loading state rather than
       // flashing "not available" before the answer arrives.
-      if (PrayerState.loading) {
+      if (PrayerState.loading || !PrayerState.resolved) {
         if (cp) cp.textContent = t('loading');
         if (cd) cd.textContent = '--:--:--';
         if (nl) nl.textContent = '';
         return;
       }
-      // No database data – show empty state
+      // The server answered and has no row for today – show the empty state
       if (cp) cp.textContent = t('noData');
       if (cd) cd.textContent = '--:--:--';
       if (nl) nl.textContent = '';
@@ -670,7 +685,7 @@
     if (!container) return;
 
     if (!PrayerState.todayData) {
-      if (PrayerState.loading) { renderPrayerListLoading(); return; }
+      if (PrayerState.loading || !PrayerState.resolved) { renderPrayerListLoading(); return; }
       container.innerHTML = `<div class="v2-empty" data-i18n="noData">${t('noData')}</div>`;
       return;
     }
