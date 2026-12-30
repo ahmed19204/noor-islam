@@ -12,6 +12,7 @@
   const STORAGE_LANG = 'NEXT_LOCALE';
   const STORAGE_QUEUE = 'noor-notification-queue';
   const STORAGE_FIRED = 'noor-notification-fired';
+  const STORAGE_DATA = 'noor-data-cache-v1';
   const NOTIFICATION_GRACE_MS = 2 * 60 * 1000;
 
   // ── i18n ──
@@ -169,6 +170,7 @@
     dataVersion: 0,        // Server-side version tracker
     lastFetchDate: '',     // Track date for rollover detection
     rolloverInFlight: false,
+    loading: false,        // A server fetch is in flight (first paint shows a loading state)
   };
 
   // ── Client State ──
@@ -413,6 +415,61 @@
   // response. The Service Worker also forwards API requests with cache:'no-store'
   // and the backend sets Cache-Control: no-store, so a CSV upload is reflected
   // for every client on the very next poll.
+  // ── Offline-first data cache ──
+  // The last successful server data is kept in localStorage so a cold open can
+  // paint the real times immediately; the network then revalidates in the
+  // background and quietly swaps in fresher rows.
+  function dataCache() { return readJson(STORAGE_DATA, {}) || {}; }
+
+  function cacheToday(today) {
+    const c = dataCache();
+    c.today = today || null;
+    c.todayAt = Date.now();
+    if (PrayerState.dataVersion) c.version = PrayerState.dataVersion;
+    writeJson(STORAGE_DATA, c);
+  }
+
+  function cacheTomorrow(tomorrow) {
+    const c = dataCache();
+    c.tomorrow = tomorrow || null;
+    c.tomorrowAt = Date.now();
+    if (PrayerState.dataVersion) c.version = PrayerState.dataVersion;
+    writeJson(STORAGE_DATA, c);
+  }
+
+  function cacheMonth(month, rows) {
+    const c = dataCache();
+    c.month = { key: month, rows: rows || [], at: Date.now() };
+    writeJson(STORAGE_DATA, c);
+  }
+
+  function cachedMonth(month) {
+    const c = dataCache();
+    return c.month && c.month.key === month ? (c.month.rows || []) : null;
+  }
+
+  function dayAfter(date) {
+    const d = new Date(date + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  /** Load cached rows into state without touching the network. */
+  function hydrateFromCache() {
+    const c = dataCache();
+    const today = getMoscowNow().date;
+    const tomorrow = dayAfter(today);
+    const rows = cachedMonth(today.slice(0, 7)) || [];
+    const rowFor = (d) => rows.find(r => r.date === d) || null;
+
+    const todayRow = (c.today && c.today.date === today) ? c.today : rowFor(today);
+    const tomorrowRow = (c.tomorrow && c.tomorrow.date === tomorrow) ? c.tomorrow : rowFor(tomorrow);
+    if (todayRow) PrayerState.todayData = todayRow;
+    if (tomorrowRow) PrayerState.tomorrowData = tomorrowRow;
+    if (c.version) PrayerState.dataVersion = c.version;
+    return !!(todayRow || tomorrowRow);
+  }
+
   function apiUrl(path) {
     const sep = path.includes('?') ? '&' : '?';
     return path + sep + '_=' + Date.now();
@@ -425,6 +482,7 @@
       if (json.success) {
         PrayerState.todayData = json.data.today || null;
         if (json.data.version) PrayerState.dataVersion = json.data.version;
+        cacheToday(PrayerState.todayData);
         return true;
       }
     } catch { }
@@ -438,6 +496,7 @@
       if (json.success) {
         PrayerState.tomorrowData = json.data.tomorrow || null;
         if (json.data.version) PrayerState.dataVersion = json.data.version;
+        cacheTomorrow(PrayerState.tomorrowData);
         return true;
       }
     } catch { }
@@ -446,7 +505,12 @@
 
   /** Fetch all prayer data and refresh UI */
   async function refreshAllData() {
-    await Promise.all([fetchToday(), fetchTomorrow()]);
+    PrayerState.loading = true;
+    try {
+      await Promise.all([fetchToday(), fetchTomorrow()]);
+    } finally {
+      PrayerState.loading = false;
+    }
     renderPrayerList();
     scheduleNotifications();
     // Update landing page preview if on that page
@@ -547,6 +611,14 @@
     const nl = document.getElementById('next-prayer-label');
 
     if (!status.hasData) {
+      // Still fetching on a cold open: keep the loading state rather than
+      // flashing "not available" before the answer arrives.
+      if (PrayerState.loading) {
+        if (cp) cp.textContent = t('loading');
+        if (cd) cd.textContent = '--:--:--';
+        if (nl) nl.textContent = '';
+        return;
+      }
       // No database data – show empty state
       if (cp) cp.textContent = t('noData');
       if (cd) cd.textContent = '--:--:--';
@@ -578,11 +650,27 @@
     }
   }
 
+  // First visit, nothing cached yet: keep the layout and show the times as a
+  // loading state instead of the "not available" message while the fetch runs.
+  function renderPrayerListLoading() {
+    const container = document.getElementById('prayer-list');
+    if (container) {
+      container.innerHTML = PRAYERS.map(p =>
+        `<div id="prayer-row-${p}" class="v2-prow"><span class="pn">${t(p)}</span><span class="pt">--:--</span></div>`
+      ).join('');
+    }
+    const cp = document.getElementById('current-prayer');
+    if (cp) cp.textContent = t('loading');
+    const cd = document.getElementById('countdown');
+    if (cd) cd.textContent = '--:--:--';
+  }
+
   function renderPrayerList() {
     const container = document.getElementById('prayer-list');
     if (!container) return;
 
     if (!PrayerState.todayData) {
+      if (PrayerState.loading) { renderPrayerListLoading(); return; }
       container.innerHTML = `<div class="v2-empty" data-i18n="noData">${t('noData')}</div>`;
       return;
     }
@@ -633,20 +721,35 @@
 
     const body = document.getElementById('schedule-body');
     if (!body) return;
-    body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#bdc9c2]">${t('loading')}</td></tr>`;
+
+    // Paint the cached month straight away, then revalidate in the background.
+    const cachedRows = cachedMonth(month);
+    if (cachedRows && cachedRows.length) renderScheduleRows(body, cachedRows);
+    else body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#bdc9c2]">${t('loading')}</td></tr>`;
 
     try {
       const res = await fetch(apiUrl(`/api/prayer-times/monthly?month=${month}`), { cache: 'no-store', credentials: 'same-origin' });
       const json = await res.json();
       const rows = json.data?.rows || [];
-      const today = getMoscowNow().date;
-
-      if (rows.length === 0) {
-        body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#bdc9c2]">${t('monthFallback')}</td></tr>`;
-        return;
+      cacheMonth(month, rows);
+      if (currentScheduleMonth !== month) return;
+      renderScheduleRows(body, rows);
+    } catch {
+      if (!(cachedRows && cachedRows.length)) {
+        body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#ffb4ab]">${t('errorLoadingData')}</td></tr>`;
       }
+    }
+  }
 
-      body.innerHTML = rows.map(row => {
+  function renderScheduleRows(body, rows) {
+    const today = getMoscowNow().date;
+
+    if (rows.length === 0) {
+      body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#bdc9c2]">${t('monthFallback')}</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = rows.map(row => {
         const isToday = row.date === today;
         const dateLabel = new Date(`${row.date}T00:00:00Z`).toLocaleDateString(currentLocale === 'ru' ? 'ru-RU' : 'en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
         return `<tr class="${isToday ? 'relative z-10 bg-primary/10 border-y border-primary/40 shadow-[inset_0_0_20px_rgba(126,215,183,0.15)]' : 'hover:bg-white/[0.02] transition-colors duration-200'}">
@@ -654,7 +757,6 @@
           ${PRAYERS.map(p => `<td class="${isToday ? 'py-4 px-6 text-[20px] leading-7 font-semibold text-primary' : 'py-4 px-6'}">${formatTime(row[p])}</td>`).join('')}
         </tr>`;
       }).join('');
-    } catch { body.innerHTML = `<tr><td colspan="6" class="py-8 px-6 text-[#ffb4ab]">${t('errorLoadingData')}</td></tr>`; }
   }
 
   function shiftMonth(month, delta) {
@@ -1420,13 +1522,27 @@
   async function init() {
     const page = window.__ACTIVE_PAGE__;
 
-    // Register service worker
-    await registerSW();
-
-    // Apply i18n
+    // ── Paint first, then revalidate ──
+    // i18n plus whatever we already have cached renders synchronously, before
+    // any network call, so a cold open shows the real times instead of waiting
+    // on the API. The fetch below then quietly swaps in fresher rows.
     applyI18n();
     renderLangSwitcher();
     initInstallBanner();
+
+    const hadCachedData = hydrateFromCache();
+    if (page === 'home') {
+      if (hadCachedData) { renderPrayerList(); updateToggleUI(); tickHome(); }
+      else renderPrayerListLoading();
+      setInterval(tickHome, 1000);
+    }
+    if (page === 'landing') {
+      updateLandingPreview();
+      tickHome();
+    }
+
+    // Service worker registration must not hold up the first render.
+    registerSW();
 
     // Resume version polling when tab becomes visible.
     document.addEventListener('visibilitychange', () => {
@@ -1447,7 +1563,6 @@
       await refreshAllData();
       updateToggleUI();
       tickHome();
-      setInterval(tickHome, 1000);
     }
 
     if (page === 'landing') {
