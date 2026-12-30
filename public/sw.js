@@ -7,7 +7,7 @@
 // On `activate` we delete EVERY cache that does not match this name,
 // which is how we force returning users off stale HTML / JS / API data
 // after a Vercel deploy.
-const CACHE_NAME = 'noor-prayer-v9';
+const CACHE_NAME = 'noor-prayer-v10';
 const STATIC_ASSETS = [
   '/home',
   '/static/styles.css',
