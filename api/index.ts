@@ -1034,6 +1034,15 @@ function normalizeDate(v: string): string | null {
 // ─────────────────────────────────────────────────────────────────────────────
 // Pages (HTML rendering — UI unchanged from the original design)
 // ─────────────────────────────────────────────────────────────────────────────
+// First paint placeholder: the five rows with no times yet. The client replaces
+// this with real data (or, only after a definitive answer, the "not available"
+// message), so the empty state never flashes while the API is in flight.
+function prayerListSkeleton() {
+  return ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
+    .map((p) => `<div class="v2-prow"><span class="pn" data-i18n="${p}">${p[0].toUpperCase()}${p.slice(1)}</span><span class="pt">--:--</span></div>`)
+    .join('')
+}
+
 function renderPage(title: string, bodyContent: string, activePage = 'home') {
   return `<!DOCTYPE html>
 <html lang="ru" class="dark">
@@ -1321,7 +1330,7 @@ app.get('/home', (c) => {
     : `<section class="v2-hero">
         <div class="deco"><span class="ms">mosque</span></div>
         <div class="v2-eyebrow" data-i18n="currentPrayer">Current Prayer</div>
-        <div class="v2-hero-name" id="current-prayer" data-i18n="noData">Prayer times are not available for today yet.</div>
+        <div class="v2-hero-name" id="current-prayer" data-i18n="loading">Loading...</div>
         <div class="v2-hero-sub" data-i18n="nextPrayerIn">Next prayer in:</div>
         <div class="v2-hero-count" id="countdown">--:--:--</div>
         <div class="v2-hero-next" id="next-prayer-label"></div>
@@ -1376,7 +1385,7 @@ app.get('/home', (c) => {
       ${hero}
 
       <div class="v2-stitle"><h2 data-i18n="todaySchedule">Today's Schedule</h2><a href="/schedule" data-i18n="fullMonth">Full month</a></div>
-      <div class="v2-glass"><div id="prayer-list"><div class="v2-empty" data-i18n="noData">Prayer times are not available for today yet.</div></div></div>
+      <div class="v2-glass"><div id="prayer-list">${prayerListSkeleton()}</div></div>
 
       ${rm.active ? ramadanStrip : exploreStrip}
     </div>
