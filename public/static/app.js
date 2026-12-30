@@ -1712,7 +1712,7 @@
         <span class="ni-ico">ios_share</span>
         <div class="ni-txt">
           <b>${ru ? 'Установить Noor' : 'Install Noor'}</b>
-          <span>${ru ? 'Нажмите «Поделиться», затем «На экран «Домой»»' : 'Tap Share, then Add to Home Screen'}</span>
+          <span>${ru ? 'Нажмите «Поделиться» → «Добавить на экран Домой»' : 'Tap Share, then Add to Home Screen'}</span>
         </div>
         ${close}
       </div>`;
