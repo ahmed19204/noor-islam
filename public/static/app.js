@@ -1186,6 +1186,7 @@
       document.cookie = `NEXT_LOCALE=${l};path=/;max-age=31536000;SameSite=Lax`;
       applyI18n();
       renderLangSwitcher();
+      renderInstallBanner();
       renderPrayerList();
       updateLandingPreview();
       updateRamadan();
@@ -1425,6 +1426,7 @@
     // Apply i18n
     applyI18n();
     renderLangSwitcher();
+    initInstallBanner();
 
     // Resume version polling when tab becomes visible.
     document.addEventListener('visibilitychange', () => {
@@ -1498,6 +1500,173 @@
     if (page === 'splash') {
       setTimeout(() => { window.location.href = '/home'; }, 2000);
     }
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // INSTALL TO HOME SCREEN
+  // Android/Chrome: the browser's own beforeinstallprompt is captured and
+  // replayed on tap (never auto-fired — browsers block that anyway).
+  // iOS Safari: no install API exists, so a one-line Share → Add to Home
+  // Screen hint. Hidden when already installed (standalone) and after a
+  // dismissal, so it never nags.
+  // ══════════════════════════════════════════════════════════════
+  const STORAGE_INSTALL = 'noor-install-prompt';
+  const INSTALL_RESHOW_MS = 30 * 24 * 60 * 60 * 1000;
+  const INSTALL_CSS = `
+.noor-install{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;
+  max-width:520px;margin:0 auto;padding:0 10px;transform:translateY(14px);opacity:0;
+  transition:transform .26s ease,opacity .26s ease;pointer-events:none}
+.noor-install.on{transform:none;opacity:1;pointer-events:auto}
+.noor-install-card{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(126,215,183,0.16),rgba(126,215,183,0.05) 55%,rgba(233,193,118,0.06)),#171b1c;
+  border:1px solid rgba(126,215,183,0.4);box-shadow:0 14px 40px rgba(0,0,0,.5);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.noor-install .ni-ico{font-family:'Material Symbols Outlined';font-size:24px;line-height:1;color:#7ed7b7;flex:0 0 auto}
+.noor-install .ni-txt{flex:1;min-width:0}
+.noor-install .ni-txt b{display:block;font-size:12.5px;font-weight:800;color:#e1e3e4;letter-spacing:-.01em}
+.noor-install .ni-txt span{display:block;font-size:10.5px;font-weight:600;color:#9fb0a8;margin-top:2px;line-height:1.35}
+.noor-install .ni-btn{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:800;color:#0f1413;
+  background:#7ed7b7;border:0;border-radius:99px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+.noor-install .ni-btn:active{transform:scale(.97)}
+.noor-install .ni-x{flex:0 0 auto;width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:50%;color:#bdc9c2;
+  cursor:pointer;padding:0}
+.noor-install .ni-x .ms{font-family:'Material Symbols Outlined';font-size:15px;line-height:1}
+.noor-install.ni-ios .ni-ico{color:#e9c176}
+`;
+
+  let deferredInstallPrompt = null;
+  let installBannerMode = null;   // 'android' | 'ios'
+  let installBannerMounted = false;
+  let installInitDone = false;
+
+  function isStandalone() {
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+    } catch { return false; }
+  }
+
+  function isIosSafari() {
+    const ua = navigator.userAgent || '';
+    const ios = /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|YaBrowser/.test(ua);
+    return ios && /WebKit/.test(ua) && !otherBrowser;
+  }
+
+  function installState() { return readJson(STORAGE_INSTALL, {}) || {}; }
+
+  function saveInstallState(patch) {
+    writeJson(STORAGE_INSTALL, Object.assign(installState(), patch));
+  }
+
+  function hideInstallBanner() {
+    const el = document.getElementById('noor-install');
+    if (el) el.classList.remove('on');
+  }
+
+  function mountInstallBanner() {
+    if (installBannerMounted) return;
+    if (!document.getElementById('noor-install-css')) {
+      const style = document.createElement('style');
+      style.id = 'noor-install-css';
+      style.textContent = INSTALL_CSS;
+      document.head.appendChild(style);
+    }
+    const el = document.createElement('div');
+    el.id = 'noor-install';
+    el.className = 'noor-install';
+    el.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-ni-close]')) { dismissInstallBanner(); return; }
+      if (ev.target.closest('[data-ni-action]')) { promptInstall(); }
+    });
+    document.body.appendChild(el);
+    installBannerMounted = true;
+  }
+
+  function renderInstallBanner() {
+    const el = document.getElementById('noor-install');
+    if (!el || !installBannerMode) return;
+    const ru = currentLocale === 'ru';
+    const close = `<button class="ni-x" type="button" data-ni-close aria-label="${ru ? 'Закрыть' : 'Close'}"><span class="ms">close</span></button>`;
+    if (installBannerMode === 'ios') {
+      el.className = 'noor-install on ni-ios';
+      el.innerHTML = `<div class="noor-install-card">
+        <span class="ni-ico">ios_share</span>
+        <div class="ni-txt">
+          <b>${ru ? 'Установить Noor' : 'Install Noor'}</b>
+          <span>${ru ? 'Нажмите «Поделиться», затем «На экран «Домой»»' : 'Tap Share, then Add to Home Screen'}</span>
+        </div>
+        ${close}
+      </div>`;
+    } else {
+      el.className = 'noor-install on';
+      el.innerHTML = `<div class="noor-install-card">
+        <span class="ni-ico">install_mobile</span>
+        <div class="ni-txt">
+          <b>${ru ? 'Установить приложение' : 'Install app'}</b>
+          <span>${ru ? 'Быстрый доступ с главного экрана' : 'Quick access from your Home screen'}</span>
+        </div>
+        <button class="ni-btn" type="button" data-ni-action>${ru ? 'Установить' : 'Install'}</button>
+        ${close}
+      </div>`;
+    }
+  }
+
+  function showInstallBanner(mode) {
+    if (isStandalone()) return;
+    const st = installState();
+    if (st.dismissed || st.installed) return;
+    if (st.shownAt && (Date.now() - st.shownAt) < INSTALL_RESHOW_MS) return;
+    if (window.__ACTIVE_PAGE__ === 'splash' || window.__ACTIVE_PAGE__ === 'admin') return;
+    installBannerMode = mode;
+    mountInstallBanner();
+    renderInstallBanner();
+    saveInstallState({ shownAt: Date.now() });
+  }
+
+  function dismissInstallBanner() {
+    hideInstallBanner();
+    saveInstallState({ dismissed: true, dismissedAt: Date.now() });
+  }
+
+  async function promptInstall() {
+    const ev = deferredInstallPrompt;
+    if (!ev) { dismissInstallBanner(); return; }
+    deferredInstallPrompt = null;
+    try {
+      ev.prompt();
+      const choice = await ev.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        saveInstallState({ installed: true, installedAt: Date.now() });
+      } else {
+        saveInstallState({ dismissed: true, dismissedAt: Date.now() });
+      }
+    } catch {
+      saveInstallState({ dismissed: true, dismissedAt: Date.now() });
+    }
+    hideInstallBanner();
+  }
+
+  function initInstallBanner() {
+    if (installInitDone) return;
+    installInitDone = true;
+    if (isStandalone()) { saveInstallState({ installed: true }); return; }
+
+    window.addEventListener('appinstalled', () => {
+      saveInstallState({ installed: true, installedAt: Date.now() });
+      hideInstallBanner();
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showInstallBanner('android');
+    });
+
+    if (isIosSafari()) setTimeout(() => showInstallBanner('ios'), 800);
   }
 
   if (document.readyState === 'loading') {
