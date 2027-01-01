@@ -40,6 +40,8 @@
       currentPrayer: 'Current Prayer', nextPrayerIn: 'Next prayer in:', untilPrayer: 'Until',
       todaySchedule: "Today's Schedule", notifications: 'Notifications',
       adhanAudio: 'Adhan Audio', vibrateBefore: 'Vibrate Before', pushAlerts: 'Push Alerts',
+      adhanPlay: 'Play adhan', adhanStop: 'Stop', adhanOpenOnly: 'The adhan plays only while this app is open on screen. When the app is closed or in the background the browser cannot play sound, so you will get a notification instead.',
+      adhanCredit: 'Recording: Mahfoudou, CC BY-SA 4.0, via Wikimedia Commons', adhanFailed: 'Could not play the adhan.',
       inspiration: 'Inspiration', quote: '"Indeed, prayer has been decreed upon the believers a decree of specified times."',
       noData: 'Prayer times are not available for today yet.', today: 'Today', loading: 'Loading...',
       fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
@@ -111,6 +113,8 @@
       currentPrayer: 'Текущий намаз', nextPrayerIn: 'Следующий намаз через:', untilPrayer: 'До',
       todaySchedule: 'Расписание на сегодня', notifications: 'Уведомления',
       adhanAudio: 'Звук азана', vibrateBefore: 'Вибрация заранее', pushAlerts: 'Push-уведомления',
+      adhanPlay: 'Прослушать азан', adhanStop: 'Остановить', adhanOpenOnly: 'Азан звучит только пока приложение открыто на экране. Если приложение закрыто или свёрнуто, браузер не может воспроизвести звук — вместо него придёт уведомление.',
+      adhanCredit: 'Запись: Mahfoudou, CC BY-SA 4.0, Wikimedia Commons', adhanFailed: 'Не удалось воспроизвести азан.',
       inspiration: 'Напоминание', quote: '"Воистину, намаз предписан верующим в определенное время."',
       noData: 'На сегодня время намазов пока не загружено.', today: 'Сегодня', loading: 'Загрузка...',
       fajr: 'Фаджр', dhuhr: 'Зухр', asr: 'Аср', maghrib: 'Магриб', isha: 'Иша',
@@ -179,6 +183,20 @@
   let currentScheduleMonth = '';
   let notifTimers = {};
   let audioUnlocked = false;
+  let adhanAudio = null;          // single player instance for the adhan
+  let adhanPlaying = false;
+
+  // Browsers block audio until the user interacts with the page. Unlock once, on the
+  // first gesture, so a prayer-time adhan later in the session is allowed to start.
+  function unlockAudioOnce() {
+    audioUnlocked = true;
+    window.removeEventListener('pointerdown', unlockAudioOnce);
+    window.removeEventListener('keydown', unlockAudioOnce);
+    window.removeEventListener('touchstart', unlockAudioOnce);
+  }
+  window.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+  window.addEventListener('keydown', unlockAudioOnce);
+  window.addEventListener('touchstart', unlockAudioOnce, { passive: true });
   let versionPollInterval = null;
 
   // ── Preferences ──
@@ -810,6 +828,44 @@
       }).join('');
     }
 
+    // Adhan block: one player, honours volume and mute, and says plainly when it can play.
+    const grid = list ? list.closest('.grid') : null;
+    if (grid && !document.getElementById('adhan-block')) {
+      const card = document.createElement('div');
+      card.id = 'adhan-block';
+      card.className = 'lg:col-span-12 flex flex-col gap-3';
+      card.innerHTML = `
+        <h3 class="text-[12px] leading-4 font-semibold uppercase tracking-widest text-[#bdc9c2]">${t('adhanAudio')}</h3>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="flex items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary icon-filled" style="font-size:22px">volume_up</span>
+              <div>
+                <div class="text-[16px] leading-6 font-semibold">${t('adhanAudio')}</div>
+                <div class="text-[#bdc9c2] text-[13px] leading-5 mt-1">${t('adhanOpenOnly')}</div>
+              </div>
+            </div>
+            <button type="button" id="adhan-play" onclick="window.NoorApp.playAdhanPreview()" class="shrink-0 bg-primary text-[#00382a] text-[14px] font-medium px-4 py-2 rounded-lg hover:opacity-90 transition-colors">
+              <span class="adhan-label">${t('adhanPlay')}</span>
+            </button>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <span class="text-[13px] text-[#bdc9c2] shrink-0">${t('volume')}</span>
+            <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="${prefs.audio.volume}" oninput="window.NoorApp.setVolume(this.value)" class="flex-1" aria-label="${t('volume')}">
+            <span id="volume-display" class="text-[13px] w-12 text-right shrink-0">${Math.round(prefs.audio.volume * 100)}%</span>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="text-[13px] text-[#bdc9c2]">${t('mute')}</span>
+            <label class="noor-switch-label">
+              <input id="mute-toggle" type="checkbox" class="sr-only peer" ${prefs.audio.muted ? 'checked' : ''} onchange="window.NoorApp.toggleMute()">
+              <span class="noor-switch ${prefs.audio.muted ? 'is-on' : ''}"><span></span></span>
+            </label>
+          </div>
+          <div class="mt-3 text-[11px] leading-4 text-[#8fa39b]">${t('adhanCredit')}</div>
+        </div>`;
+      grid.insertBefore(card, grid.firstChild);
+    }
+
     // Volume
     const vs = document.getElementById('volume-slider');
     const vd = document.getElementById('volume-display');
@@ -911,6 +967,7 @@
     if (event.type === 'at') {
       const prefs = getPrefs();
       if (prefs.audio.vibrate && navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      playAdhanAtPrayerTime();
     }
   }
 
@@ -1392,13 +1449,86 @@
       const p = getPrefs();
       p.audio.muted = !p.audio.muted;
       savePrefs(p);
-      if (adhanAudio) adhanAudio.muted = p.audio.muted;
+      const audio = getAdhanAudio();
+      audio.muted = p.audio.muted;
+      if (p.audio.muted && adhanPlaying) {
+        audio.pause();
+        audio.currentTime = 0;
+        adhanPlaying = false;
+        const label = document.querySelector('#adhan-play span.adhan-label');
+        if (label) label.textContent = t('adhanPlay');
+      }
+      const mt = document.getElementById('mute-toggle');
+      if (mt) {
+        mt.checked = p.audio.muted;
+        const sw = mt.parentElement && mt.parentElement.querySelector('.noor-switch');
+        if (sw) sw.classList.toggle('is-on', p.audio.muted);
+      }
       updateToggleUI();
     },
     playAdhanPreview() {
-      // Adhan audio removed from the app.
+      const audio = getAdhanAudio();
+      const btn = document.getElementById('adhan-play');
+      const label = btn && btn.querySelector('span.adhan-label');
+      const setLabel = (txt) => { if (label) label.textContent = txt; };
+      if (adhanPlaying) {
+        audio.pause();
+        audio.currentTime = 0;
+        adhanPlaying = false;
+        setLabel(t('adhanPlay'));
+        return;
+      }
+      const p = getPrefs();
+      audio.muted = p.audio.muted;
+      audio.volume = p.audio.volume;
+      const started = audio.play();
+      if (started && started.catch) {
+        started.then(() => { adhanPlaying = true; setLabel(t('adhanStop')); })
+          .catch(() => { adhanPlaying = false; setLabel(t('adhanPlay')); showToast(t('adhanFailed')); });
+      } else {
+        adhanPlaying = true;
+        setLabel(t('adhanStop'));
+      }
     }
   };
+
+  // One Audio instance for the whole app, so a preview and a prayer-time adhan never overlap.
+  function getAdhanAudio() {
+    if (adhanAudio) return adhanAudio;
+    adhanAudio = new Audio('/audio/adhan.mp3');
+    adhanAudio.preload = 'auto';
+    adhanAudio.loop = false;
+    const p = getPrefs();
+    adhanAudio.volume = p.audio.volume;
+    adhanAudio.muted = p.audio.muted;
+    adhanAudio.addEventListener('ended', () => {
+      adhanPlaying = false;
+      const btn = document.getElementById('adhan-play');
+      const label = btn && btn.querySelector('span.adhan-label');
+      if (label) label.textContent = t('adhanPlay');
+    });
+    return adhanAudio;
+  }
+
+  // Played from the prayer-time timer, only when the page is on screen and the user
+  // has already interacted with the page (browser autoplay rules).
+  function playAdhanAtPrayerTime() {
+    const p = getPrefs();
+    if (!p.audio.enabled || p.audio.muted) return;
+    if (!audioUnlocked) return;
+    if (document.visibilityState !== 'visible') return;
+    const audio = getAdhanAudio();
+    if (adhanPlaying) return;
+    audio.muted = false;
+    audio.volume = p.audio.volume;
+    audio.currentTime = 0;
+    const started = audio.play();
+    if (started && started.then) {
+      started.then(() => { adhanPlaying = true; }).catch(() => { adhanPlaying = false; });
+    } else {
+      adhanPlaying = true;
+    }
+  }
 
   // ══════════════════════════════════════════════════════════════
   // ADMIN – Upload/Delete triggers version bump on server
