@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Noor Prayer Times</string>
+  <string name="settings_title">إعدادات التطبيق · Настройки</string>
+  <string name="channel_adhan">الأذان · Adhan</string>
+  <string name="channel_prayer">أوقات الصلاة · Prayer times</string>
+  <string name="channel_salawat">الصلاة على النبي · Salawat</string>
+  <string name="stop">إيقاف · Stop</string>
+</resources>

@@ -1483,6 +1483,90 @@ app.get('/adhkar/:id', (c) => {
 })
 
 // ── More (schedule, notifications, admin live here now) ──────────────────────
+// ── Android app download page ────────────────────────────────────────────────
+app.get('/app', (c) =>
+  c.html(
+    renderPage(
+      'Noor Prayer Times - Android',
+      `
+<div class="v2">
+  <div class="v2-inner">
+    <header class="v2-hdr">
+      <div><h1 class="sm">التطبيق · Приложение</h1></div>
+      <div class="v2-hact"><div id="lang-switcher" class="v2-lang"></div></div>
+    </header>
+    <div class="v2-body">
+
+      <div class="v2-glass" style="padding:18px 16px;text-align:center">
+        <div style="width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:rgba(126,215,183,0.12);border:1px solid rgba(126,215,183,0.3);display:flex;align-items:center;justify-content:center">
+          <span class="ms fill" style="color:#7ed7b7;font-size:30px">android</span>
+        </div>
+        <div style="font-size:16px;font-weight:800">تطبيق نور للأندرويد · Noor для Android</div>
+        <div id="app-version" style="font-size:12px;color:#8fa39b;margin-top:6px;font-weight:600">…</div>
+        <a id="app-download" href="https://github.com/ahmed19204/noor-islam/releases/latest"
+           style="display:block;margin-top:14px;background:#7ed7b7;color:#0b1411;border-radius:14px;padding:14px;font-weight:800;font-size:15px;text-decoration:none">
+          تحميل APK · Скачать APK
+        </a>
+        <div id="app-size" style="font-size:11px;color:#6f7c76;margin-top:8px"></div>
+      </div>
+
+      <div class="v2-stitle"><h2>التثبيت · Установка</h2></div>
+      <div class="v2-glass" style="padding:14px 15px;line-height:1.9;font-size:12.5px;color:#b8c4be">
+        <div style="font-weight:800;color:#e1e3e4;margin-bottom:4px">بالعربية</div>
+        ١. اضغط «تحميل APK» وانتظر انتهاء التحميل.<br>
+        ٢. افتح الملف من إشعار التحميل أو من مجلد «التنزيلات».<br>
+        ٣. سيطلب أندرويد السماح بالتثبيت من هذا المصدر: اضغط «الإعدادات» ثم فعّل «السماح من هذا المصدر»، ثم ارجع واضغط «تثبيت».<br>
+        ٤. عند أول فتح اسمح بالإشعارات، واسمح بالمنبهات الدقيقة (Alarms &amp; reminders) حتى يعمل الأذان في وقته والتطبيق مغلق.<br>
+        ٥. من داخل التطبيق: «الإعدادات» ← لتشغيل/إيقاف الأذان، وتحديد فاصل التذكير «صلّ على محمد ﷺ».
+        <div style="height:1px;background:rgba(255,255,255,0.07);margin:12px 0"></div>
+        <div style="font-weight:800;color:#e1e3e4;margin-bottom:4px">По-русски</div>
+        1. Нажмите «Скачать APK» и дождитесь загрузки.<br>
+        2. Откройте файл из уведомления или из папки «Загрузки».<br>
+        3. Android попросит разрешить установку из этого источника: «Настройки» → включите «Разрешить из этого источника» → «Установить».<br>
+        4. При первом запуске разрешите уведомления и точные будильники (Alarms &amp; reminders), иначе азан не сработает при закрытом приложении.<br>
+        5. В приложении: «Настройки» — включение азана и интервал напоминания «Салават».
+      </div>
+
+      <div class="v2-stitle"><h2>ماذا يفعل التطبيق · Что умеет</h2></div>
+      <div class="v2-glass">
+        <div class="v2-dua-item"><span class="ms fill" style="color:#7ed7b7">volume_up</span><div><div class="t">الأذان في وقته · Азан по времени</div><div class="s">يعمل والتطبيق مغلق · Работает при закрытом приложении</div></div></div>
+        <div class="v2-dua-item"><span class="ms fill" style="color:#7ed7b7">stop_circle</span><div><div class="t">إيقاف بضغطة · Остановка нажатием</div><div class="s">أي لمسة على الشاشة أو زر الصوت · Касание экрана или кнопка громкости</div></div></div>
+        <div class="v2-dua-item"><span class="ms fill" style="color:#e9c176">favorite</span><div><div class="t">صلّ على محمد ﷺ</div><div class="s">تذكير كل ١٠ دقائق، يمكن تغييره أو إيقافه · Каждые 10 минут, можно изменить</div></div></div>
+        <div class="v2-dua-item"><span class="ms fill" style="color:#bdc9c2">system_update</span><div><div class="t">تحديث تلقائي · Автообновление</div><div class="s">عند فتح التطبيق يتحقق من إصدار جديد · Проверка новой версии при запуске</div></div></div>
+      </div>
+
+      <div style="font-size:11.5px;color:#6f7c76;line-height:1.8;margin-top:14px">
+        التحديثات تُثبَّت بنفس التوقيع، لذا لن يطلب منك إزالة التطبيق. أول مرة فقط تحتاج السماح بالتثبيت من هذا المصدر.<br>
+        Обновления подписаны тем же ключом, поэтому удалять приложение не нужно. Разрешение на установку из этого источника нужно только один раз.
+      </div>
+    </div>
+    ${bottomNav('more')}
+  </div>
+</div>
+<script>
+(function () {
+  fetch('/app/version.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (v) {
+      var el = document.getElementById('app-version');
+      var size = document.getElementById('app-size');
+      var dl = document.getElementById('app-download');
+      if (v && v.versionName) {
+        el.textContent = 'الإصدار · Версия ' + v.versionName + ' (' + v.versionCode + ')';
+      } else {
+        el.textContent = 'أحدث إصدار متاح على صفحة الإصدارات · Последняя версия на странице релизов';
+      }
+      if (v && v.apkUrl) dl.href = v.apkUrl;
+      if (v && v.sizeBytes) size.textContent = (Math.round(v.sizeBytes / 1048576 * 10) / 10) + ' MB';
+    })
+    .catch(function () { });
+})();
+</script>`,
+      'more'
+    )
+  )
+)
+
 app.get('/more', (c) => {
   const rm = ramadanInfo()
   return c.html(
@@ -1516,11 +1600,14 @@ app.get('/more', (c) => {
         <a class="v2-dua-item" href="/duas"><span class="ms fill" style="color:#e9c176">volunteer_activism</span><div><div class="t" data-i18n="duas">Duas</div><div class="s" data-i18n="duasSub">Rizq, ease, distress</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
       </div>
 
+      <script defer src="/more/noor-app.js"></script>
       <div class="v2-stitle"><h2 data-i18n="appSection">App</h2></div>
       <div class="v2-glass">
         <div class="v2-dua-item"><span class="ms fill" style="color:#bdc9c2">nightlight</span><div><div class="t" data-i18n="ramadanMode">Ramadan mode</div><div class="s" data-i18n="ramadanModeSub">Automatic, in season</div></div><span style="font-size:11px;font-weight:800;color:${rm.active ? '#e9c176' : '#7ed7b7'}" data-i18n="${rm.active ? 'ramadanOn' : 'ramadanAuto'}">${rm.active ? 'ON' : 'AUTO'}</span></div>
         <div class="v2-dua-item" id="more-language" style="cursor:pointer"><span class="ms fill" style="color:#bdc9c2">language</span><div><div class="t" data-i18n="language">Language</div><div class="s" id="more-language-value">RU</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></div>
         <a class="v2-dua-item" href="/admin"><span class="ms fill" style="color:#bdc9c2">dashboard_customize</span><div><div class="t" data-i18n="admin">Admin</div><div class="s" data-i18n="adminSub">Prayer sheet &amp; data</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+        <a class="v2-dua-item" href="/app"><span class="ms fill" style="color:#bdc9c2">android</span><div><div class="t">تطبيق الأندرويد · Приложение</div><div class="s">تحميل APK · Скачать APK</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></a>
+        <div class="v2-dua-item" id="noor-app-settings" style="cursor:pointer;display:none"><span class="ms fill" style="color:#bdc9c2">settings</span><div><div class="t">إعدادات التطبيق · Настройки приложения</div><div class="s">الأذان، التذكير، الإشعارات</div></div><span class="ms" style="color:#5f6b66">chevron_right</span></div>
       </div>
     </div>
     ${bottomNav('more')}
@@ -1528,6 +1615,16 @@ app.get('/more', (c) => {
 </div>`,
       'more'
     )
+  )
+})
+
+// The Android shell injects window.NoorApp; reveal its settings row only there.
+app.get('/more/noor-app.js', (c) => {
+  c.header('Content-Type', 'application/javascript; charset=utf-8')
+  c.header('Cache-Control', 'public, max-age=300')
+  return c.body(
+    "try{if(window.NoorApp){var el=document.getElementById('noor-app-settings');" +
+    "if(el){el.style.display='flex';el.addEventListener('click',function(){window.NoorApp.openSettings();});}}}catch(e){}"
   )
 })
 

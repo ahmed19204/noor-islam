@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+
+def vProps = new Properties()
+file("../version.properties").withInputStream { vProps.load(it) }
+
+android {
+  namespace 'app.noor.prayer'
+  compileSdk 34
+
+  defaultConfig {
+    applicationId "app.noor.prayer"
+    minSdk 26
+    targetSdk 34
+    versionCode vProps['versionCode'].toInteger()
+    versionName vProps['versionName']
+  }
+
+  signingConfigs {
+    release {
+      def ksPath = System.getenv("NOOR_KEYSTORE_PATH")
+      if (ksPath != null && !ksPath.isEmpty()) {
+        storeFile file(ksPath)
+        storePassword System.getenv("NOOR_KEYSTORE_PASSWORD")
+        keyAlias System.getenv("NOOR_KEY_ALIAS")
+        keyPassword System.getenv("NOOR_KEY_PASSWORD")
+      }
+    }
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      shrinkResources false
+      signingConfig System.getenv("NOOR_KEYSTORE_PATH") != null ? signingConfigs.release : signingConfigs.debug
+    }
+  }
+
+  buildFeatures { buildConfig true }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  lint { abortOnError false }
+}

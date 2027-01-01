@@ -1,0 +1,111 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Read version
+        id: ver
+        run: |
+          V=$(grep '^versionName=' android/version.properties | cut -d= -f2 | tr -d '[:space:]')
+          C=$(grep '^versionCode=' android/version.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "name=$V" >> "$GITHUB_OUTPUT"
+          echo "code=$C" >> "$GITHUB_OUTPUT"
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "Missing ANDROID_KEYSTORE_BASE64 secret"; exit 1; fi
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/noor-release.jks"
+          ls -l "$RUNNER_TEMP/noor-release.jks"
+
+      - name: Build release APK
+        working-directory: android
+        env:
+          NOOR_KEYSTORE_PATH: ${{ runner.temp }}/noor-release.jks
+          NOOR_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          NOOR_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          NOOR_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon --stacktrace assembleRelease
+
+      - name: Collect APK
+        id: apk
+        run: |
+          SRC=android/app/build/outputs/apk/release/app-release.apk
+          ls -l "$SRC"
+          OUT="noor-prayer-${{ steps.ver.outputs.name }}.apk"
+          cp "$SRC" "$OUT"
+          SIZE=$(stat -c%s "$OUT")
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "file=$OUT" >> "$GITHUB_OUTPUT"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)
+          "$APKSIGNER" verify --print-certs "$OUT" | head -5
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.name }}
+          name: Noor Prayer Times ${{ steps.ver.outputs.name }}
+          body: |
+            Android APK for Noor Prayer Times.
+            versionCode ${{ steps.ver.outputs.code }} · signed with the stable release key.
+            Download: noor-prayer-${{ steps.ver.outputs.name }}.apk
+          files: ${{ steps.apk.outputs.file }}
+          make_latest: true
+
+      - name: Bump version and update download manifest
+        env:
+          CODE: ${{ steps.ver.outputs.code }}
+          NAME: ${{ steps.ver.outputs.name }}
+          SIZE: ${{ steps.apk.outputs.size }}
+        run: |
+          NEXT=$((CODE + 1))
+          NEXT_NAME="1.0.$NEXT"
+          printf 'versionCode=%s\nversionName=%s\n' "$NEXT" "$NEXT_NAME" > android/version.properties
+          cat > public/app/version.json <<JSON
+          {
+            "versionCode": $CODE,
+            "versionName": "$NAME",
+            "apkUrl": "https://github.com/ahmed19204/noor-islam/releases/download/v$NAME/noor-prayer-$NAME.apk",
+            "sizeBytes": $SIZE,
+            "releasedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          JSON
+          git config user.name "noor-bot"
+          git config user.email "noor-bot@users.noreply.github.com"
+          git add android/version.properties public/app/version.json
+          git commit -m "chore(android): release v$NAME, bump to $NEXT_NAME"
+          git push

@@ -34,3 +34,9 @@ Thumbs.db
 # Cloudflare leftovers (not used)
 .wrangler/
 wrangler.jsonc
+
+# Android build artifacts
+android/.gradle/
+android/app/build/
+android/local.properties
+android/build/
