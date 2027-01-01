@@ -1811,3 +1811,38 @@
   }
 
 })();
+
+
+// ──────────────────────────────────────────────────────────────
+// Noor — visit counter + presence heartbeat
+// One beacon per page load, then a quiet heartbeat every 2 minutes
+// while the tab is visible, so the widget can show visits today and
+// how many people are online right now. No cookies, no personal data:
+// the id is a random string kept in sessionStorage for this tab only.
+// ──────────────────────────────────────────────────────────────
+(function () {
+  try {
+    if (location.pathname.indexOf('/admin') === 0) return;
+    var key = 'noor-vid';
+    var id = sessionStorage.getItem(key);
+    if (!id) {
+      id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      sessionStorage.setItem(key, id);
+    }
+    var url = '/api/noor-hit?v=' + encodeURIComponent(id);
+    function beat() {
+      try {
+        if (navigator.sendBeacon) { navigator.sendBeacon(url); return; }
+        var img = new Image();
+        img.src = url;
+      } catch (e) {}
+    }
+    beat();
+    setInterval(function () {
+      if (document.visibilityState !== 'hidden') beat();
+    }, 120000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') beat();
+    });
+  } catch (e) {}
+})();
