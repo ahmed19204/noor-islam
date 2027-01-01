@@ -1238,16 +1238,32 @@
   }
   function duaTitle(d) { return currentLocale === 'en' ? d.title : (d.titleRu || d.title); }
 
+  function duaCatTitle(c) { return currentLocale === 'ru' ? (c.title || c.titleEn) : (c.titleEn || c.title); }
+  function duaRow(d) {
+    return `<a class="v2-dua-item" href="/duas/${d.id}">
+        <div class="ar">${d.titleAr}</div>
+        <div><div class="t">${duaTitle(d)}</div><div class="s">${d.titleAr}</div></div>
+        <span class="ms" style="color:#5f6b66">chevron_right</span></a>`;
+  }
+
   async function renderDuaList() {
     const list = document.getElementById('dua-list');
     if (!list) return;
     const attr = document.getElementById('dua-attr');
     try {
       const data = await loadDuas();
-      list.innerHTML = data.duas.map(d => `<a class="v2-dua-item" href="/duas/${d.id}">
-        <div class="ar">${d.titleAr}</div>
-        <div><div class="t">${duaTitle(d)}</div><div class="s">${d.titleAr}</div></div>
-        <span class="ms" style="color:#5f6b66">chevron_right</span></a>`).join('');
+      const cats = data.categories || [];
+      if (cats.length) {
+        list.innerHTML = cats.map(c => {
+          const items = data.duas.filter(d => d.category === c.id);
+          if (!items.length) return '';
+          return `<div class="v2-stitle" style="margin:14px 2px 6px">
+            <h2>${duaCatTitle(c)}</h2><span>${items.length} ${t('duas').toLowerCase()}</span></div>`
+            + items.map(duaRow).join('');
+        }).join('');
+      } else {
+        list.innerHTML = data.duas.map(duaRow).join('');
+      }
       if (attr) attr.textContent = data.attribution;
     } catch {
       list.innerHTML = `<div class="v2-empty">${t('duaLoadError')}</div>`;
