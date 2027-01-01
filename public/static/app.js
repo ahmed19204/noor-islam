@@ -1154,9 +1154,11 @@
             ? '<span class="ms fill" style="font-size:19px;color:#7ed7b7">check_circle</span>'
             : `<span class="v2-rep">×${repeat}</span>`}
         </div>
-        <div class="aar">${it.ar}</div>
-        ${(it[currentLocale] || it.en) ? `<div class="aen">${it[currentLocale] || it.en}</div>` : ''}
-        ${it.ref ? `<div class="asrc">${it.ref}</div>` : ''}
+        <div class="aar" dir="rtl" lang="ar">${it.ar}</div>
+        ${(it[currentLocale] || it.en) ? `<div class="aen" dir="ltr" lang="${currentLocale}">${it[currentLocale] || it.en}</div>` : ''}
+        ${currentLocale === 'ru' && it.ruTr ? `<div class="atr" dir="ltr" lang="ru">${it.ruTr}</div>` : ''}
+        ${currentLocale === 'ru' && it.ruNote ? `<div class="anote" dir="ltr" lang="ru">${it.ruNote}</div>` : ''}
+        ${it.ref ? `<div class="asrc">${it.ref}</div>` : (currentLocale === 'ru' && it.ruSrc ? `<div class="asrc">${it.ruSrc}</div>` : '')}
         <button type="button" class="v2-counter" data-idx="${i}">
           <span class="ms" style="font-size:18px">touch_app</span>${counterLabel}
         </button>
@@ -1274,8 +1276,14 @@
           <div class="metarow"><span class="k">الحكم</span><span class="v">${d.ref.grade || ''}</span></div>
         </div>`;
       }
-      body.innerHTML = `<div class="dua-hero"><div class="aar">${d.text}</div></div>` +
-        ref + `<div class="duasrc">${data.attribution}</div>`;
+      const ruBlock = (currentLocale === 'ru' && d.ru)
+        ? `<div class="dua-ru" dir="ltr" lang="ru">${d.ru}</div>`
+          + (d.ruTr ? `<div class="dua-tr" dir="ltr" lang="ru">${d.ruTr}</div>` : '')
+          + (d.ruNote ? `<div class="dua-note" dir="ltr" lang="ru">${d.ruNote}</div>` : '')
+          + (d.ruSrc ? `<div class="duasrc">${d.ruSrc}</div>` : '')
+        : '';
+      body.innerHTML = `<div class="dua-hero"><div class="aar" dir="rtl" lang="ar">${d.text}</div></div>` +
+        ruBlock + ref + `<div class="duasrc">${data.attribution}</div>`;
     } catch {
       body.innerHTML = `<div class="v2-empty">${t('duaLoadOneError')}</div>`;
     }

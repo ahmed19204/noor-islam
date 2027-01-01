@@ -16,182 +16,233 @@
      "en": "All praise is due to Allah alone, and peace and blessings be upon him after whom there is no other Prophet.",
      "ru": "Хвала Аллаху одному, и мир и благословение тому, после которого нет пророка.",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ruNote": "Источник не установлен: в сборнике «Хисн аль-Муслим» этого текста нет."
     },
     {
      "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.",
      "en": "Allah! There is none worthy of worship but He, the Ever-Living, the One Who sustains and protects all that exists. Neither slumber nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who is he that can intercede with Him except with His Permission? He knows what happens to them in this world, and what will happen to them in the Hereafter. And they will never encompass anything of His Knowledge except that which He wills. His Throne extends over the heavens and the earth, and He feels no fatigue in guarding and preserving them. And He is the Most High, the Most Great.",
      "ru": "Аллах — нет божества, кроме Него, Живого, Поддерживающего всё сущее. Его не одолевают ни дремота, ни сон. Ему принадлежит то, что на небесах, и то, что на земле. Кто заступится перед Ним без Его позволения? Он знает то, что было до них, и то, что будет после них. Они постигают из Его знания лишь то, что Он пожелает. Его Престол объемлет небеса и землю, и Он не тяготится их хранением. Он — Всевышний, Великий.",
      "repeat": 1,
-     "ref": "أخرجه الحاكم، 1/562"
+     "ref": "أخرجه الحاكم، 1/562",
+     "ruNote": "Аят аль-Курси (2:255): утренний азкар и чтение после каждой молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 71"
     },
     {
      "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
      "en": "(1) Say, He is Allah, [who is] One, (2) Allah, the Eternal Refuge.(3) He neither begets nor is born,(4) Nor is there to Him any equivalent.",
      "ru": "Скажи: «Он — Аллах Единый, Аллах Самодостаточный. Он не родил и не был рождён, и нет никого, равного Ему».",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 322"
+     "ref": "أخرجه أبو داود، 4/ 322",
+     "ruNote": "Первая из трёх сур защиты, читается в утреннем азкаре три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
      "en": "(1) Say, I seek refuge in the Lord of daybreak (2) From the evil of that which He created (3) And from the evil of darkness when it settles (4) And from the evil of the blowers in knots (5) And from the evil of an envier when he envies.",
      "ru": "Скажи: «Прибегаю к защите Господа рассвета от зла того, что Он сотворил, от зла мрака, когда он наступает, от зла колдуний, дующих на узлы, и от зла завистника, когда он завидует».",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 322"
+     "ref": "أخرجه أبو داود، 4/ 322",
+     "ruNote": "Вторая из трёх сур защиты, читается в утреннем азкаре три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، مَلِكِ ٱلنَّاسِ، إِلَٰهِ ٱلنَّاسِ، مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ، ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ، مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
      "en": "(1) Say, I seek refuge in the Lord of mankind (2) The Sovereign of mankind (3) The God of mankind (4) From the evil of the retreating whisperer (5) Who whispers [evil] into the breasts of mankind (6) From among the jinn and mankind.",
      "ru": "Скажи: «Прибегаю к защите Господа людей, Царя людей, Бога людей, от зла искусителя отступающего, который наущает сердца людей, [и происходит он] из джиннов и людей».",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 322"
+     "ref": "أخرجه أبو داود، 4/ 322",
+     "ruNote": "Третья из трёх сур защиты, читается в утреннем азкаре три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "أَصْبَحْنَا وَأَصْبَحَ الْملْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْملْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
      "en": "We have reached the morning and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent. My Lord, I ask You for the good of this day and the good of what follows it and I take refuge in You from the evil of this day and the evil of what follows it. My Lord, I take refuge in You from laziness and senility. My Lord, I take refuge in You from torment in the Fire and punishment in the grave.",
      "ru": "Мы встретили утро, и вся власть в это время принадлежит Аллаху, и вся хвала Аллаху. Нет божества, кроме Аллаха, одного, без сотоварищей. Ему принадлежит власть и Ему хвала, и Он способен на всякую вещь. Господи, прошу Тебя о благе этого дня и благе того, что после него, и прибегаю к Тебе от зла этого дня и зла того, что после него. Господи, прибегаю к Тебе от лени и старческой немощи. Господи, прибегаю к Тебе от мучений в Огне и мучений в могиле.",
      "repeat": 1,
-     "ref": "مسلم، 4/ 2088"
+     "ref": "مسلم، 4/ 2088",
+     "ruNote": "Открывает утренний азкар; вечером говорят то же со словом «вечер».",
+     "noteSrc": "Хисн аль-Муслим, № 77"
     },
     {
      "ar": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
      "en": "O Allah, by Your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection",
      "ru": "О Аллах, с Твоего позволения мы встретили утро и с Твоего позволения встретили вечер, с Твоего позволения мы живём и умираем, и к Тебе воскрешение.",
      "repeat": 1,
-     "ref": "الترمذي، 5/ 466"
+     "ref": "الترمذي، 5/ 466",
+     "ruNote": "Утром — «мы встретили утро»; вечером те же слова со словом «вечер».",
+     "noteSrc": "Хисн аль-Муслим, № 78"
     },
     {
      "ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
      "en": "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide to Your covenant and promise as best I can, I take refuge in You from the evil of which I have committed.  I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
      "ru": "О Аллах, Ты — мой Господь, нет божества, кроме Тебя. Ты создал меня, и я — Твой раб. Я держусь Твоего завета и обещания, насколько могу. Прибегаю к Тебе от зла того, что я совершил. Признаю Твою милость ко мне и признаю свой грех. Прости же меня, ибо никто не прощает грехи, кроме Тебя.",
      "repeat": 1,
-     "ref": "أخرجه البخاري، 7/ 150"
+     "ref": "أخرجه البخاري، 7/ 150",
+     "ruNote": "Саййид аль-истигфар, «господин просьб о прощении»: утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 79"
     },
     {
      "ar": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
      "en": "O Allah, verily I have reached the morning and call on You, the bearers of Your throne, Your angels, and all of Your creation to witness that You are Allah, none has the right to be worshipped except You, alone, without partner, and that Muhammad is Your Servant and Messenger.",
      "ru": "О Аллах, я встретил утро и призываю Тебя, носителей Твоего Престола, Твоих ангелов и всё Твоё творение засвидетельствовать, что Ты — Аллах, нет божества, кроме Тебя, одного, без сотоварищей, и что Мухаммад — Твой раб и посланник.",
      "repeat": 4,
-     "ref": "أخرجه أبو داود، 4/ 317"
+     "ref": "أخرجه أبو داود، 4/ 317",
+     "ruNote": "Четыре раза утром и вечером: кто скажет так, того Аллах избавит от огня.",
+     "noteSrc": "Хисн аль-Муслим, № 80"
     },
     {
      "ar": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
      "en": "O Allah, what blessing I or any of Your creation have risen upon is from You alone, without partner. So for You is all praise and unto You all thanks.",
      "ru": "О Аллах, какое бы благо ни получил утром я или кто-либо из Твоего творения, оно от Тебя одного, без сотоварищей. Тебе вся хвала и Тебе вся благодарность.",
      "repeat": 1,
-     "ref": "أخرجه أبو داود، 4/ 318"
+     "ref": "أخرجه أبو داود، 4/ 318",
+     "ruNote": "Утром и вечером: благодарность Аллаху за милости этого дня.",
+     "noteSrc": "Хисн аль-Муслим, № 81"
     },
     {
      "ar": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
      "en": "(O Allah, grant my body health, O Allah, grant my hearing health, O Allah, grant my sight health.  None has the right to be worshipped except You.) (O Allah, I take refuge with You from disbelief and poverty, and I take refuge with You from the punishment of the grave.  None has the right to be worshipped except You.)",
      "ru": "(О Аллах, дай здоровье моему телу, о Аллах, дай здоровье моему слуху, о Аллах, дай здоровье моему зрению. Нет божества, кроме Тебя.) (О Аллах, прибегаю к Тебе от неверия и бедности и прибегаю к Тебе от мучений в могиле. Нет божества, кроме Тебя.)",
      "repeat": 3,
-     "ref": "أبو داود، 4/ 324"
+     "ref": "أبو داود، 4/ 324",
+     "ruNote": "Три раза утром и вечером: просьба о здоровье тела, слуха и зрения.",
+     "noteSrc": "Хисн аль-Муслим, № 82"
     },
     {
      "ar": "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
      "en": "Allah is Sufficient for me, none has the right to be worshipped except Him, upon Him I rely and He is Lord of the exalted throne.",
      "ru": "Достаточно мне Аллаха, нет божества, кроме Него. На Него я полагаюсь, и Он — Господь великого Престола.",
      "repeat": 7,
-     "ref": "أخرجه ابن السني، برقم 71 مرفوعاً"
+     "ref": "أخرجه ابن السني، برقم 71 مرفوعاً",
+     "ruNote": "Семь раз утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 83"
     },
     {
      "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
      "en": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religious and worldly affairs, and my family and my wealth. O Allah, veil my weaknesses and set at ease my dismay. O Allah, preserve me from the front and from behind and on my right and on my left and from above, and I take refuge with You lest I be swallowed up by the earth.",
      "ru": "О Аллах, прошу Тебя о прощении и благополучии в этой жизни и в последней. О Аллах, прошу Тебя о прощении и благополучии в моей вере и мирских делах, в моей семье и моём имуществе. О Аллах, скрой мои недостатки и успокой мои страхи. О Аллах, охраняй меня спереди и сзади, справа и слева и сверху, и прибегаю к Тебе, чтобы не быть поглощённым землёй.",
      "repeat": 1,
-     "ref": "أبو داود، برقم 5074"
+     "ref": "أبو داود، برقم 5074",
+     "ruNote": "Просьба о прощении и благополучии в обоих мирах.",
+     "noteSrc": "Хисн аль-Муслим, № 84"
     },
     {
      "ar": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
      "en": "(O Allah, Knower of the unseen and the seen, Creator of the heavens and the Earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I take refuge in You from the evil of my soul and from the evil and shirk of the devil, and from committing wrong against my soul or bringing such upon another Muslim.)(shirk: to associate others with Allah in those things which are specific to Him.  This can occur in (1) belief, e.g. to believe that other than Allah has the power to benefit or harm, (2) speech, e.g. to swear by other than Allah and (3) action, e.g. to bow or prostrate to other than Allah.)",
      "ru": "(О Аллах, Знающий скрытое и явное, Творец небес и земли, Господь и Владыка всего, свидетельствую, что нет божества, кроме Тебя. Прибегаю к Тебе от зла моей души, от зла и ширка шайтана и от того, чтобы причинить зло своей душе или другому мусульманину.) (Ширк — придание Аллаху сотоварищей в том, что присуще только Ему. Это может быть в убеждении, например вера в то, что кто-то, кроме Аллаха, способен принести пользу или вред; в словах, например клятва не Аллахом; и в делах, например земной поклон не Аллаху.)",
      "repeat": 1,
-     "ref": "الترمذي، برقم 3392"
+     "ref": "الترمذي، برقم 3392",
+     "ruNote": "Читается утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 85"
     },
     {
      "ar": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
      "en": "In the name of Allah with whose name nothing is harmed on earth nor in the heavens and He is The All-Seeing, The All-Knowing.",
      "ru": "С именем Аллаха, вместе с именем Которого ничто не принесёт вреда ни на земле, ни на небесах, и Он — Слышащий, Знающий.",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 323"
+     "ref": "أخرجه أبو داود، 4/ 323",
+     "ruNote": "Три раза утром и вечером: ничто не повредит тому, кто это читает.",
+     "noteSrc": "Хисн аль-Муслим, № 86"
     },
     {
      "ar": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
      "en": "I am pleased with Allah as a Lord, and Islam as a religion and Muhammad  as a Prophet.",
      "ru": "Я доволен Аллахом как Господом, исламом как религией и Мухаммадом как пророком.",
      "repeat": 3,
-     "ref": "أحمد، 4/ 337"
+     "ref": "أحمد، 4/ 337",
+     "ruNote": "Три раза утром и вечером: довольство Аллахом, исламом и Пророком.",
+     "noteSrc": "Хисн аль-Муслим, № 87"
     },
     {
      "ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
      "en": "O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.",
      "ru": "О Живой, о Поддерживающий всё сущее, по Твоей милости я ищу помощи. Приведи в порядок все мои дела и не оставляй меня самому себе даже на мгновение.",
      "repeat": 1,
-     "ref": "الحاكم وصححه"
+     "ref": "الحاكم وصححه",
+     "ruNote": "Просьба о помощи по милости Аллаха, утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 88"
     },
     {
      "ar": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
      "en": "We have reached the morning and at this very time all sovereignty belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day, its triumphs and its victories, its light and its blessings and its guidance, and I take refuge in You from the evil of this day and the evil that follows it.",
      "ru": "Мы встретили утро, и вся власть принадлежит Аллаху, Господу миров. О Аллах, прошу Тебя о благе этого дня, его успехах и победах, его свете, его благословении и его руководстве, и прибегаю к Тебе от зла этого дня и зла, которое за ним следует.",
      "repeat": 1,
-     "ref": "أبو داود، 4/ 322"
+     "ref": "أبو داود، 4/ 322",
+     "ruNote": "Утром; вечером те же слова с заменой «утро» и «день» на «вечер» и «ночь».",
+     "noteSrc": "Хисн аль-Муслим, № 89"
     },
     {
      "ar": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ",
      "en": "We rise upon the fitrah of Islam, and the word of pure faith, and upon the religion of our Prophet Muhammad ﷺ, and the religion of our forefather Ibraheem, who was a Muslim and of true faith and was not of those who associate others with Allah.",
      "ru": "Мы встали на фитре ислама, на слове чистой веры, на религии нашего пророка Мухаммада ﷺ и на религии нашего праотца Ибрахима, который был мусульманином, верным в вере, и не был из числа многобожников.",
      "repeat": 1,
-     "ref": "أحمد، 3/ 406"
+     "ref": "أحمد، 3/ 406",
+     "ruNote": "Утренний азкар: подтверждение веры и слов единобожия.",
+     "noteSrc": "Хисн аль-Муслим, № 90"
     },
     {
      "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
      "en": "O Allah, I ask You for knowledge which is beneficial and sustenance which is good, and deeds which are acceptable.",
      "ru": "О Аллах, прошу Тебя о полезном знании, благом уделе и о делах, которые будут приняты.",
      "repeat": 1,
-     "ref": "أخرجه ابن السني في ((عمل اليوم والليلة)) برقم (54)، وابن ماجة برقم (925)"
+     "ref": "أخرجه ابن السني في ((عمل اليوم والليلة)) برقم (54)، وابن ماجة برقم (925)",
+     "ruNote": "В сборнике приводится среди поминаний после молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 73"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
      "en": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
      "ru": "Нет божества, кроме Аллаха, одного, без сотоварищей. Ему принадлежит власть и Ему хвала, и Он способен на всякую вещь.",
      "repeat": 10,
-     "ref": "صحيح البخاري: 6404، صحيح مسلم: 2693"
+     "ref": "صحيح البخاري: 6404، صحيح مسلم: 2693",
+     "ruNote": "Десять раз после утренней и закатной молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 72"
     },
     {
      "ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبَيِّنَا مُحَمَّدٍ",
      "en": "O Allaah, send prayers and peace upon our Prophet Muhammad.",
      "ru": "О Аллах, благослови нашего пророка Мухаммада и даруй ему мир.",
      "repeat": 10,
-     "ref": "أخرجه الطبراني بإسنادين أحدهما جيد"
+     "ref": "أخرجه الطبراني بإسنادين أحدهما جيد",
+     "ruNote": "Десять раз утром и вечером: мольба за Пророка.",
+     "noteSrc": "Хисн аль-Муслим, № 98"
     },
     {
      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
      "en": "How perfect Allah is and I praise Him by the number of His creation and His pleasure, and by the weight of His throne, and the ink of His words.",
      "ru": "Пречист Аллах и хвала Ему — по числу Его творений, по Его довольству, по весу Его Престола и по числу чернил Его слов.",
      "repeat": 3,
-     "ref": "مسلم، 4/ 2090"
+     "ref": "مسلم، 4/ 2090",
+     "ruNote": "Три раза утром и вечером: прославление по числу творений Аллаха.",
+     "noteSrc": "Хисн аль-Муслим, № 94"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
      "en": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
      "ru": "Нет божества, кроме Аллаха, одного, без сотоварищей. Ему принадлежит власть и Ему хвала, и Он способен на всякую вещь.",
      "repeat": 100,
-     "ref": "البخاري، 4/ 95"
+     "ref": "البخاري، 4/ 95",
+     "ruNote": "Сто раз в день.",
+     "noteSrc": "Хисн аль-Муслим, № 93"
     },
     {
      "ar": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
      "en": "I seek Allaah’s forgiveness and I turn to Him in repentance.",
      "ru": "Прошу прощения у Аллаха и обращаюсь к Нему с покаянием.",
      "repeat": 100,
-     "ref": "البخاري مع ((الفتح)) (11/101) [برقم (6307)]، ومسلم (4/2075) [برقم (2702)]"
+     "ref": "البخاري مع ((الفتح)) (11/101) [برقم (6307)]، ومسلم (4/2075) [برقم (2702)]",
+     "ruNote": "Сто раз в день.",
+     "noteSrc": "Хисн аль-Муслим, № 96"
     },
     {
      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
      "en": "How perfect Allah is and I praise Him.",
      "ru": "Пречист Аллах и хвала Ему.",
      "repeat": 100,
-     "ref": "مسلم، 4/ 2071 برقم 2692"
+     "ref": "مسلم، 4/ 2071 برقم 2692",
+     "ruNote": "Сто раз утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 91"
     }
    ]
   },
@@ -207,168 +258,215 @@
      "en": "All praise is due to Allah alone, and peace and blessings be upon him after whom there is no other Prophet.",
      "ru": "Хвала Аллаху одному, и мир и благословение тому, после которого нет пророка.",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ruNote": "Источник не установлен: в сборнике «Хисн аль-Муслим» этого текста нет."
     },
     {
      "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.",
      "en": "Allah! There is none worthy of worship but He, the Ever-Living, the One Who sustains and protects all that exists. Neither slumber nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who is he that can intercede with Him except with His Permission? He knows what happens to them in this world, and what will happen to them in the Hereafter. And they will never encompass anything of His Knowledge except that which He wills. His Throne extends over the heavens and the earth, and He feels no fatigue in guarding and preserving them. And He is the Most High, the Most Great.",
      "ru": "Аллах — нет божества, кроме Него, Живого, Поддерживающего всё сущее. Его не одолевают ни дремота, ни сон. Ему принадлежит то, что на небесах, и то, что на земле. Кто заступится перед Ним без Его позволения? Он знает то, что было до них, и то, что будет после них. Они постигают из Его знания лишь то, что Он пожелает. Его Престол объемлет небеса и землю, и Он не тяготится их хранением. Он — Всевышний, Великий.",
      "repeat": 1,
-     "ref": "أخرجه الحاكم، 1/562"
+     "ref": "أخرجه الحاكم، 1/562",
+     "ruNote": "Аят аль-Курси (2:255): вечерний азкар и чтение после каждой молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 71"
     },
     {
      "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ* لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾. [البقرة 285 - 286]",
      "en": "(285) The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers. All of them have believed in Allah and His angels and His books and His messengers, [saying], We make no distinction between any of His messengers. And they say, We hear and we obey. [We seek] Your forgiveness, our Lord, and to You is the [final] destination. (286) Allah does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people.",
      "ru": "(285) Посланник уверовал в то, что ниспослано ему от его Господа, и верующие. Все они уверовали в Аллаха, Его ангелов, Его Писания и Его посланников. «Мы не делаем различий между Его посланниками». Они говорят: «Слушаем и повинуемся! Просим Твоего прощения, наш Господь, и к Тебе предстоит прибытие». (286) Аллах не возлагает на душу сверх её возможностей. Ей — то, что она приобрела, и против неё — то, что она приобрела. «Господь наш, не взыщи с нас, если мы забыли или ошиблись. Господь наш, не возлагай на нас бремя, которое Ты возложил на тех, кто был до нас. Господь наш, не возлагай на нас то, что нам не под силу. Смилуйся над нами, прости нас и помилуй — Ты наш Покровитель, так помоги нам против людей неверующих».",
      "repeat": 1,
-     "ref": "أخرجه البخاري (4008)، ومسلم (807)"
+     "ref": "أخرجه البخاري (4008)، ومسلم (807)",
+     "ruNote": "Аяты 285–286 суры «Корова»; в сборнике — среди поминаний перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 101"
     },
     {
      "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
      "en": "(1) Say, He is Allah, [who is] One, (2) Allah, the Eternal Refuge.(3) He neither begets nor is born,(4) Nor is there to Him any equivalent.",
      "ru": "Скажи: «Он — Аллах Единый, Аллах Самодостаточный. Он не родил и не был рождён, и нет никого, равного Ему».",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 322"
+     "ref": "أخرجه أبو داود، 4/ 322",
+     "ruNote": "Первая из трёх сур защиты, читается в вечернем азкаре три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
      "en": "(1) Say, I seek refuge in the Lord of daybreak (2) From the evil of that which He created (3) And from the evil of darkness when it settles (4) And from the evil of the blowers in knots (5) And from the evil of an envier when he envies.",
      "ru": "Скажи: «Прибегаю к защите Господа рассвета от зла того, что Он сотворил, от зла мрака, когда он наступает, от зла колдуний, дующих на узлы, и от зла завистника, когда он завидует».",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 322"
+     "ref": "أخرجه أبو داود، 4/ 322",
+     "ruNote": "Вторая из трёх сур защиты, читается в вечернем азкаре три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، مَلِكِ ٱلنَّاسِ، إِلَٰهِ ٱلنَّاسِ، مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ، ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ، مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
      "en": "(1) Say, I seek refuge in the Lord of mankind (2) The Sovereign of mankind (3) The God of mankind (4) From the evil of the retreating whisperer (5) Who whispers [evil] into the breasts of mankind (6) From among the jinn and mankind.",
      "ru": "Скажи: «Прибегаю к защите Господа людей, Царя людей, Бога людей, от зла искусителя отступающего, который наущает сердца людей, [и происходит он] из джиннов и людей».",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 322"
+     "ref": "أخرجه أبو داود، 4/ 322",
+     "ruNote": "Третья из трёх сур защиты, читается в вечернем азкаре три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "أمسينا وأمسى الملك للَّه، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
      "en": "We have reached the evening and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent. My Lord, I ask You for the good of this night and the good of what follows it and I take refuge in You from the evil of this night and the evil of what follows it. My Lord, I take refuge in You from laziness and senility. My Lord, I take refuge in You from torment in the Fire and punishment in the grave.",
      "ru": "Мы встретили вечер, и вся власть в это время принадлежит Аллаху, и вся хвала Аллаху. Нет божества, кроме Аллаха, одного, без сотоварищей. Ему принадлежит власть и Ему хвала, и Он способен на всякую вещь. Господи, прошу Тебя о благе этой ночи и благе того, что после неё, и прибегаю к Тебе от зла этой ночи и зла того, что после неё. Господи, прибегаю к Тебе от лени и старческой немощи. Господи, прибегаю к Тебе от мучений в Огне и мучений в могиле.",
      "repeat": 1,
-     "ref": "مسلم، 4/ 2088"
+     "ref": "مسلم، 4/ 2088",
+     "ruNote": "Открывает вечерний азкар; утром говорят то же со словом «утро».",
+     "noteSrc": "Хисн аль-Муслим, № 77"
     },
     {
      "ar": "اللَّهمَّ بِكَ أمسَينا وبِكَ أصبَحنا وبِكَ نَحيا وبِكَ نموتُ، وإليكَ المصيرُ",
      "en": "O Allah, by Your leave we have reached the evening and by Your leave we have reached the morning, by Your leave we live and die and unto You is our return.",
      "ru": "О Аллах, с Твоего позволения мы встретили вечер и с Твоего позволения встретили утро, с Твоего позволения мы живём и умираем, и к Тебе возвращение.",
      "repeat": 1,
-     "ref": "الترمذي، 5/ 466"
+     "ref": "الترمذي، 5/ 466",
+     "ruNote": "Вечером — «мы встретили вечер»; утром те же слова со словом «утро».",
+     "noteSrc": "Хисн аль-Муслим, № 78"
     },
     {
      "ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
      "en": "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide to Your covenant and promise as best I can, I take refuge in You from the evil of which I have committed.  I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
      "ru": "О Аллах, Ты — мой Господь, нет божества, кроме Тебя. Ты создал меня, и я — Твой раб. Я держусь Твоего завета и обещания, насколько могу. Прибегаю к Тебе от зла того, что я совершил. Признаю Твою милость ко мне и признаю свой грех. Прости же меня, ибо никто не прощает грехи, кроме Тебя.",
      "repeat": 1,
-     "ref": "أخرجه البخاري، 7/ 150"
+     "ref": "أخرجه البخاري، 7/ 150",
+     "ruNote": "Саййид аль-истигфар, «господин просьб о прощении»: утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 79"
     },
     {
      "ar": "اللَّهم إني أمسيت أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
      "en": "O Allah, verily I have reached the evening and call on You, the bearers of Your throne, Your angels, and all of Your creation to witness that You are Allah, none has the right to be worshipped except You, alone, without partner, and that Muhammad is Your Servant and Messenger.",
      "ru": "О Аллах, я встретил вечер и призываю Тебя, носителей Твоего Престола, Твоих ангелов и всё Твоё творение засвидетельствовать, что Ты — Аллах, нет божества, кроме Тебя, одного, без сотоварищей, и что Мухаммад — Твой раб и посланник.",
      "repeat": 4,
-     "ref": "أخرجه أبو داود، 4/ 317"
+     "ref": "أخرجه أبو داود، 4/ 317",
+     "ruNote": "Четыре раза утром и вечером: кто скажет так, того Аллах избавит от огня.",
+     "noteSrc": "Хисн аль-Муслим, № 80"
     },
     {
      "ar": "اللَّهم ما أمسى بي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
      "en": "O Allah, what blessing I or any of Your creation have reached the evening upon is from You alone, without partner. So for You is all praise and unto You all thanks",
      "ru": "О Аллах, какое бы благо ни получил вечером я или кто-либо из Твоего творения, оно от Тебя одного, без сотоварищей. Тебе вся хвала и Тебе вся благодарность.",
      "repeat": 1,
-     "ref": "أخرجه أبو داود، 4/ 318"
+     "ref": "أخرجه أبو داود، 4/ 318",
+     "ruNote": "Утром и вечером: благодарность Аллаху за милости этого вечера.",
+     "noteSrc": "Хисн аль-Муслим, № 81"
     },
     {
      "ar": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
      "en": "(O Allah, grant my body health, O Allah, grant my hearing health, O Allah, grant my sight health.  None has the right to be worshipped except You.) (O Allah, I take refuge with You from disbelief and poverty, and I take refuge with You from the punishment of the grave.  None has the right to be worshipped except You.)",
      "ru": "(О Аллах, дай здоровье моему телу, о Аллах, дай здоровье моему слуху, о Аллах, дай здоровье моему зрению. Нет божества, кроме Тебя.) (О Аллах, прибегаю к Тебе от неверия и бедности и прибегаю к Тебе от мучений в могиле. Нет божества, кроме Тебя.)",
      "repeat": 3,
-     "ref": "أبو داود، 4/ 324"
+     "ref": "أبو داود، 4/ 324",
+     "ruNote": "Три раза утром и вечером: просьба о здоровье тела, слуха и зрения.",
+     "noteSrc": "Хисн аль-Муслим, № 82"
     },
     {
      "ar": "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
      "en": "Allah is Sufficient for me, none has the right to be worshipped except Him, upon Him I rely and He is Lord of the exalted throne.",
      "ru": "Достаточно мне Аллаха, нет божества, кроме Него. На Него я полагаюсь, и Он — Господь великого Престола.",
      "repeat": 7,
-     "ref": "أخرجه ابن السني، برقم 71 مرفوعاً"
+     "ref": "أخرجه ابن السني، برقم 71 مرفوعاً",
+     "ruNote": "Семь раз утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 83"
     },
     {
      "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
      "en": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religious and worldly affairs, and my family and my wealth. O Allah, veil my weaknesses and set at ease my dismay. O Allah, preserve me from the front and from behind and on my right and on my left and from above, and I take refuge with You lest I be swallowed up by the earth.",
      "ru": "О Аллах, прошу Тебя о прощении и благополучии в этой жизни и в последней. О Аллах, прошу Тебя о прощении и благополучии в моей вере и мирских делах, в моей семье и моём имуществе. О Аллах, скрой мои недостатки и успокой мои страхи. О Аллах, охраняй меня спереди и сзади, справа и слева и сверху, и прибегаю к Тебе, чтобы не быть поглощённым землёй.",
      "repeat": 1,
-     "ref": "أبو داود، برقم 5074"
+     "ref": "أبو داود، برقم 5074",
+     "ruNote": "Просьба о прощении и благополучии в обоих мирах.",
+     "noteSrc": "Хисн аль-Муслим, № 84"
     },
     {
      "ar": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
      "en": "(O Allah, Knower of the unseen and the seen, Creator of the heavens and the Earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I take refuge in You from the evil of my soul and from the evil and shirk of the devil, and from committing wrong against my soul or bringing such upon another Muslim.)(shirk: to associate others with Allah in those things which are specific to Him.  This can occur in (1) belief, e.g. to believe that other than Allah has the power to benefit or harm, (2) speech, e.g. to swear by other than Allah and (3) action, e.g. to bow or prostrate to other than Allah.)",
      "ru": "(О Аллах, Знающий скрытое и явное, Творец небес и земли, Господь и Владыка всего, свидетельствую, что нет божества, кроме Тебя. Прибегаю к Тебе от зла моей души, от зла и ширка шайтана и от того, чтобы причинить зло своей душе или другому мусульманину.) (Ширк — придание Аллаху сотоварищей в том, что присуще только Ему. Это может быть в убеждении, например вера в то, что кто-то, кроме Аллаха, способен принести пользу или вред; в словах, например клятва не Аллахом; и в делах, например земной поклон не Аллаху.)",
      "repeat": 1,
-     "ref": "الترمذي، برقم 3392"
+     "ref": "الترمذي، برقم 3392",
+     "ruNote": "Читается утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 85"
     },
     {
      "ar": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
      "en": "In the name of Allah with whose name nothing is harmed on earth nor in the heavens and He is The All-Seeing, The All-Knowing.",
      "ru": "С именем Аллаха, вместе с именем Которого ничто не принесёт вреда ни на земле, ни на небесах, и Он — Слышащий, Знающий.",
      "repeat": 3,
-     "ref": "أخرجه أبو داود، 4/ 323"
+     "ref": "أخرجه أبو داود، 4/ 323",
+     "ruNote": "Три раза утром и вечером: ничто не повредит тому, кто это читает.",
+     "noteSrc": "Хисн аль-Муслим, № 86"
     },
     {
      "ar": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
      "en": "I am pleased with Allah as a Lord, and Islam as a religion and Muhammad  as a Prophet.",
      "ru": "Я доволен Аллахом как Господом, исламом как религией и Мухаммадом как пророком.",
      "repeat": 3,
-     "ref": "أحمد، 4/ 337"
+     "ref": "أحمد، 4/ 337",
+     "ruNote": "Три раза утром и вечером: довольство Аллахом, исламом и Пророком.",
+     "noteSrc": "Хисн аль-Муслим, № 87"
     },
     {
      "ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
      "en": "O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.",
      "ru": "О Живой, о Поддерживающий всё сущее, по Твоей милости я ищу помощи. Приведи в порядок все мои дела и не оставляй меня самому себе даже на мгновение.",
      "repeat": 1,
-     "ref": "الحاكم وصححه"
+     "ref": "الحاكم وصححه",
+     "ruNote": "Просьба о помощи по милости Аллаха, утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 88"
     },
     {
      "ar": "أَمْسَيْنا وَأَمْسَى الْمُلْكُ للهِ رَبِّ الْعَالَمَيْنِ، اللَّهُمَّ إِنَّي أسْأَلُكَ خَيْرَ هَذَه اللَّيْلَةِ فَتْحَهَا ونَصْرَهَا، ونُوْرَهَا وبَرَكَتهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فيهِا وَشَرَّ مَا بَعْدَهَا",
      "en": "We have reached the evening and at this very time all sovereignty belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of tonight, its triumphs and its victories, its light and its blessings and its guidance, and I take refuge in You from the evil of tonight and the evil that follows it.",
      "ru": "Мы встретили вечер, и вся власть принадлежит Аллаху, Господу миров. О Аллах, прошу Тебя о благе этой ночи, её успехах и победах, её свете, её благословении и её руководстве, и прибегаю к Тебе от зла этой ночи и зла, которое за ней следует.",
      "repeat": 1,
-     "ref": "أبو داود، 4/ 322"
+     "ref": "أبو داود، 4/ 322",
+     "ruNote": "Вечером; утром те же слова с заменой «вечер» и «ночь» на «утро» и «день».",
+     "noteSrc": "Хисн аль-Муслим, № 89"
     },
     {
      "ar": "أمسينا على فطرة الإسلام، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ",
      "en": "We have entered the evening upon the fitrah of Islam, and the word of pure faith, and upon the religion of our Prophet Muhammad ﷺ, and the religion of our forefather Ibraheem, who was a Muslim and of true faith and was not of those who associate others with Allah.",
      "ru": "Мы вошли в вечер на фитре ислама, на слове чистой веры, на религии нашего пророка Мухаммада ﷺ и на религии нашего праотца Ибрахима, который был мусульманином, верным в вере, и не был из числа многобожников.",
      "repeat": 1,
-     "ref": "أحمد، 3/ 406"
+     "ref": "أحمد، 3/ 406",
+     "ruNote": "Вечерний азкар: подтверждение веры и слов единобожия.",
+     "noteSrc": "Хисн аль-Муслим, № 90"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
      "en": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
      "ru": "Нет божества, кроме Аллаха, одного, без сотоварищей. Ему принадлежит власть и Ему хвала, и Он способен на всякую вещь.",
      "repeat": 10,
-     "ref": "صحيح البخاري: 6404، صحيح مسلم: 2693"
+     "ref": "صحيح البخاري: 6404، صحيح مسلم: 2693",
+     "ruNote": "Десять раз после утренней и закатной молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 72"
     },
     {
      "ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبَيِّنَا مُحَمَّدٍ",
      "en": "O Allaah, send prayers and peace upon our Prophet Muhammad.",
      "ru": "О Аллах, благослови нашего пророка Мухаммада и даруй ему мир.",
      "repeat": 10,
-     "ref": "أخرجه الطبراني بإسنادين أحدهما جيد"
+     "ref": "أخرجه الطبراني بإسنادين أحدهما جيد",
+     "ruNote": "Десять раз утром и вечером: мольба за Пророка.",
+     "noteSrc": "Хисн аль-Муслим, № 98"
     },
     {
      "ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
      "en": "I take refuge in Allah’s perfect words from the evil He has created.",
      "ru": "Прибегаю к совершенным словам Аллаха от зла того, что Он сотворил.",
      "repeat": 3,
-     "ref": "أخرجه أحمد، 2/ 290"
+     "ref": "أخرجه أحمد، 2/ 290",
+     "ruNote": "Вечером трижды: защита от лихорадки и вреда до утра.",
+     "noteSrc": "Хисн аль-Муслим, № 97"
     },
     {
      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
      "en": "How perfect Allah is and I praise Him.",
      "ru": "Пречист Аллах и хвала Ему.",
      "repeat": 100,
-     "ref": "مسلم، 4/ 2071 برقم 2692"
+     "ref": "مسلم، 4/ 2071 برقم 2692",
+     "ruNote": "Сто раз утром и вечером.",
+     "noteSrc": "Хисн аль-Муслим, № 91"
     }
    ]
   },
@@ -384,37 +482,67 @@
      "ar": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: ((وَاللَّهِ إِنِّي لأَسْتَغفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةٍ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Клянусь Аллахом, поистине, я прошу Аллаха о прощении и приношу Ему своё покаяние более семидесяти раз в день!\"",
+     "ruSrc": "Хисн аль-Муслим, № 248",
+     "ruTr": "",
+     "ruNote": "Пророк, мир ему, говорил это больше семидесяти раз в день.",
+     "noteSrc": "Хисн аль-Муслим, № 248"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"О люди, кайтесь перед Аллахом, я же, поистине, приношу Ему своё покаяние по сто раз в день!\"",
+     "ruSrc": "Хисн аль-Муслим, № 249",
+     "ruTr": "",
+     "ruNote": "Слова покаяния, которые Пророк, мир ему, произносил сто раз в день.",
+     "noteSrc": "Хисн аль-Муслим, № 249"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((مَنْ قَالَ أَسْتَغْفِرُ اللَّهَ الْعَظيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ القَيّوُمُ وَأَتُوبُ إِلَيهِ، غَفَرَ اللَّهُ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Аллах простит того, кто скажет:\nАстагфиру-Ллаха-ль- Азыма-ллязи ля иляха илля хуа-ль-Хайу-ль-Кайуму ва атубу иляй-хи!\n(Прошу прощения у Аллаха Великого, помимо которого нет иного бога. Он - Живой, Вечносущий, и я приношу Ему своё покаяние!) -, даже если он бежал от наступавшего противника!",
+     "ruSrc": "Хисн аль-Муслим, № 250",
+     "ruTr": "",
+     "ruNote": "Прощение за любой грех, даже за бегство с поля боя.",
+     "noteSrc": "Хисн аль-Муслим, № 250"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الرَّبُّ مِنَ الْعَبْدِ فِي جَوْفِ اللَّيْلِ الآخِرِ فَإِنِ اسْتَطَعْتَ أَنْ تَكُونَ مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ فَكُنْ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Господь наиболее близок к рабу в конце ночи (речь идет о середине последней трети ночи), и если сможешь ты стать одним из тех, кто поминает Аллаха в это время, то стань им!\"",
+     "ruSrc": "Хисн аль-Муслим, № 251",
+     "ruTr": "",
+     "ruNote": "Лучшее время для этой мольбы — последняя треть ночи.",
+     "noteSrc": "Хисн аль-Муслим, № 251"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكثِرُوا الدُّعَاءَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Ближе всего к Господу своему раб находится в то время, когда он совершает земной поклон, так почаще же взывайте к Аллаху в это время!\"",
+     "ruSrc": "Хисн аль-Муслим, № 252",
+     "ruTr": "",
+     "ruNote": "Земной поклон — время, когда раб ближе всего к Господу.",
+     "noteSrc": "Хисн аль-Муслим, № 252"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Поистине, сердце моё окутывается (Пророк, (салляллаху ‘алейхи уа саллям), постоянно поминал Аллаха, взывал к Нему и занимался прочими делами благочестия, а если он отвлекался или забывал об этом, то считал, что совершил грех и просил за это прощения. Таким образом, под словом \"окутывается\" подразумеваются те короткие периоды, когда пророк по тем или иным причинам не занимался этим), и, поистине, я прошу Аллаха о прощении по сто раз в день!\"",
+     "ruSrc": "Хисн аль-Муслим, № 253",
+     "ruTr": "",
+     "ruNote": "Пророк, мир ему, говорил это, когда сердце его окутывалось.",
+     "noteSrc": "Хисн аль-Муслим, № 253"
     }
    ]
   },
@@ -429,49 +557,89 @@
      "ar": "أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Прошу прошения у Аллаха (трижды), о Аллах, Ты - Мир (\"Салям\" - одно из имён Аллаха, указывающее на свободу (саляма) от каких бы то ни было недостатков.) и от Тебя -мир (То есть: Ты избавляешь от любых бед и не- ), благословен Ты, о Обладатель величия и Почитаемый!",
+     "ruSrc": "Хисн аль-Муслим, № 66",
+     "ruTr": "\"Астагфиру-Ллаха (трижды). Ал-лахумма, Анта-с-Саляму ва мин-кя-с-саляму, табаракта, йа За-ль-джаляли ва-ль-икрами!\"",
+     "ruNote": "Сразу после обязательной молитвы: «Астагфиру-Ллах» трижды, затем эти слова.",
+     "noteSrc": "Хисн аль-Муслим, № 66"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ [ثلاثاً]، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الجَدُّ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Нет бога, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество, Ему хвала. Он всё может! О Аллах, никто не лишит того, что Ты даровал, и никто не дарует того, чего Ты лишил, и бесполезным перед Тобой окажется могущество обладающего могуществом.",
+     "ruSrc": "Хисн аль-Муслим, № 67",
+     "ruTr": "\"Ля иляха илля Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку ва ля-ху-ль-хамду ва хуа 'аля купли шайин кади-рун! Аллахумма, ля мани'а ли-ма а'тайта, ва ля му'тыйа ли-ма мана'-та ва ля йан-фа'у за-ль-джадди мин-кя-ль-джадду\".",
+     "ruNote": "Читается после завершения молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 67"
     },
     {
      "ar": "لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ, لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلاَّ اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Нет бога, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество, Ему хвала, Он всё может! Нет мощи и силы ни у кого, кроме Аллаха, нет бога, кроме Аллаха, не поклоняемся мы никому, кроме Аллаха! Он оказывает благодеяния, Он обладает достоинствами (Имеются в виду высшие, абсолютные достоинства или же качества.), и Ему - достойная похвала! Нет бога, кроме Аллаха, а мы искренни в религии перед Ним, даже если это и не нравится неверным.",
+     "ruSrc": "Хисн аль-Муслим, № 68",
+     "ruTr": "\"Ля иляха илля Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку, ва ля-ху-ль-хамду ва хуа 'аля купли шайин кади-рун! Ля хауля ва ля куввата илля би-Лляхи, ля иляха илля Ллаху ва ля на'буду илля ийа-ху! Ля-ху-н-ни'мату, ва ля-ху-ль-фадлю ва ля-ху-с-санау-ль-хасану! Ля иляха илля Ллаху мухлисина ля-ху-д-дина ва ляу кяриха-ль-кяфируна\".",
+     "ruNote": "Ещё один вариант поминания после молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 68"
     },
     {
      "ar": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).",
      "en": "",
      "repeat": 33,
-     "ref": ""
+     "ref": "",
+     "ru": "Слава Аллаху, хвала Аллаху, Аллах велик (каждую из этих фраз следует повторить по тридцать три раза.), нет бога, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество. Ему хвала, Он всё может!",
+     "ruSrc": "Хисн аль-Муслим, № 69",
+     "ruTr": "\"Субхана Ллахи, ва-ль-хамду Ли-Лляхи ва Ллаху акбару, ля иляха илля Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку ва ля-ху-ль-хамду ва хуа 'аля кул-ли шаййин кадирун!\"",
+     "ruNote": "После каждой молитвы: 33 раза «Субхана-Ллах», 33 раза «Аль-хамду ли-Ллях», 33 раза «Аллаху акбар».",
+     "noteSrc": "Хисн аль-Муслим, № 69"
     },
     {
      "ar": "بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾، بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾،بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ بَعْدَ كُلِّ صَلاَةٍ.",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Скажи: \"Он - Аллах - Один, Аллах Вечный, не рождал Он и не был рожден, и не был Ему равным никто\"(\"Искренность\", 1 - 4.)\n\"Скажи: \"Прибегаю к Господу рассвета от зла того, что Он сотворил, от зла ночного мрака, когда он покрывает, от зла дующих на узлы (Речь идёт о колдуньях.) от зла зависти завистника\" (\"Рассвет\", 1 - 5.)\n\"Скажи: Прибегаю к Господу людей, Царю людей, Богу людей от зла искусителя исчезающего, (Исчезает при упоминании имени Аллаха.), который искушает сердца людей, из числа джиннов и людей\" (\"Люди\", 1 - 6.)",
+     "ruSrc": "Хисн аль-Муслим, № 70",
+     "ruTr": "",
+     "ruNote": "Три суры — «Искренность», «Рассвет» и «Люди» — после каждой молитвы; после утренней и вечерней — по три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ عَقِبَ كلِّ صَلاَةٍ.",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Аллах - нет бога, кроме Него, Живого. Вечносущего; не овладевает Им ни дремота, ни сон; Ему принадлежит то, что в небесах, и то, что на земле. Кто заступится пред Ним, иначе как с Его позволения? Он знает то, что было до них, и то, что будет после них, а они постигают из Его знания лишь то, что Он пожелает. Трон (\"Курси\" - трон, престол, что не идентично трону ('арш) Аллаха) Его объемлет собой небеса и землю, и не тяготит Его охрана их. Поистине, Он - Высокий, Великий\" (\"Корова\", 255.)",
+     "ruSrc": "Хисн аль-Муслим, № 71",
+     "ruTr": "",
+     "ruNote": "Аят аль-Курси (2:255) читается после каждой молитвы.",
+     "noteSrc": "Хисн аль-Муслим, № 71"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.",
      "en": "",
      "repeat": 10,
-     "ref": ""
+     "ref": "",
+     "ru": "Нет бога, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество. Ему хвала. Он оживляет, и Он умерщвляет, и Он всё может (эти слова следует повторять десять раз после утренней и закатной молитвы).",
+     "ruSrc": "Хисн аль-Муслим, № 72",
+     "ruTr": "\"Ля иляха илля Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку ва ля-ху-ль-хамду йухйи ва йумиту ва хуа аля кул-ли шайин кадирун\".",
+     "ruNote": "Читается после утренней и закатной молитвы десять раз.",
+     "noteSrc": "Хисн аль-Муслим, № 72"
     },
     {
      "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً)) بَعْدَ السّلامِ مِنْ صَلاَةِ الفَجْرِ.",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, поистине, я прошу у Тебя знания полезного, удела благого и такого дела, которое будет принято (эти слова следует говорить после произнесения приветствия в конце утренней молитв).",
+     "ruSrc": "Хисн аль-Муслим, № 73",
+     "ruTr": "\"Аллахумма, инни ас'алю-кя 'ильман нафи'ан, ва ризкан тайибан ва 'амалян мутакаббалян\".",
+     "ruNote": "Просьба о полезном знании, благом уделе и принятом деле.",
+     "noteSrc": "Хисн аль-Муслим, № 73"
     }
    ]
   },
@@ -486,79 +654,144 @@
      "ar": "يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ))",
      "en": "",
      "repeat": 3,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Скажи: \"Он - Аллах - Один, Аллах Вечный, не рождал Он и не был рожден, и не был Ему равным никто\"(\"Искренность\", 1 - 4.)\n\"Скажи: \"Прибегаю к Господу рассвета от зла того, что Он сотворил, от зла ночного мрака, когда он покрывает, от зла дующих на узлы (Речь идёт о колдуньях.) от зла зависти завистника\" (\"Рассвет\", 1 - 5.)\n\"Скажи: Прибегаю к Господу людей, Царю людей, Богу людей от зла искусителя исчезающего, (Исчезает при упоминании имени Аллаха.), который искушает сердца людей, из числа джиннов и людей\" (\"Люди\", 1 - 6.)",
+     "ruSrc": "Хисн аль-Муслим, № 70",
+     "ruTr": "",
+     "ruNote": "Перед сном: соединить ладони, подуть на них, прочитать три суры и провести ладонями по телу. Три раза.",
+     "noteSrc": "Хисн аль-Муслим, № 70"
     },
     {
      "ar": "﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْـــــــــــدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Аллах - нет бога, кроме Него, Живого. Вечносущего; не овладевает Им ни дремота, ни сон; Ему принадлежит то, что в небесах, и то, что на земле. Кто заступится пред Ним, иначе как с Его позволения? Он знает то, что было до них, и то, что будет после них, а они постигают из Его знания лишь то, что Он пожелает. Трон (\"Курси\" - трон, престол, что не идентично трону ('арш) Аллаха) Его объемлет собой небеса и землю, и не тяготит Его охрана их. Поистине, Он - Высокий, Великий\" (\"Корова\", 255.)",
+     "ruSrc": "Хисн аль-Муслим, № 71",
+     "ruTr": "",
+     "ruNote": "Аят аль-Курси (2:255) перед сном: читающего Аллах защищает от зла до утра.",
+     "noteSrc": "Хисн аль-Муслим, № 71"
     },
     {
      "ar": "﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ* لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾.",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Не делаем мы различий между кем бы то ни было из посланников Его\".\nОни говорят:\" Мы слышали и повинуемся! Прости, Господь наш, к Тебе возвращение!\"\nНе возлагает Аллах на душу ничего, кроме того, что ей по силам. Ей - то, что она приобрела (Здесь речь идёт о приобретении блага, за которое душа получит награду) и против неё то, что она приобрела (Имеется в виду приобретение дурного, что влечёт за собой наказание).\n\"Господь наш, не взыщи с нас, если мы забыли или ошиблись. Господь наш, не возлагай на нас такого бремени, какое возложил Ты на тех, кто жил до нас. Господь наш, не возлагай на нас также и того, что нам невмочь! Избавь нас, прости нас и помилуй нас! Ты - наш Владыка, помоги же нам против людей неверных!\" (\"Корова\", 285 – 286). Тому, кто читает это ночью, этого будет достаточно.",
+     "ruSrc": "Хисн аль-Муслим, № 101",
+     "ruTr": "\"Посланник и верующие уверовали в то, что было ниспослано ему от Господа его. Все уверовали в Аллаха, и в Его ангелов, и в Его Писания и в Его посланников.",
+     "ruNote": "Аяты 285–286 суры «Корова», читаются перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 101"
     },
     {
      "ar": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "С именем Твоим, Господь мой, я улёгся на бок и с именем Твоим я поднимусь. Если Ты заберёшь душу мою, то помилуй её, а если отпустишь, то защити её посредством того, чем защищаешь Ты Своих праведных рабов.",
+     "ruSrc": "Хисн аль-Муслим, № 102",
+     "ruTr": "\"Би-сми-кя, Рабби, вада'ту джан-би ва би-кя арфа'у-ху, фа ин амсакта на-феи, фа-рхам-ха, ва ин арсальта-ха, фа-хфаз-ха би-ма тахфазу би-хи 'ибада-кя-с-салихина.\"",
+     "ruNote": "Читается, когда человек уже лёг в постель.",
+     "noteSrc": "Хисн аль-Муслим, № 102"
     },
     {
      "ar": "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْياهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, поистине, Ты создал душу мою. Ты упокоишь её и Тебе принадлежит смерть и жизнь её. Если Ты вернёшь ей жизнь, то защити её, а если умертвишь, то прости её. О Аллах, поистине, я прошу Тебя о прощении!",
+     "ruSrc": "Хисн аль-Муслим, № 103",
+     "ruTr": "\"Аллахумма, инна-кя халякта нафси ва Анта таваффа-ха, ля-кя мамату-ха ва махйа-ха. Ин ахйайта-ха, фа-хфаз-ха, ва ин аматта-ха, фа-гфир ля-ха. Алла-хумма, инни ас'алю-кя-ль-'афийата!\"",
+     "ruNote": "Читается перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 103"
     },
     {
      "ar": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, защити меня от наказания Твоего в тот День, когда Ты воскресишь Твоих рабов.) (Эти слова следует произносить трижды. Сообщается, что посланник Аллаха, салляллаху ‘алейхи уа саллям, произносил их, положив правую руку под голову, когда хотел заснуть.)",
+     "ruSrc": "Хисн аль-Муслим, № 104",
+     "ruTr": "\"Аллахумма, кы-ни 'азаба-кя яума таб'асу 'ибада-кя!\"",
+     "ruNote": "Читается перед сном трижды, положив правую руку под голову.",
+     "noteSrc": "Хисн аль-Муслим, № 104"
     },
     {
      "ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, с именем Твоим я умру и с ним оживу.",
+     "ruSrc": "Хисн аль-Муслим, № 105",
+     "ruTr": "\"Би-сми-кя, Аллахумма, амуту ва ахйа.\"",
+     "ruNote": "Короткие слова поминания перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 105"
     },
     {
      "ar": "سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Слава Аллаху, хвала Аллаху, Аллах велик. (Первые две фразы следует произносить по тридцать три раза, а слова \"Аллаху акбар\" - тридцать четыре).",
+     "ruSrc": "Хисн аль-Муслим, № 106",
+     "ruTr": "\"Субхана-Ллахи, ва-ль-хамду ли- Лляхи, ва-Ллаху акбару.\"",
+     "ruNote": "Перед сном: 33 раза «Субхана-Ллах», 33 раза «Аль-хамду ли-Ллях», 34 раза «Аллаху акбар».",
+     "noteSrc": "Хисн аль-Муслим, № 106"
     },
     {
      "ar": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَرَبَّ الأَرْضِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ، وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ. اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الآخِرُ فَلَيسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, Господь семи небес и Господь великого трона, Господь наш и Господь всего, Расщепляющий зёрна и ядра, Ниспославший Тору, Евангелие и Различение (\"Аль-Фуркан\" (Различение) - одно из названий Корана, указывающее на то, что эта Книга способствует отделению истины ото лжи.), прибегаю к Тебе от зла всякой вещи, ибо всё подвластно Тебе! О Аллах, Ты - Первый, и не было ничего до Тебя, Ты -Последний, и не будет ничего после Тебя, Ты - Побеждающий (Видимый), и нет ничего над Тобой, и Ты - Скрытый, и нет ничего под Тобой, избавь нас от долгов наших и избавь нас от бедности!",
+     "ruSrc": "Хисн аль-Муслим, № 107",
+     "ruTr": "\"Аллахумма, Рабба-с-самавати-с-саб'и ва Рабба-ль-'ар-ши-ль-'азыми, Раб-ба-на ва Рабба кулли шайин, Фалика-ль-хабби ва-н-нава, ва Мунзиля-т-Таурати, ва-ль-Инджили ва-ль-Фуркани, а'узу би-кя мин шарри кулли шайин Анта ахызун би-насыйяти-хи! Аллахумма, Анта-ль-Ав-валю фа ляйса кзбля-кя шайун, ва Анта-ль-Ахыру фа ляйса ба'да-кя шайун, ва Анта-з-Захыру фа ляйса фаука-кя шайун, ва Анта-ль-Батыну фа ляйса дуна-кя шай-ун, акды 'ан-на-д-дайна ва агни-на мин аль-факри!\"",
+     "ruNote": "Читается перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 107"
     },
     {
      "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Хвала Аллаху, который накормил нас и напоил нас, и защитил нас и дал нам приют, а сколь много таких, для кого нет Защитника и Дающего приют!",
+     "ruSrc": "Хисн аль-Муслим, № 108",
+     "ruTr": "\"Аль-хамду ли-Лляхи аллязи ат'ама-на, ва сака-на ва кяфа-на ва ауа-на, фа кям мимман ля кяфийа ля-ху ва ля му'вийа\"",
+     "ruNote": "Читается перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 108"
     },
     {
      "ar": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, Знающий сокрытое и явное. Творец небес и земли. Господь и Владыка всего, свидетельствую, что нет бога, кроме Тебя, прибегаю к Тебе от собственного зла, от зла и многобожия шайтана и от того, чтобы причинить зло самому себе или навлечь его на какого-нибудь мусульманина.",
+     "ruSrc": "Хисн аль-Муслим, № 109",
+     "ruTr": "\"Аллахумма, 'Алима-ль-гайби ва-ш-шахадати, Фатира-с-самавати ва-ль-арди, Рабба купли шайин ва Малика-ху, ашхаду алля иляха илля Анта, а'узу би-кя мин шарри нафси, ва мин шарри-ш-шайтани ва ширки-хи ва ан актарифа 'аля нафси су'ан ау аджурра-ху иля мусли-мин.)",
+     "ruNote": "Читается перед сном.",
+     "noteSrc": "Хисн аль-Муслим, № 109"
     },
     {
      "ar": "يَقْرَأُ ﴿الم﴾ تَنْزِيلَ السَّجْدَة ِ، وَتَبَارَكَ الَّذي بِيَدِهِ الْمُلْكُ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Земной поклон\" (Саджда)\n\"Владычество\" (Табарак)",
+     "ruSrc": "Хисн аль-Муслим, № 110",
+     "ruTr": "",
+     "ruNote": "Перед сном читаются суры «Земной поклон» и «Владычество».",
+     "noteSrc": "Хисн аль-Муслим, № 110"
     },
     {
      "ar": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, я предался Тебе, и вручил Тебе дело своё, и обратил к Тебе лицо своё и на Тебя положился по желанию своему и из страха перед Тобой. Нет убежища и нет спасения от Тебя, кроме обращения к Тебе, уверовал я в Твоё Писание, которое Ты ниспослал, и в Твоего пророка, которого Ты послал. (Сообщается, что пророк, салляллаху ‘алейхи уа саллям, сказал тому человеку, которого он научил этим словам:\"И теперь, если умрешь в присущем тебе от рождения состоянии\",- то есть : в исламе.)",
+     "ruSrc": "Хисн аль-Муслим, № 111",
+     "ruTr": "\"Аллахумма, аслямту нафси иляй-кя, ва фаввадту амри иляй-кя, ва ваджжахту ваджхи иляй-кя, ва альджа'ту захри иляй-кя рагбатан ва рахбатан иляй-кя. Ля мальджа'а ва ля манджа мин-кя илля иляй-кя, аманту би-Китаби-кя аллязи анзальта ва би-набийи-кя аллязи арсаль-та.\"",
+     "ruNote": "Читается перед сном: предание себя Аллаху.",
+     "noteSrc": "Хисн аль-Муслим, № 111"
     }
    ]
   },
@@ -570,28 +803,48 @@
    "icon": "wb_twilight",
    "items": [
     {
-     "ar": "",
+     "ar": "الحَمْـدُ لِلّهِ الّذي أَحْـيانا بَعْـدَ ما أَماتَـنا وَإليه النُّـشور",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Хвала Аллаху, воскресившему нас после того, как Он умертвил нас (то есть, послал нам сон, являющийся братом смерти), и к Нему воскресение.",
+     "ruSrc": "Хисн аль-Муслим, № 1",
+     "ruTr": "\"Аль-хамду ли-Лляхи аллязи ахйа-на 'ба'да ма амата-на ва иляй-хи-н-нушуру.\"",
+     "ruNote": "Читается сразу после пробуждения ото сна.",
+     "noteSrc": "Хисн аль-Муслим, № 1"
     },
     {
-     "ar": "",
+     "ar": "لا إلهَ إلاّ اللّهُ وَحْـدَهُ لا شَـريكَ له، لهُ المُلـكُ ولهُ الحَمـد، وهوَ على كلّ شيءٍ قدير، سُـبْحانَ اللهِ، والحمْـدُ لله ، ولا إلهَ إلاّ اللهُ واللهُ أكبَر، وَلا حَولَ وَلا قوّة إلاّ باللّهِ العليّ العظيم , رَبِّ اغْفرْ لي",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Нет бога, кроме одного лишь Аллаха, у которого нет сотоварища; Ему принадлежит владычество, хвала Ему, Он всё может; слава Аллаху, хвала Аллаху; нет бога, кроме Аллаха; Аллах велик; нет мощи и силы ни у кого, кроме Аллаха Высокого, Великого, Господь мой, прости мне.",
+     "ruSrc": "Хисн аль-Муслим, № 2",
+     "ruTr": "\"Ля иляха илля Ллаху вахда-ху ля шарикя ля-ху; ля-ху-ль-мульку ва ля-ху-ль-хамду ва хуа 'аля кулли шайин кади-рун; субхана-Ллахи ва-ль-хамду ли-Лляхи ва ля иляха илля Ллаху; ва Аллаху акбар; ва ля хауля ва ля куввата илля би-Лляхи-ль-'Алийи-ль-'Азыми Рабби-гфир ли\"",
+     "ruNote": "Продолжение поминания после пробуждения.",
+     "noteSrc": "Хисн аль-Муслим, № 2"
     },
     {
-     "ar": "",
+     "ar": "الحمدُ للهِ الذي عافاني في جَسَدي وَرَدّ عَليّ روحي وَأَذِنَ لي بِذِكْرِه",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Хвала Аллаху, который исцелил моё тело, вернул мне дух мой и позволил мне поминать Его.",
+     "ruSrc": "Хисн аль-Муслим, № 3",
+     "ruTr": "\"Аль-хамду ли-Лляхи аллязи 'афани фи джасади ва радда аляййа рухи ва азина ли би зикри-хи\"",
+     "ruNote": "Читается, проснувшись ночью или после сна.",
+     "noteSrc": "Хисн аль-Муслим, № 3"
     },
     {
      "ar": "﴿ إِنَّ فِي خَلْقِ السَّمَوَاتِ وَالأَرْضِ وَاخْتِلاَفِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لأُوْلِي الألْبَابِ * الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَاماً وَقُعُوداً وَعَلَىَ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَوَاتِ وَالأَرْضِ رَبَّنَا مَا خَلَقْتَ هَذا بَاطِلاً سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ* رَبَّنَا إِنَّكَ مَن تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ وَمَا لِلظَّالِمِينَ مِنْ أَنصَارٍ* رَّبَّنَا إِنَّنَا سَمِعْنَا مُنَادِياً يُنَادِي لِلإِيمَانِ أَنْ آمِنُواْ بِرَبِّكُمْ فَآمَنَّا رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الأبْرَارِ* رَبَّنَا وَآتِنَا مَا وَعَدتَّنَا عَلَى رُسُلِكَ وَلاَ تُخْزِنَا يَوْمَ الْقِيَامَةِ إِنَّكَ لاَ تُخْلِفُ الْمِيعَادَ* فَاسْتَجَابَ لَهُمْ رَبُّهُمْ أَنِّي لاَ أُضِيعُ عَمَلَ عَامِلٍ مِّنكُم مِّن ذَكَرٍ أَوْ أُنثَى بَعْضُكُم مِّن بَعْضٍ فَالَّذِينَ هَاجَرُواْ وَأُخْرِجُواْ مِن دِيَارِهِمْ وَأُوذُواْ فِي سَبِيلِي وَقَاتَلُواْ وَقُتِلُواْ لأُكَفِّرَنَّ عَنْهُمْ سَيِّئَاتِهِمْ وَلأُدْخِلَنَّهُمْ جَنَّاتٍ تَجْرِي مِن تَحْتِهَا الأَنْهَارُ ثَوَاباً مِّن عِندِ اللَّهِ وَاللَّهُ عِندَهُ حُسْنُ الثَّوَابِ * لاَ يَغُرَّنَّكَ تَقَلُّبُ الَّذِينَ كَفَرُواْ فِي الْبِلاَدِ * مَتَاعٌ قَلِيلٌ ثُمَّ مَأْوَاهُمْ جَهَنَّمُ وَبِئْسَ الْمِهَادُ * لَكِنِ الَّذِينَ اتَّقَوْاْ رَبَّهُمْ لَهُمْ جَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الأَنْهَارُ خَالِدِينَ فِيهَا نُزُلاً مِّنْ عِندِ اللَّهِ وَمَا عِندَ اللَّهِ خَيْرٌ لِّلأَبْرَارِ * وَإِنَّ مِنْ أَهْلِ الْكِتَابِ لَمَن يُؤْمِنُ بِاللَّهِ وَمَا أُنزِلَ إِلَيْكُمْ وَمَآ أُنزِلَ إِلَيْهِمْ خَاشِعِينَ لِلَّهِ لاَ يَشْتَرُونَ بِآيَاتِ اللَّهِ ثَمَناً قَلِيلاً أُوْلَئِكَ لَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ إِنَّ اللَّهَ سَرِيعُ الْحِسَابِ*يَا أَيُّهَا الَّذِينَ آمَنُواْ اصْبِرُواْ وَصَابِرُواْ وَرَابِطُواْ وَاتَّقُواْ اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ ﴾",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Поистине, в сотворении небес и земли и в смене ночи и дня - знамения для обладающих разумом, которые поминают Аллаха, стоя, сидя и лёжа на боках своих, и размышляют о сотворении небес и земли: \"Господь наш, не напрасно Ты сотворил это! Слава Тебе! Защити нас от мук огня! Господь наш, поистине, Ты посрамишь того, кого введёшь в ад, и нет у несправедливых помощников!\nГосподь наш, мы услышали зовущего, который звал к вере: \"Уверуйте в Господа вашего!\" -, и мы уверовали. Господь наш, прости же нам грехи наши, и прости нам наши дурные дела и упокой нас с праведниками.\nГосподь наш, и даруй нам то, что Ты обещал нам через Своих посланников, и не посрами нас в День воскресения, ведь, поистине, Ты не нарушаешь обещания!\"\nИ ответил им Господь их: \"Поистине, не упущу Я ни одного дела (то есть, не оставлю без воздаяния) того, кто его совершает, будь то мужчина или женщина, ведь одни из вас от других. (Имеется в виду, что за благие дела мужчины и женщины получат одинаковую награду.)\nА тем, которые переселились, были изгнаны из своих жилищ, перенесли страдания на Моём пути, сражались и были убиты, Я непременно прощу их дурные дела и обязательно введу их в сады, где внизу текут реки, в награду от Аллаха, а у Аллаха -хорошая награда!\"\nДа не ослепляет тебя ни в коем случае изворотливость тех, кто не уверовал в этой стране, - это (Речь идёт о достатке неверующих, пользующихся своим богатством) ведь нечто незначительное, а затем убежищем их станет ад, и скверно это ложе!\nА для тех, кто боялся Господа своего, -сады, где внизу текут реки и где они останутся навечно, и угощение от Аллаха, а то, что у Аллаха, для праведных лучше.\nПоистине, есть среди людей Писания такие, кто верует в Аллаха, в то, что было ниспослано вам, и в то, что было ниспослано им, смиряясь пред Аллахом. Они не покупают за аяты Аллаха то, цена чего ничтожна. Уготована им награда их у Господа их, ведь, поистине, Аллах скор в расчёте.\nО те, кто уверовал, терпите, проявляйте больше выдержки (то есть, проявляйте больше выдержки в перенесении тягот войны, чем ваши враги), оставайтесь на страже (\"Рабиту\"- здесь имеется в виду пребывание в мечети после завершения молитвы в ожидании наступления времени другой. Кроме того, \"рабиту\" можно перевести как \"не покидайте рибата\". Рибат - укрепление, в котором живут вооруженные борцы за веру (мурабитун)) , бойтесь Аллаха и вы преуспеете\". (\"Семейство Имрана\", 190 - 200.)",
+     "ruSrc": "Хисн аль-Муслим, № 4",
+     "ruTr": "",
+     "ruNote": "Аяты 190–200 суры «Семейство Имран», читаются после пробуждения.",
+     "noteSrc": "Хисн аль-Муслим, № 4"
     }
    ]
   },
@@ -606,37 +859,67 @@
      "ar": "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُــــلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَداً مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, поистине, я - раб Твой, и сын раба Твоего и сын рабыни Твоей. Я подвластен Тебе, решения Твои обязательны для меня, а приговор, вынесенный Тобой мне, справедлив. Я заклинаю Тебя каждым из Твоих имён, которым Ты назвал Себя Сам. или ниспослал его в Книге Твоей, или открыл его кому-либо из сотворённых Тобой или оставил его скрытым ото всех, кроме Тебя, сделать Коран весной моего сердца, светом моей груди и причиной исчезновения моей грусти и прекращения моего беспокойства!",
+     "ruSrc": "Хисн аль-Муслим, № 120",
+     "ruTr": "\"Аллахумма, инни 'абду-кя, ибну 'абди-кя, ибну амати-кя, насыйати би-йади-кя, мадын фийа хукму-кя, 'адлюн фийа кадау-кя, ас'алю-кя би-кулли исмин хуа ля-кя саммайта би-хи нафса-кя, ау анзальта-ху фи китаби-кя, ау 'аллямта-ху ахадан мин халькы-кя ау иста'сарта би-хи фи 'ильми-ль-гайби 'инда-кя ан тадж'аля-ль-Кур'ана раби'а кальби, ва нура садри, ва джаля'а хузни ва захаба хамми!\"",
+     "ruNote": "Читается при сильной тревоге и печали.",
+     "noteSrc": "Хисн аль-Муслим, № 120"
     },
     {
      "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, поистине, я прибегаю к Тебе от беспокойства и грусти, слабости и нерадения, скупости и малодушия, бремени долга и от притеснения людей. (Здесь имеется в виду то, что люди чаще всего оказываются либо притеснителями, либо притесняемыми. Возможен также иной вариант перевода: \"... и от того, чтобы оказаться в униженном положении среди людей.\") (Сообщается, что посланник часто произносил эти слова.)",
+     "ruSrc": "Хисн аль-Муслим, № 121",
+     "ruTr": "\"Аллахумма, инни а'узу би-кя мин аль-хамми ва-ль-хазани, ва-ль-'аджзи ва-ль-кясали, ва-ль-бухли ва-ль-джубни, ва даля'и-д-дайни ва галябати-р-риджали\".",
+     "ruNote": "Читается при беспокойстве и грусти.",
+     "noteSrc": "Хисн аль-Муслим, № 121"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Нет бога, кроме Аллаха, Великого. Кроткого, нет бога, кроме Аллаха, Господа великого трона, нет бога, кроме Аллаха, Господа небес, и Господа земли и Господа благородного трона.",
+     "ruSrc": "Хисн аль-Муслим, № 122",
+     "ruTr": "\"Ля иляха илля Ллаху-ль-'Азыму- ль-Халиму, ля иляха илля Ллаху, Раббу- ль-'арши-ль-'азыми, ля иляха илля Ллаху, Раббу-с-самавати, ва Раббу-ль-арди ва Раббу-ль-'арши-ль-кярими\".",
+     "ruNote": "Читается при скорби.",
+     "noteSrc": "Хисн аль-Муслим, № 122"
     },
     {
      "ar": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "О Аллах, милосердия Твоего прошу, не доверяй меня душе моей ни на мгновение и приведи в порядок все дела мои, нет бога, кроме Тебя!",
+     "ruSrc": "Хисн аль-Муслим, № 123",
+     "ruTr": "\"Аллахумма, рахмата-кя арджу, фа ля такиль-ни иля нафси тарфата 'айнин ва аслих ли ша'ни кулля-ху, ля иляха илля Анта!\"",
+     "ruNote": "Читается при скорби.",
+     "noteSrc": "Хисн аль-Муслим, № 123"
     },
     {
      "ar": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظّالِمِينَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Нет бога, кроме Тебя, слава Тебе, поистине, был я одним из несправедливых.",
+     "ruSrc": "Хисн аль-Муслим, № 124",
+     "ruTr": "\"Ля иляха илля Анта, субхана-кя, инни кунту мин аз-залимина!\"",
+     "ruNote": "Слова пророка Юнуса, читаются при скорби.",
+     "noteSrc": "Хисн аль-Муслим, № 124"
     },
     {
      "ar": "اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئاً)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Аллах, Аллах, Господь мой, никому не поклоняюсь я наряду с Ним!",
+     "ruSrc": "Хисн аль-Муслим, № 125",
+     "ruTr": "\"Аллаху, Аллаху, Рабби, ля ушри- ку би-хи шай'ан!\"",
+     "ruNote": "Читается при тревоге.",
+     "noteSrc": "Хисн аль-Муслим, № 125"
     }
    ]
   },
@@ -651,31 +934,56 @@
      "ar": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾، ((الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "С именем Аллаха, хвала Аллаху!\n\"Слава Тому, кто подчинил нам это, ведь нам такое не под силу! Поистине, мы к Господу нашему возвращаемся!\" (\"Украшения\", 13- 14)\n\"Аль-хамду ли-Лляхи, аль-хамду ли-Лляхи, аль-хамду ли-Лляхи, Аллаху акба-ру, Аллаху акбару, Аллаху акбару, субха-на-кя-Ллахумма! Инни залямту нафси фа-гфир ли, фа-инна-ху, ля йагфиру-з-зунуба илля Анта\"\nХвала Аллаху, хвала Аллаху, хвала Аллаху, Аллах велик, Аллах велик, Аллах велик, слава Тебе, о Аллах! Поистине, я сам себя обидел, прости же меня, ведь никто не прощает грехов, кроме Тебя!",
+     "ruSrc": "Хисн аль-Муслим, № 206",
+     "ruTr": "\"Би-сми-Лляхи, аль-хамду ли-Лляхи\"",
+     "ruNote": "Читается, садясь на транспорт.",
+     "noteSrc": "Хисн аль-Муслим, № 206"
     },
     {
      "ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ ((اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ))، وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: ((آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Аллах велик, Аллах велик, Аллах велик!\n\"Слава Тому, кто подчинил нам это, ведь нам такое не под силу! Поистине, Мы к Господу нашему возвращаемся!\" (\"Украшения\", 13 - 14.)\n\"Аллахумма, инна нас'алю-кя фи са-фари-на хаза-ль-бирра ва-т-таква, ва мин аль-'амали ма тарда! Аллахумма, хаввин 'аляй-на сафара-на хаза, ва-тви 'анна бу'да-ху! Аллахумма, Анта-с-сахибу фи-с-сафари ва-ль-халифату фи-ль-ахли, Аллахумма, игжи а'узу би-кя мин ва'саи-с-сафари, ва кяабати-ль-манзари ва су'и-ль-мункаляби фи-ль-мали ва-ль-ахли!\"\nО Аллах, поистине, мы просим Тебя о благочестии и богобоязненности в этом нашем путешествии, а также о совершении тех дел, которыми Ты останешься доволен! О Аллах, облегчи нам это наше путешествие и сократи для нас его дальность! О Аллах, Ты будешь спутником в этом путешествии и Ты останешься с семьей, о Аллах, поистине, я прибегаю к Тебе от трудностей пути, от уныния, в которое я могу впасть от того, что увижу, и от неприятностей, касающихся имущества и семьи!\nВозвращающемуся обратно следует произнести то же самые слова, добавив к ним следующее:\n\"Айибуна, та'ибуна, 'абидуна ли-Рабби-на хамидуна!\"\nМы возвращаемся, каемся, поклоняемся и воздаём хвалу Господу нашему!",
+     "ruSrc": "Хисн аль-Муслим, № 207",
+     "ruTr": "\"Аллаху акбару, Аллаху акбару, Аллаху акбару\"",
+     "ruNote": "Читается в начале пути.",
+     "noteSrc": "Хисн аль-Муслим, № 207"
     },
     {
      "ar": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Вверяю Аллаху твою религию, и твою верность и исход дела твоего!",
+     "ruSrc": "Хисн аль-Муслим, № 212",
+     "ruTr": "\"Астауди'у-Ллаха дина-кя, ва амаиата-кя ва хаватима амали-кя\".",
+     "ruNote": "Провожающий говорит это уезжающему.",
+     "noteSrc": "Хисн аль-Муслим, № 212"
     },
     {
      "ar": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "Да наделит тебя Аллах богобоязненностью, и да простит Он грех твой и да облегчит тебе путь к благу, где бы ты ни был!",
+     "ruSrc": "Хисн аль-Муслим, № 213",
+     "ruTr": "\"Заввада-кя-Ллаху-т-таква, ва гафара занба-кя ва ясса-ра ля-кя-ль-хайра хайсу ма хунта!\"",
+     "ruNote": "Ответ уезжающего на мольбу провожающего.",
+     "noteSrc": "Хисн аль-Муслим, № 213"
     },
     {
      "ar": "يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "- Когда мы поднимались (например, в гору), то говорили: \"Аллаху Акбару\" (Аллах велик) -, а когда спускались, говорили: \"Субхана-Ллахи!\" (Слава Аллаху!)",
+     "ruSrc": "Хисн аль-Муслим, № 214",
+     "ruTr": "",
+     "ruNote": "Путник говорит так на каждой возвышенности: трижды такбир, затем эти слова.",
+     "noteSrc": "Хисн аль-Муслим, № 214"
     }
    ]
   },
@@ -690,33 +998,63 @@
      "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((مَنْ صَلَّى عَلَيَّ صَلاَةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْراً)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Аллах десять раз благословит того, кто вознесет за меня одну мольбу\" (имеется в виду обращение к Аллаху с просьбой благословить Пророка, салляллаху ‘алейхи уа саллям).",
+     "ruSrc": "Хисн аль-Муслим, № 219",
+     "ruTr": "",
+     "ruNote": "За одну мольбу за Пророка Аллах благословляет десять раз.",
+     "noteSrc": "Хисн аль-Муслим, № 219"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((لاَ تَجْعَلُوا قَبْرِي عِيداً وَصَلُّوا عَلَيَّ؛ فَإِنَّ صَلاَتَكُم تَبْلُغُنِي حَيْثُ كُنْتُمْ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Не приходите на мою могилу как на праздник (то есть, не собирайтесь на моей могиле подобно тому, как вы собираетесь во время праздников, иначе говоря, не собирайтесь там для того, чтобы весело провести время. Возможно также, что здесь имеется в виду, что не следует относиться к посещению могилы пророка, салляллаху ‘алейхи уа саллям, как к некоему рутинному делу) и молитесь за меня, ибо, поистине, ваша молитва дойдёт до меня, где бы вы ни были!\"",
+     "ruSrc": "Хисн аль-Муслим, № 220",
+     "ruTr": "",
+     "ruNote": "Слова Пророка о том, как следует приходить к его могиле.",
+     "noteSrc": "Хисн аль-Муслим, № 220"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((الْبَخِيلُ مَنْ ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "\"Скуп тот, кто не вознесёт за меня мольбу после того, как в его присутствии упомянут обо мне.\" (Под мольбой подразумевается произнесение слов \"Да благословит его Аллах и да приветствует\" или же иных традиционных благопожеланий пророку)",
+     "ruSrc": "Хисн аль-Муслим, № 221",
+     "ruTr": "",
+     "ruNote": "Скуп тот, при ком упомянули Пророка, а он не помолился за него.",
+     "noteSrc": "Хисн аль-Муслим, № 221"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم:((إِنَّ لِلَّهِ مَلاَئِكَةً سَيَّاحِينَ فِي الْأَرْضِ يُبَلِّغُونِي مِنْ أُمَّتِي السَّلاَمَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "«Поистине, есть у Аллаха ангелы, которые странствуют по земле и передают мне приветствия от членов моей общины»",
+     "ruSrc": "Хисн аль-Муслим, № 222",
+     "ruTr": "",
+     "ruNote": "Ангелы передают Пророку приветствия его общины.",
+     "noteSrc": "Хисн аль-Муслим, № 222"
     },
     {
      "ar": "وَقَالَ صلى الله عليه وسلم: ((مَا مِنْ أَحَدٍ يُسَلِّمُ عَلَيَّ إِلاَّ رَدَّ اللَّهُ عَلَيَّ رُوحِيَ حَتَّى أَرُدَّ عَلَيْهِ السَّلاَمَ)).",
      "en": "",
      "repeat": 1,
-     "ref": ""
+     "ref": "",
+     "ru": "«Когда кто-либо будет приветствовать меня, Аллах обязательно станет возвращать мне дух мой, чтобы я ответил на его приветствие»",
+     "ruSrc": "Хисн аль-Муслим, № 223",
+     "ruTr": "",
+     "ruNote": "Аллах возвращает Пророку дух, чтобы он ответил на приветствие.",
+     "noteSrc": "Хисн аль-Муслим, № 223"
     }
    ]
   }
- ]
+ ],
+ "ruSource": {
+  "title": "Молитвы из Корана и Сунны (Хисн аль-Муслим, Саид ибн Али ибн Вахф аль-Кахтани), русский перевод",
+  "publisher": "IslamHouse.com",
+  "file": "https://d1.islamhouse.com/data/ru/ih_books/single/ru_Dua_iz_korana_i_sunny.pdf"
+ }
 }
