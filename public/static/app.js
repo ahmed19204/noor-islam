@@ -837,18 +837,16 @@
       card.innerHTML = `
         <h3 class="text-[12px] leading-4 font-semibold uppercase tracking-widest text-[#bdc9c2]">${t('adhanAudio')}</h3>
         <div class="glass-panel rounded-xl p-4">
-          <div class="flex items-start sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-primary icon-filled" style="font-size:22px">volume_up</span>
-              <div>
-                <div class="text-[16px] leading-6 font-semibold">${t('adhanAudio')}</div>
-                <div class="text-[#bdc9c2] text-[13px] leading-5 mt-1">${t('adhanOpenOnly')}</div>
-              </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-primary icon-filled shrink-0" style="font-size:22px">volume_up</span>
+              <div class="text-[16px] leading-6 font-semibold">${t('adhanAudio')}</div>
             </div>
             <button type="button" id="adhan-play" onclick="window.NoorApp.playAdhanPreview()" class="shrink-0 bg-primary text-[#00382a] text-[14px] font-medium px-4 py-2 rounded-lg hover:opacity-90 transition-colors">
               <span class="adhan-label">${t('adhanPlay')}</span>
             </button>
           </div>
+          <p class="text-[#bdc9c2] text-[13px] leading-5 mt-3">${t('adhanOpenOnly')}</p>
           <div class="mt-4 flex items-center gap-3">
             <span class="text-[13px] text-[#bdc9c2] shrink-0">${t('volume')}</span>
             <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="${prefs.audio.volume}" oninput="window.NoorApp.setVolume(this.value)" class="flex-1" aria-label="${t('volume')}">
